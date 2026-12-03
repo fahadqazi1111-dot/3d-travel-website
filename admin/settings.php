@@ -1,0 +1,246 @@
+<?php
+require_once __DIR__ . '/init.php';
+require_admin();
+
+$pageTitle = 'Site Settings';
+
+/* Settings keys jo is panel se manage hoti hain */
+$settingKeys = [
+    'brand_name', 'brand_tagline', 'wa_number', 'phone_display', 'contact_email',
+    'cities', 'desks_line', 'hero_audio_default', 'footer_about', 'footer_credit',
+    'meta_title', 'notify_email',
+];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!csrf_verify()) {
+        flash_set('error', 'Security token invalid. Please try again.');
+        header('Location: settings.php');
+        exit;
+    }
+
+    /* ---------- Change login email / username (act=change_account) ---------- */
+    if (($_POST['act'] ?? '') === 'change_account') {
+        $loginEmail = strtolower(trim((string) ($_POST['login_email'] ?? '')));
+        $admin      = qrow('SELECT * FROM admin_users WHERE id = ?', [$_SESSION['admin_id']]);
+        if (!$admin) {
+            flash_set('error', 'Admin account nahi mila — dobara login karke try karein.');
+        } elseif ($loginEmail === '' || !filter_var($loginEmail, FILTER_VALIDATE_EMAIL)) {
+            flash_set('error', 'Valid email address likhein — yahi email login username ban jata hai.');
+        } elseif (qrow('SELECT id FROM admin_users WHERE (username = ? OR email = ?) AND id != ?', [$loginEmail, $loginEmail, $_SESSION['admin_id']])) {
+            flash_set('error', 'Yeh email pehle se kisi doosre admin account par use mein hai.');
+        } else {
+            qupdate('admin_users', ['username' => $loginEmail, 'email' => $loginEmail], 'id = ?', [$_SESSION['admin_id']]);
+            flash_set('success', 'Login email update ho gaya — agli dafa admin panel isi email se open hoga.');
+        }
+        header('Location: settings.php');
+        exit;
+    }
+
+    /* ---------- Change password (separate form, act=change_password) ---------- */
+    if (($_POST['act'] ?? '') === 'change_password') {
+        $current = (string) ($_POST['current_password'] ?? '');
+        $new     = (string) ($_POST['new_password'] ?? '');
+        $confirm = (string) ($_POST['confirm_password'] ?? '');
+        $admin   = qrow('SELECT * FROM admin_users WHERE id = ?', [$_SESSION['admin_id']]);
+        if (!$admin || !password_verify($current, (string) $admin['password'])) {
+            flash_set('error', 'Current password ghalat hai.');
+        } elseif (strlen($new) < 6) {
+            flash_set('error', 'New password kam az kam 6 characters ka hona chahiye.');
+        } elseif ($new !== $confirm) {
+            flash_set('error', 'New password aur confirm password match nahi kar rahe.');
+        } else {
+            qupdate('admin_users', ['password' => password_hash($new, PASSWORD_BCRYPT)], 'id = ?', [$_SESSION['admin_id']]);
+            flash_set('success', 'Password successfully change ho gaya hai.');
+        }
+        header('Location: settings.php');
+        exit;
+    }
+
+    /* ---------- Save site settings ---------- */
+    foreach ($settingKeys as $k) {
+        if (!array_key_exists($k, $_POST)) {
+            continue;
+        }
+        save_setting($k, trim((string) $_POST[$k]));
+    }
+    flash_set('success', 'Settings save ho gayi hain.');
+    header('Location: settings.php');
+    exit;
+}
+
+require __DIR__ . '/includes/admin_header.php';
+
+$s = settings();
+$V = function (string $k, string $d = '') use ($s) { return e($s[$k] ?? $d); };
+$audioDefault = ($s['hero_audio_default'] ?? 'on') === 'off' ? 'off' : 'on';
+$account = qrow('SELECT * FROM admin_users WHERE id = ?', [$_SESSION['admin_id']]);
+$loginName = $account['username'] ?? 'admin';
+?>
+
+<form method="post" action="settings.php">
+  <?php echo csrf_field(); ?>
+
+  <div class="detail-grid">
+    <div style="display:grid;gap:22px;">
+      <!-- Brand & Contact -->
+      <div class="a-card">
+        <div class="a-card-head"><h2>Brand &amp; Contact</h2></div>
+        <div class="a-card-body a-form">
+          <div class="a-form-row">
+            <div class="a-group">
+              <label for="brand_name">Brand Name <span class="req">*</span></label>
+              <input class="a-input" id="brand_name" name="brand_name" value="<?php echo $V('brand_name', 'Archipelago & Co.'); ?>" required>
+            </div>
+            <div class="a-group">
+              <label for="brand_tagline">Brand Tagline</label>
+              <input class="a-input" id="brand_tagline" name="brand_tagline" value="<?php echo $V('brand_tagline', 'India ⇄ Philippines Travel Specialist'); ?>">
+            </div>
+          </div>
+          <div class="a-form-row">
+            <div class="a-group">
+              <label for="wa_number">WhatsApp Number</label>
+              <input class="a-input" id="wa_number" name="wa_number" value="<?php echo $V('wa_number', '919876543210'); ?>">
+              <span class="hint">Digits only, country code ke sath bina + ke (e.g. 919876543210).</span>
+            </div>
+            <div class="a-group">
+              <label for="phone_display">Phone Display</label>
+              <input class="a-input" id="phone_display" name="phone_display" value="<?php echo $V('phone_display', '+91 98765 43210'); ?>">
+              <span class="hint">Website par jaise dikhna hai waise likhein (e.g. +91 98765 43210).</span>
+            </div>
+          </div>
+          <div class="a-form-row">
+            <div class="a-group">
+              <label for="contact_email">Contact Email</label>
+              <input class="a-input" type="email" id="contact_email" name="contact_email" value="<?php echo $V('contact_email', 'hello@archipelagoandco.com'); ?>">
+              <span class="hint">Footer aur contact section mein use hoga.</span>
+            </div>
+            <div class="a-group">
+              <label for="cities">Cities Line</label>
+              <input class="a-input" id="cities" name="cities" value="<?php echo $V('cities', 'New Delhi · Manila'); ?>">
+              <span class="hint">Header/footer ki cities strip (e.g. New Delhi · Manila).</span>
+            </div>
+          </div>
+          <div class="a-group">
+            <label for="desks_line">Desks Line</label>
+            <input class="a-input" id="desks_line" name="desks_line" value="<?php echo $V('desks_line', 'Desks in New Delhi · Manila · Mon–Sat, 9:30–19:00 IST · WhatsApp replies until 21:00 IST'); ?>">
+            <span class="hint">Office desks / working hours ki poori line.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero -->
+      <div class="a-card">
+        <div class="a-card-head"><h2>Hero</h2></div>
+        <div class="a-card-body a-form">
+          <div class="a-group">
+            <label>Hero Cabin-Sound Default State</label>
+            <div class="radio-pills">
+              <label>
+                <input type="radio" name="hero_audio_default" value="on" <?php echo $audioDefault === 'on' ? 'checked' : ''; ?>>
+                Sound ON by default
+              </label>
+              <label>
+                <input type="radio" name="hero_audio_default" value="off" <?php echo $audioDefault === 'off' ? 'checked' : ''; ?>>
+                Sound OFF by default
+              </label>
+            </div>
+            <span class="hint">Home page hero ki cabin-sound default state — ON rakhein to page khulte hi ambient sound play hoga (browser block kare to visitor ko button dikhega), OFF rakhein to visitor button se sound on kar sakta hai.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer & SEO -->
+      <div class="a-card">
+        <div class="a-card-head"><h2>Footer &amp; SEO</h2></div>
+        <div class="a-card-body a-form">
+          <div class="a-group">
+            <label for="footer_about">Footer About</label>
+            <textarea class="a-textarea" id="footer_about" name="footer_about" rows="3"><?php echo $V('footer_about', 'The boutique travel specialist for the India ⇄ Philippines corridor — leisure, honeymoon, wellness and corporate journeys, both directions.'); ?></textarea>
+          </div>
+          <div class="a-group">
+            <label for="footer_credit">Footer Credit</label>
+            <textarea class="a-textarea" id="footer_credit" name="footer_credit" rows="2"><?php echo $V('footer_credit', 'IATA-accredited ticketing partners · DOT-accredited ground handlers · visa rules reverified monthly against DFA / MEA sources.'); ?></textarea>
+          </div>
+          <div class="a-form-row">
+            <div class="a-group">
+              <label for="meta_title">Meta Title</label>
+              <input class="a-input" id="meta_title" name="meta_title" value="<?php echo $V('meta_title', 'India ⇄ Philippines Travel Specialist — Visa-Free Trips, Direct Delhi–Manila Flights'); ?>">
+              <span class="hint">Browser tab / search result title.</span>
+            </div>
+            <div class="a-group">
+              <label for="notify_email">Notification Email</label>
+              <input class="a-input" type="email" id="notify_email" name="notify_email" value="<?php echo $V('notify_email'); ?>">
+              <span class="hint">Nayi enquiry ki email notification yahan aayegi (khali = contact_email).</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:22px;align-content:start;">
+      <div style="position:sticky;top:80px;">
+        <button type="submit" class="btn btn-primary btn-block">Save All Settings</button>
+      </div>
+
+      <div class="a-card">
+        <div class="a-card-head"><h2>Default Values</h2></div>
+        <div class="a-card-body">
+          <p class="small muted">Khali field chhorne par website built-in defaults use karti hai (upar placeholder values dikhti hain). WhatsApp link aur INR formatting helpers bhi in settings se drive hoti hain.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+<!-- Admin account (login email) — separate form with its own CSRF token -->
+<div class="a-card">
+  <div class="a-card-head"><h2>Admin Account — Login Email / Username</h2></div>
+  <div class="a-card-body a-form">
+    <form method="post" action="settings.php" class="a-form">
+      <?php echo csrf_field(); ?>
+      <input type="hidden" name="act" value="change_account">
+      <div class="a-form-row">
+        <div class="a-group">
+          <label for="login_email">Login Email (username) <span class="req">*</span></label>
+          <input class="a-input" type="email" id="login_email" name="login_email" value="<?php echo e($loginName); ?>" required autocomplete="username">
+          <span class="hint">Abhi login <strong><?php echo e($loginName); ?></strong> se ho rahi hai — email change karte hi agli dafa isi email se login hoga (password wohi rahega).</span>
+        </div>
+        <div class="a-group">
+          <label>Account</label>
+          <input class="a-input" value="<?php echo e($account['name'] ?? 'Admin'); ?>" disabled>
+          <span class="hint">Dashboard par yeh naam display hota hai.</span>
+        </div>
+      </div>
+      <div><button type="submit" class="btn btn-outline">Update Login Email</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- Change password — separate form with its own CSRF token -->
+<div class="a-card">
+  <div class="a-card-head"><h2>Change Admin Password</h2></div>
+  <div class="a-card-body a-form">
+    <form method="post" action="settings.php" class="a-form">
+      <?php echo csrf_field(); ?>
+      <input type="hidden" name="act" value="change_password">
+      <div class="a-form-row">
+        <div class="a-group">
+          <label for="current_password">Current Password <span class="req">*</span></label>
+          <input class="a-input" type="password" id="current_password" name="current_password" required autocomplete="current-password">
+        </div>
+        <div class="a-group">
+          <label for="new_password">New Password <span class="req">*</span></label>
+          <input class="a-input" type="password" id="new_password" name="new_password" required minlength="6" autocomplete="new-password">
+          <span class="hint">Kam az kam 6 characters.</span>
+        </div>
+        <div class="a-group">
+          <label for="confirm_password">Confirm New Password <span class="req">*</span></label>
+          <input class="a-input" type="password" id="confirm_password" name="confirm_password" required minlength="6" autocomplete="new-password">
+        </div>
+      </div>
+      <div><button type="submit" class="btn btn-outline">Update Password</button></div>
+    </form>
+  </div>
+</div>
+
+<?php require __DIR__ . '/includes/admin_footer.php'; ?>

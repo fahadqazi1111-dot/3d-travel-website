@@ -1,0 +1,16 @@
+# Dev-only artifacts (Hostinger par deploy nahi hote)
+config.local.php
+local.sqlite
+test-server.log
+shots/
+*.log
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+
+# Local test binary + build tools (dev only)
+bin/
+tools/
+css-build/
+uploads/.gitkeep

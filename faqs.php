@@ -19,6 +19,7 @@ require_once ROOT_PATH . '/includes/head.php';
 
 try {
     $faqs = qall('SELECT * FROM faqs WHERE status = 1 ORDER BY sort_order ASC, id ASC');
+    apply_content_translations($faqs, 'faq'); // FULL SITE translation (hi/tl)
 } catch (Throwable $ex) {
     $faqs = [];
 }

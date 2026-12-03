@@ -6,8 +6,24 @@
 $navMode = $navMode ?? 'home';
 $year    = date('Y');
 
-$PH_LINKS  = ['Manila', 'Boracay', 'Palawan — El Nido & Coron', 'Cebu & Bohol', 'Siargao'];
-$IN_LINKS  = ['Kerala Wellness & Ayurveda', 'Golden Triangle', 'Rishikesh & Spiritual Circuits', 'Faith Circuits'];
+/* FULL SITE translation: footer destination links DB se (translated names) */
+$footerDestLinks = ['PH' => [], 'IN' => []];
+try {
+    foreach (qall('SELECT id, name, country FROM destinations WHERE status = 1 ORDER BY sort_order ASC, id ASC') as $fd) {
+        $fc = (strtoupper((string) $fd['country']) === 'IN') ? 'IN' : 'PH';
+        $footerDestLinks[$fc][] = tr_text('dest.' . $fd['id'] . '.name', (string) $fd['name']);
+    }
+} catch (Throwable $ex) {
+    /* DB na ho to original static lists */
+}
+if (!$footerDestLinks['PH']) {
+    $footerDestLinks['PH'] = ['Manila', 'Boracay', 'Palawan — El Nido & Coron', 'Cebu & Bohol', 'Siargao'];
+}
+if (!$footerDestLinks['IN']) {
+    $footerDestLinks['IN'] = ['Kerala Wellness & Ayurveda', 'Golden Triangle', 'Rishikesh & Spiritual Circuits', 'Faith Circuits'];
+}
+$PH_LINKS  = $footerDestLinks['PH'];
+$IN_LINKS  = $footerDestLinks['IN'];
 $PLAN_LINKS = [
     ['label' => t('footer.plan_itineraries', 'Signature itineraries'), 'href' => go('itineraries')],
     ['label' => t('footer.plan_travelinfo', 'Travel Info Hub'),       'href' => go('travel-info')],
@@ -19,6 +35,11 @@ $waNumber   = preg_replace('/\D+/', '', setting('wa_number', '919876543210'));
 $phoneDisp  = setting('phone_display', '+91 98765 43210');
 $emailAddr  = setting('contact_email', 'hello@archipelagoandco.com');
 $citiesTxt  = setting('cities', 'New Delhi · Manila');
+/* FULL SITE translation: settings-driven footer text (hi/tl) */
+$citiesTxt     = tr_text('setting.cities', $citiesTxt);
+$footerAbout   = tr_text('setting.footer_about', setting('footer_about', 'The boutique travel specialist for the India ⇄ Philippines corridor — leisure, honeymoon, wellness and corporate journeys, both directions.'));
+$footerCredit  = tr_text('setting.footer_credit', setting('footer_credit', 'IATA-accredited ticketing partners · DOT-accredited ground handlers · visa rules reverified monthly against DFA / MEA sources.'));
+$footerTagline = tr_text('setting.brand_tagline', setting('brand_tagline', 'India ⇄ Philippines Travel Specialist'));
 ?>
 <footer class="relative mt-auto overflow-hidden bg-deep text-deep-foreground">
   <div aria-hidden class="pointer-events-none absolute inset-0 aurora-dark opacity-60"></div>
@@ -35,7 +56,7 @@ $citiesTxt  = setting('cities', 'New Delhi · Manila');
           <p class="font-display text-lg font-semibold"><?php echo e(brand()); ?></p>
         </div>
         <p class="mt-2 text-[13px] leading-relaxed text-white/60">
-          <?php echo e(setting('footer_about', 'The boutique travel specialist for the India ⇄ Philippines corridor — leisure, honeymoon, wellness and corporate journeys, both directions.')); ?>
+          <?php echo e($footerAbout); ?>
         </p>
         <p class="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1.5 text-[11px] font-semibold text-white/70">
           <?php echo icon('map-pin', 'h-3 w-3 text-butter'); ?>
@@ -102,7 +123,7 @@ $citiesTxt  = setting('cities', 'New Delhi · Manila');
         © <?php echo e($year); ?> <?php echo e(brand()); ?> — <?php echo t('footer.made_for', 'made for the India ⇄ Philippines corridor.'); ?>
       </p>
       <p class="text-[11px] text-white/35">
-        <?php echo e(setting('footer_credit', 'IATA-accredited ticketing partners · DOT-accredited ground handlers · visa rules reverified monthly against DFA / MEA sources.')); ?>
+        <?php echo e($footerCredit); ?>
       </p>
     </div>
   </div>

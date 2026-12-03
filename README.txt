@@ -23,6 +23,25 @@ Password : admin123
 password foran change kar lein!)
 
 ============================================================
+  3 LANGUAGES — FULL SITE TRANSLATION (English / Hindi / Filipino)
+============================================================
+- Header mein language button hai (globe icon + EN/HI/TL).
+  English = default. Hindi + Filipino dono mein POORI SITE
+  translate hoti hai — sirf menu/buttons nahi, balke DB ka
+  content bhi: tours (title, tagline, day-by-day plan, ops
+  notes), destinations, services, FAQs, news bulletin, footer.
+- Translations do jagah bake hoti hain:
+  1) Static UI strings   → includes/lang/hi.php + tl.php
+  2) Database content    → `content_translations` table
+     (database.sql import ke sath hi aa jati hai — kuch
+      karne ki zaroorat nahi)
+- Admin panel mein naya content ENGLISH mein likhein — wo
+  English mein live hoga (baked hi/tl translations sirf
+  shuruati demo content ke liye hain).
+- Language choice 90-din ki cookie mein save rehti hai
+  (?lang=hi / ?lang=tl URL par bhi kaam karta hai).
+
+============================================================
   HOSTINGER PAR INSTALL — STEP BY STEP
 ============================================================
 
@@ -124,13 +143,20 @@ Ye self-check page batayega exactly kya galat hai:
     — agar style.css MISSING dikhe to naya ZIP upload karke File Manager
     mein Extract karein (overwrite ON)
  4. BASE_URL sahi hai ya nahi (domain root par khali hona chahiye)
+ 5. LIVE CSS RESPONSE TEST — server khud apne CSS link ko fetch karke
+    confirm karta hai ki browser ko asli CSS mil rahi hai (na ke HTML).
+    Agar yahan FAIL dikhe: assets/ folder public_html ke andar poora
+    extract nahi hua — ZIP dobara Extract karein (overwrite ON).
 
 Sab OK hone ke baad check.php DELETE kar dein.
 
 IMPORTANT: ZIP File Manager mein extract karte waqt poora content
 public_html ke ANDAR seedha aana chahiye (na ke ek aur folder ke andar).
 Extract ke baad public_html/index.php + public_html/assets/... aise
-dikhna chahiye.
+dikhna chahiye. Sabse common galti: assets folder ka adhoora move hona —
+page khulta hai lekin design bilkul kachcha (white + purple plane)
+dikhta hai. File Manager mein "Extract to ." use karein aur baad mein
+check.php se confirm karein.
 
 Happy travels!
 ============================================================

@@ -86,3 +86,12 @@ CREATE TABLE IF NOT EXISTS enquiries (
   status TEXT DEFAULT 'new',
   created_at TEXT DEFAULT ''
 );
+/* FULL SITE translation: baked hi/tl translations for DB content */
+CREATE TABLE IF NOT EXISTS content_translations (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  skey TEXT NOT NULL,
+  lang TEXT NOT NULL,
+  value TEXT NOT NULL,
+  updated_at TEXT DEFAULT '',
+  UNIQUE (skey, lang)
+);

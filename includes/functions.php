@@ -82,6 +82,121 @@ function lang_url(string $code): string
     return url($script) . ($query !== '' ? '?' . $query : '');
 }
 
+/**
+ * DB-content translation overlay (FULL SITE translation).
+ * Skeys: tour.{id}.title / tour.{id}.day.3.activity / dest.2.blurb /
+ *        faq.4.answer / svc.1.pt.2 / news.1.title / setting.footer_about …
+ * English fallback: agar translation missing ho ya DB table na ho, English
+ * original dikhta hai (kabhi blank nahi). Admin jo naya content add kare
+ * wo English mein dikhega jab tak is table mein translation bake na ho.
+ */
+function tr_text(string $skey, string $fallback): string
+{
+    static $map = null;
+    $lang = current_lang();
+    if ($lang === 'en') {
+        return $fallback;
+    }
+    if ($map === null) {
+        $map = ['hi' => [], 'tl' => []];
+        try {
+            foreach (qall('SELECT skey, lang, value FROM content_translations') as $r) {
+                $map[$r['lang']][$r['skey']] = (string) $r['value'];
+            }
+        } catch (Throwable $e) {
+            /* table missing (purana import) — English fallback chalega */
+        }
+    }
+    return (isset($map[$lang][$skey]) && $map[$lang][$skey] !== '') ? $map[$lang][$skey] : $fallback;
+}
+
+/** Multi-line field (highlights/points/facts) ko tr_text ke sath lines mein todna. */
+function tr_lines(string $skeyPrefix, ?string $raw): array
+{
+    $out = [];
+    $i = 0;
+    foreach (lines_of($raw) as $line) {
+        $out[] = tr_text($skeyPrefix . '.' . $i, $line);
+        $i++;
+    }
+    return $out;
+}
+
+/** tr_lines ka string version — multi-line text ko translate karke \n join kare. */
+function tr_lines_text(string $skeyPrefix, ?string $raw): string
+{
+    return implode("\n", tr_lines($skeyPrefix, $raw));
+}
+
+/** Comma-separated list (highlights/tags) ko tr_text overlay ke sath todna. */
+function tr_list(string $skeyPrefix, ?string $raw): array
+{
+    $out = [];
+    $i = 0;
+    foreach (list_of($raw) as $item) {
+        $out[] = tr_text($skeyPrefix . '.' . $i, $item);
+        $i++;
+    }
+    return $out;
+}
+
+/** Tours ka days JSON — har field tr_text overlay ke sath (activity, route…). */
+function tour_days_tr($json, string $tourId): array
+{
+    $days = tour_days($json);
+    $fields = ['timing', 'activity', 'route', 'transport', 'stay', 'meals'];
+    foreach ($days as $i => $d) {
+        if (!is_array($d)) {
+            continue;
+        }
+        foreach ($fields as $f) {
+            if (isset($d[$f]) && is_string($d[$f]) && $d[$f] !== '') {
+                $days[$i][$f] = tr_text('tour.' . $tourId . '.day.' . $i . '.' . $f, $d[$f]);
+            }
+        }
+    }
+    return $days;
+}
+
+/**
+ * FULL SITE translation — ek DB rows array par in-place overlay.
+ * Entity: 'tour' | 'dest' | 'svc' | 'faq' | 'news'.
+ * Text fields translate hote hain; images/slugs/codes skip. Comma-list
+ * (tags/highlights) aur newline-list (points/facts/ops_notes) item-by-item
+ * translate ho kar SAME delimiter se wapis join hote hain — template ka
+ * list_of()/lines_of() splitting waise ka waisa chalta rahega.
+ */
+function apply_content_translations(array &$rows, string $entity): void
+{
+    if (current_lang() === 'en') {
+        return;
+    }
+    /* ye fields kabhi translate nahi hote */
+    $skip = ['image', 'slug', 'created_at', 'updated_at', 'country', 'icon', 'status_tone', 'direction', 'nights', 'price_inr', 'status', 'sort_order', 'id', 'days', 'password', 'email', 'image_url'];
+    foreach ($rows as $i => $r) {
+        if (!is_array($r) || !isset($r['id'])) {
+            continue;
+        }
+        $id = (string) $r['id'];
+        foreach ($r as $field => $val) {
+            if (!is_string($val) || $val === '' || in_array($field, $skip, true)) {
+                continue;
+            }
+            /* multi-line fields → per-line skeys */
+            if (in_array($field, ['ops_notes', 'points', 'facts'], true)) {
+                $rows[$i][$field] = tr_lines_text($entity . '.' . $id . '.' . $field, $val);
+                continue;
+            }
+            /* comma-list fields → per-item skeys (items mein comma nahi) */
+            if (in_array($field, ['tags', 'highlights'], true)) {
+                $rows[$i][$field] = implode(', ', tr_list($entity . '.' . $id . '.' . $field, $val));
+                continue;
+            }
+            $rows[$i][$field] = tr_text($entity . '.' . $id . '.' . $field, $val);
+        }
+    }
+}
+
 /* Resolve the language NOW (before any HTML output) so the ?lang=xx
    cookie Set-Cookie header can actually be sent. */
 current_lang();

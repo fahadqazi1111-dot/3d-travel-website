@@ -4,6 +4,8 @@
  * Used by t($key, $englishDefault). Missing keys fall back to English.
  */
 return [
+    'country.PH' => 'फिलीपींस',
+    'country.IN' => 'भारत',
     'bulletin.hub_link' => 'ट्रैवल इन्फो हब',
     'bulletin.source' => 'स्रोत:',
     'bulletin.verified' => 'सत्यापित',

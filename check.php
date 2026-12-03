@@ -165,6 +165,30 @@ echo '<div class="card"><h2>4 · URL / paths</h2><table>';
 echo '<tr><td>BASE_URL (config.php)</td><td>' . (BASE_URL === '' ? '<span class="ok">OK — domain root par khali sahi hai</span>' : '<span class="warn">' . e(BASE_URL) . ' — agar site domain ke ROOT par hai to ye khali hona chahiye</span>') . '</td></tr>';
 $cssHref = url('assets/css/style.css') . '?v=' . asset_v('assets/css/style.css');
 echo '<tr><td>Browser mein CSS link</td><td><a href="' . e($cssHref) . '" target="_blank">' . e($cssHref) . '</a> — is link par click karke dekhein: CSS text dikhna chahiye (404 = file missing)</td></tr>';
+
+/* ---------- LIVE CSS RESPONSE PROBE ----------
+   Asli "unstyled page" ka sabab yahi hota hai: server CSS ke URL par CSS
+   ki jagah HTML bhej raha hota hai (file missing, ya 404 par index.php
+   serve hota hai). Browser me X-Content-Type-Options ki wajah se stylesheet
+   chupchap reject ho jati hai — page white/unstyled dikhta hai.
+   Ye probe server khud apna CSS URL fetch karke confirm karta hai. */
+$cssProbe = '';
+$probeHost = $_SERVER['HTTP_HOST'] ?? '';
+if ($probeHost !== '') {
+    $ctx = stream_context_create(['http' => ['timeout' => 6, 'ignore_errors' => true, 'header' => 'Host: ' . $probeHost . "\r\n"]]);
+    $body = @file_get_contents('http://127.0.0.1' . $cssHref, false, $ctx);
+    if ($body === false) {
+        $cssProbe = '<span class="warn">Self-request skip hua (koi masla nahi — upar file-check kaafi hai)</span>';
+    } elseif (stripos($body, '<!DOCTYPE') !== false || stripos($body, '<html') !== false) {
+        $cssProbe = '<span class="bad">FAIL — CSS URL par HTML mil raha hai, CSS nahi!</span> assets/ folder server par missing ya partial hai. Naya ZIP upload karke File Manager mein Extract (overwrite ON) karein.';
+        $failures[] = 'CSS URL par CSS nahi, HTML return ho raha hai — assets/ folder public_html ke andar poora extract nahi hua. ZIP dobara extract karein (overwrite ON), phir public_html/assets/css/style.css hone chahiye.';
+    } elseif (strlen($body) > 1000) {
+        $cssProbe = '<span class="ok">OK — CSS URL par asli CSS text aa raha hai (' . number_format(strlen($body)) . ' bytes)</span>';
+    } else {
+        $cssProbe = '<span class="warn">' . number_format(strlen($body)) . ' bytes mile — CSS link khud khol ke dekhein</span>';
+    }
+}
+echo '<tr><td>Live CSS response test</td><td>' . $cssProbe . '</td></tr>';
 echo '<tr><td>Language test</td><td><a href="' . e(url('index.php') . '?lang=hi') . '">Home in Hindi</a> · <a href="' . e(url('index.php') . '?lang=tl') . '">Home in Filipino</a> · <a href="' . e(url('index.php') . '?lang=en') . '">Home in English</a></td></tr>';
 echo '</table></div>';
 

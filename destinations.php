@@ -18,12 +18,13 @@ require_once ROOT_PATH . '/includes/head.php';
 
 try {
     $destinations = qall('SELECT * FROM destinations WHERE status = 1 ORDER BY sort_order ASC, id ASC');
+    apply_content_translations($destinations, 'dest'); // FULL SITE translation (hi/tl)
 } catch (Throwable $ex) {
     $destinations = [];
 }
 
 $countryLabel = function ($country) {
-    return ($country === 'PH' || strtolower((string) $country) === 'ph') ? 'Philippines' : 'India';
+    return ($country === 'PH' || strtolower((string) $country) === 'ph') ? t('country.PH', 'Philippines') : t('country.IN', 'India');
 };
 $countryDot = function ($country) {
     return ($country === 'PH' || strtolower((string) $country) === 'ph') ? 'bg-terracotta' : 'bg-lagoon';

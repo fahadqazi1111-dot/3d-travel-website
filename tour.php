@@ -79,11 +79,17 @@ if (!$t) {
 }
 
 /* ---------------- live tour ---------------- */
+/* FULL SITE translation: DB content overlay for hi/tl */
+$tid = (string) $t['id'];
+$tRows = [$t];
+apply_content_translations($tRows, 'tour');
+$t = $tRows[0];
+$waMsgTitle = $t['title'];
 $pageTitle = $t['title'] . ' — ' . brand();
 $pageDesc  = 'Day-by-day ops sheet for the ' . $t['title'] . ' (' . $t['nights'] . ', ' . $directionChip . ') — ' . $t['tagline'];
 require_once ROOT_PATH . '/includes/head.php';
 
-$days = tour_days($t['days']);
+$days = tour_days_tr($t['days'], $tid);
 ?>
 <div class="page-shell flex min-h-screen flex-col overflow-x-clip pb-[calc(72px+env(safe-area-inset-bottom))] md:pb-0">
 

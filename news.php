@@ -18,6 +18,7 @@ require_once ROOT_PATH . '/includes/head.php';
 
 try {
     $bulletin = qall('SELECT * FROM bulletin WHERE status = 1 ORDER BY sort_order ASC, id ASC');
+    apply_content_translations($bulletin, 'news'); // FULL SITE translation (hi/tl)
 } catch (Throwable $ex) {
     $bulletin = [];
 }

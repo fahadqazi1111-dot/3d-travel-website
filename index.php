@@ -29,11 +29,20 @@ try {
     $tours = $destinations = $bulletin = $services = $faqs = [];
 }
 
+/* FULL SITE translation: DB content overlay for hi/tl (ek jagah, sab render spots) */
+apply_content_translations($tours, 'tour');
+apply_content_translations($destinations, 'dest');
+apply_content_translations($bulletin, 'news');
+apply_content_translations($services, 'svc');
+apply_content_translations($faqs, 'faq');
+
 $waNumber  = preg_replace('/\D+/', '', setting('wa_number', '919876543210'));
 $phoneDisp = setting('phone_display', '+91 98765 43210');
 $emailAddr = setting('contact_email', 'hello@archipelagoandco.com');
 $citiesTxt = setting('cities', 'New Delhi · Manila');
 $desksLine = setting('desks_line', 'Desks in ' . $citiesTxt . ' · Mon–Sat, 9:30–19:00 IST · WhatsApp replies until 21:00 IST');
+/* settings line bhi translate (hi/tl) — admin English likhta hai */
+$desksLine = tr_text('setting.desks_line', $desksLine);
 
 $stages     = hero_stages();
 $panels     = corridor_panels();
@@ -47,7 +56,7 @@ $credIconMap = ['badge' => 'badge', 'shield' => 'shield', 'rupee' => 'rupee', 'u
 $svcIconMap  = ['passport' => 'book-user', 'plane' => 'plane', 'wallet' => 'wallet', 'calendar' => 'calendar-days'];
 
 $countryLabel = function ($country) {
-    return ($country === 'PH' || strtolower((string) $country) === 'ph') ? 'Philippines' : 'India';
+    return ($country === 'PH' || strtolower((string) $country) === 'ph') ? t('country.PH', 'Philippines') : t('country.IN', 'India');
 };
 $countryDot = function ($country) {
     return ($country === 'PH' || strtolower((string) $country) === 'ph') ? 'bg-terracotta' : 'bg-lagoon';

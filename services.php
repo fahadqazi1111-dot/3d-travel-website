@@ -18,6 +18,7 @@ require_once ROOT_PATH . '/includes/head.php';
 
 try {
     $services = qall('SELECT * FROM services WHERE status = 1 ORDER BY sort_order ASC, id ASC');
+    apply_content_translations($services, 'svc'); // FULL SITE translation (hi/tl)
 } catch (Throwable $ex) {
     $services = [];
 }

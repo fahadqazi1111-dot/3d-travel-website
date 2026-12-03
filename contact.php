@@ -21,6 +21,8 @@ $phoneDisp = setting('phone_display', '+91 98765 43210');
 $emailAddr = setting('contact_email', 'hello@archipelagoandco.com');
 $citiesTxt = setting('cities', 'New Delhi · Manila');
 $desksLine = setting('desks_line', 'Desks in ' . $citiesTxt . ' · Mon–Sat, 9:30–19:00 IST · WhatsApp replies until 21:00 IST');
+$desksLine = tr_text('setting.desks_line', $desksLine); // FULL SITE translation (hi/tl)
+$citiesTxt = tr_text('setting.cities', $citiesTxt);
 $tripTypes = trip_type_options();
 ?>
 <div class="page-shell flex min-h-screen flex-col overflow-x-clip pb-[calc(72px+env(safe-area-inset-bottom))] md:pb-0">

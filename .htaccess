@@ -51,5 +51,6 @@ DirectoryIndex index.php index.html
   RewriteRule ^local\.sqlite$ - [F,L]
 </IfModule>
 
-# ---------- Custom error pages ----------
-ErrorDocument 404 /index.php
+# NOTE: koi ErrorDocument 404 redirect NAHI — missing asset ka 404 hamesha
+# seedha dikhe (agar index.php 404 par serve hota to CSS "chupchaap" fail
+# hota aur page unstyled dikhta bina kisi wajah ke).

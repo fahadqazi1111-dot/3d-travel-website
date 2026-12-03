@@ -69,6 +69,7 @@
   src: url('../fonts/files/inter-latin-wght-normal.woff2') format('woff2-variations');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+
 /* from: soft.css */
 /* fraunces-vietnamese-soft-normal */
 @font-face {
@@ -99,6 +100,7 @@
   src: url('../fonts/files/fraunces-latin-soft-normal.woff2') format('woff2-variations');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+
 /* from: soft-italic.css */
 /* fraunces-vietnamese-soft-italic */
 @font-face {
@@ -129,6 +131,7 @@
   src: url('../fonts/files/fraunces-latin-soft-italic.woff2') format('woff2-variations');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+
 /* from: 600.css */
 /* bricolage-grotesque-vietnamese-600-normal */
 @font-face {
@@ -159,6 +162,7 @@
   src: url('../fonts/files/bricolage-grotesque-latin-600-normal.woff2') format('woff2'), url('../fonts/files/bricolage-grotesque-latin-600-normal.woff') format('woff');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+
 /* from: 800.css */
 /* bricolage-grotesque-vietnamese-800-normal */
 @font-face {
@@ -189,6 +193,7 @@
   src: url('../fonts/files/bricolage-grotesque-latin-800-normal.woff2') format('woff2'), url('../fonts/files/bricolage-grotesque-latin-800-normal.woff') format('woff');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+
 /* from: 400.css */
 /* dm-sans-latin-ext-400-normal */
 @font-face {
@@ -209,6 +214,7 @@
   src: url('../fonts/files/dm-sans-latin-400-normal.woff2') format('woff2'), url('../fonts/files/dm-sans-latin-400-normal.woff') format('woff');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+
 /* from: 500.css */
 /* dm-sans-latin-ext-500-normal */
 @font-face {
@@ -229,6 +235,7 @@
   src: url('../fonts/files/dm-sans-latin-500-normal.woff2') format('woff2'), url('../fonts/files/dm-sans-latin-500-normal.woff') format('woff');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+
 /* from: 700.css */
 /* dm-sans-latin-ext-700-normal */
 @font-face {
@@ -249,6 +256,7 @@
   src: url('../fonts/files/dm-sans-latin-700-normal.woff2') format('woff2'), url('../fonts/files/dm-sans-latin-700-normal.woff') format('woff');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+
 
 /*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
 @layer properties;
@@ -3637,10 +3645,15 @@
   padding: calc(env(safe-area-inset-top, 0px) + 14px) clamp(12px, 3vw, 32px) 0;
   display: flex;
   justify-content: center;
+  /* hard guard: horizontal-only clip — bar ka content kabhi viewport se
+     bahar na jaye. Vertical axis visible rehta hai is liye .lang-menu
+     (dropdown bar ke NEECHE khulta hai) clip nahi hota. */
+  overflow-x: clip;
 }
 .travora .bar {
   position: relative;
   width: min(1240px, 100%);
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -3677,6 +3690,10 @@
   display: flex;
   gap: 2px;
   margin-left: auto;
+  /* hard guard: nav khud kabhi flex/grid item ki tarah container ko push
+     na kare — shrink allowed, wrap kabhi nahi (links nowrap hi rahenge) */
+  min-width: 0;
+  flex-wrap: nowrap;
 }
 .travora nav a {
   text-decoration: none;
@@ -3764,6 +3781,53 @@
     padding: 9px 7px;
     font-size: 0.84rem;
     letter-spacing: 0;
+  }
+}
+/* ---- long-language (hi/tl) compaction — html[lang] par targeted ----------
+   Filipino ("Mga tour / Destinasyon / Serbisyo") aur Hindi labels English
+   se lambe hain — ye lang-specific tiers unhe aur compact karte hain taaki
+   WhatsApp button / language dropdown kabhi viewport se bahar na jayein.
+   English (html[lang="en"]) selectors match hi nahi karta, is liye English
+   desktop layout 1440px+ par bilkul untouched rehta hai. */
+@media (min-width: 941px) {
+  html[lang="tl"] .travora .bar nav a,
+  html[lang="hi"] .travora .bar nav a {
+    padding: 9px 11px;
+    font-size: 0.86rem;
+  }
+}
+@media (min-width: 941px) and (max-width: 1440px) {
+  html[lang="tl"] .travora .bar nav a,
+  html[lang="hi"] .travora .bar nav a {
+    padding: 9px 9px;
+    font-size: 0.84rem;
+    letter-spacing: 0;
+  }
+  /* WhatsApp CTA hi/tl me is tier par hi icon-only (English full label
+     rakhta hai) — wahi sr-only pattern jo 1240px valve use karta hai */
+  html[lang="tl"] .travora .bar > .hd-right .btn .btn-t,
+  html[lang="hi"] .travora .bar > .hd-right .btn .btn-t {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  html[lang="tl"] .travora .bar > .hd-right .btn,
+  html[lang="hi"] .travora .bar > .hd-right .btn {
+    padding: 11px 14px;
+  }
+}
+@media (min-width: 941px) and (max-width: 1200px) {
+  html[lang="tl"] .travora .bar nav a,
+  html[lang="hi"] .travora .bar nav a {
+    padding: 9px 6px;
+    font-size: 0.8rem;
+  }
+  html[lang="tl"] .travora .logo,
+  html[lang="hi"] .travora .logo {
+    font-size: 1.02rem;
   }
 }
 
@@ -3863,135 +3927,6 @@
   padding: 11px 22px;
   font-size: 0.92rem;
   white-space: nowrap;
-}
-
-/* ---------------- language switcher ---------------- */
-.travora .bar > .hd-right {
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.travora .lang {
-  position: relative;
-}
-.travora .lang-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 42px;
-  padding: 0 13px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
-  cursor: pointer;
-  font-weight: 700;
-  font-size: 0.86rem;
-  letter-spacing: 0.04em;
-  transition: background 0.2s, border-color 0.2s, transform 0.2s;
-}
-.travora .lang-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 210, 148, 0.5);
-}
-.travora .lang-btn:active {
-  transform: scale(0.96);
-}
-.travora .lang-globe {
-  width: 17px;
-  height: 17px;
-  flex: none;
-}
-.travora .lang-chev {
-  width: 13px;
-  height: 13px;
-  flex: none;
-  transition: transform 0.2s;
-}
-.travora .lang.open .lang-chev {
-  transform: rotate(180deg);
-}
-.travora .lang-menu {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 10px);
-  min-width: 178px;
-  padding: 6px;
-  border-radius: 18px;
-  border: 1px solid var(--line);
-  background: rgba(6, 16, 30, 0.97);
-  box-shadow: 0 18px 44px rgba(2, 8, 18, 0.45);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  z-index: 40;
-}
-.travora .lang-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  text-decoration: none;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 0.92rem;
-  font-weight: 600;
-  transition: background 0.15s, color 0.15s;
-}
-.travora .lang-item:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-}
-.travora .lang-item.active {
-  background: rgba(255, 170, 80, 0.14);
-  color: var(--a);
-}
-.travora .lang-check {
-  width: 15px;
-  height: 15px;
-  flex: none;
-}
-/* mobile: hide the bar dropdown, show pills inside the burger menu */
-.travora .hd-lang-row {
-  display: none;
-}
-@media (max-width: 940px) {
-  .travora .lang {
-    display: none;
-  }
-  .travora .hd-right {
-    margin-left: auto;
-  }
-  .travora .hd-lang-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    padding: 10px 6px 4px;
-    margin-top: 6px;
-    border-top: 1px solid var(--line);
-  }
-  .travora .hd-lang-pill {
-    flex: 1 1 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 11px 16px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.06);
-    color: rgba(255, 255, 255, 0.88);
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 0.95rem;
-  }
-  .travora .hd-lang-pill.active {
-    background: rgba(255, 170, 80, 0.16);
-    border-color: rgba(255, 170, 80, 0.45);
-    color: var(--a);
-  }
 }
 
 /* ---------------- mobile menu ---------------- */
@@ -4647,7 +4582,7 @@
 .travora .sound-btn:active {
   transform: scale(0.94);
 }
-/* waiting for the first tap (browser autoplay rules) — soft invite pulse */
+/* waiting for the first tap (browser autoplay rules) - soft invite pulse */
 .travora .sound-btn.awaiting::after {
   content: '';
   position: absolute;
@@ -4658,15 +4593,8 @@
   pointer-events: none;
 }
 @keyframes snd-await {
-  0% {
-    transform: scale(0.8);
-    opacity: 0.95;
-  }
-  70%,
-  100% {
-    transform: scale(1.3);
-    opacity: 0;
-  }
+  0% { transform: scale(0.8); opacity: 0.95; }
+  70%, 100% { transform: scale(1.3); opacity: 0; }
 }
 .travora .sound-btn .snd-ic {
   width: 20px;
@@ -4774,6 +4702,135 @@
 }
 
 
+
+/* ---------------- language switcher ---------------- */
+.travora .bar > .hd-right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.travora .lang {
+  position: relative;
+}
+.travora .lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.travora .lang-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 210, 148, 0.5);
+}
+.travora .lang-btn:active {
+  transform: scale(0.96);
+}
+.travora .lang-globe {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.travora .lang-chev {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  transition: transform 0.2s;
+}
+.travora .lang.open .lang-chev {
+  transform: rotate(180deg);
+}
+.travora .lang-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  min-width: 178px;
+  padding: 6px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(6, 16, 30, 0.97);
+  box-shadow: 0 18px 44px rgba(2, 8, 18, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 40;
+}
+.travora .lang-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+}
+.travora .lang-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.travora .lang-item.active {
+  background: rgba(255, 170, 80, 0.14);
+  color: var(--a);
+}
+.travora .lang-check {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+/* mobile: hide the bar dropdown, show pills inside the burger menu */
+.travora .hd-lang-row {
+  display: none;
+}
+@media (max-width: 940px) {
+  .travora .lang {
+    display: none;
+  }
+  .travora .hd-right {
+    margin-left: auto;
+  }
+  .travora .hd-lang-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 10px 6px 4px;
+    margin-top: 6px;
+    border-top: 1px solid var(--line);
+  }
+  .travora .hd-lang-pill {
+    flex: 1 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.88);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .travora .hd-lang-pill.active {
+    background: rgba(255, 170, 80, 0.16);
+    border-color: rgba(255, 170, 80, 0.45);
+    color: var(--a);
+  }
+}
 
 /* ============================================================
    ARCHIPELAGO & CO. — PHP site custom layer

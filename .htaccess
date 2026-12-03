@@ -1,17 +1,7 @@
-# TRAVORA - Apache/LiteSpeed (Hostinger) configuration
-
-# Directory listing off
-Options -Indexes
+# TRAVORA / ARCHIPELAGO & CO. — Apache/LiteSpeed (Hostinger) configuration
 
 # Default page
 DirectoryIndex index.php index.html
-
-# ---------- Security headers ----------
-<IfModule mod_headers.c>
-  Header set X-Content-Type-Options "nosniff"
-  Header set X-Frame-Options "SAMEORIGIN"
-  Header set Referrer-Policy "strict-origin-when-cross-origin"
-</IfModule>
 
 # ---------- GZIP compression (fast loading) ----------
 <IfModule mod_deflate.c>
@@ -33,8 +23,19 @@ DirectoryIndex index.php index.html
   ExpiresByType audio/mpeg "access plus 1 month"
 </IfModule>
 
-# ---------- Protect config file ----------
-<Files "config.php">
+# ---------- Correct MIME types ----------
+AddType text/css                .css
+AddType application/javascript  .js
+AddType image/svg+xml           .svg
+AddType image/webp              .webp
+AddType font/woff2              .woff2
+AddType font/woff               .woff
+
+# ---------- Protect config + database files ----------
+# NOTE: check.php jaan-boojh kar accessible hai (ye DB password kabhi
+# nahi dikhata, sirf OK/FAIL status) — deploy diagnosis ke liye. Deploy
+# sahi hone ke baad isse DELETE kar dein (README step 5).
+<FilesMatch "^(config\.php|config\.local\.php|schema\.sqlite\.sql|database\.sql)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
@@ -42,15 +43,31 @@ DirectoryIndex index.php index.html
     Order allow,deny
     Deny from all
   </IfModule>
-</Files>
+</FilesMatch>
 
-# ---------- Protect includes folder (double protection) ----------
+# SQLite DB file (zero-config mode) — web access band
+<FilesMatch "\.(sqlite|sqlite3|db|sql)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# ---------- Protect includes folder ----------
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule ^includes/ - [F,L]
-  RewriteRule ^local\.sqlite$ - [F,L]
 </IfModule>
 
-# NOTE: koi ErrorDocument 404 redirect NAHI — missing asset ka 404 hamesha
-# seedha dikhe (agar index.php 404 par serve hota to CSS "chupchaap" fail
-# hota aur page unstyled dikhta bina kisi wajah ke).
+# NOTE:
+# 1) `Options -Indexes` hata diya gaya — kuch hosts par ye 500 error deta
+#    hai. Directory listing includes/ + uploads/ ke .htaccess se pehle hi
+#    protected hain.
+# 2) X-Content-Type-Options header ab sirf PHP responses par hai
+#    (static CSS/JS par nosniff kuch setups mein stylesheet reject
+#    karwa deta tha). check.php usko handle karta hai.
+# 3) koi ErrorDocument 404 redirect NAHI — missing asset ka 404 hamesha
+#    seedha dikhe.

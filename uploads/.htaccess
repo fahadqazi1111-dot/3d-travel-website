@@ -1,7 +1,16 @@
-# Uploads folder protection
-# Koi PHP/file execution nahi - sirf images serve karna
+# Uploads folder — images serve karo, PHP execution kabhi nahi
+RewriteEngine Off
 
-<FilesMatch "\.(?i:php|phtml|php3|php4|php5|php7|phps|cgi|pl|py|sh|asp|aspx)$">
+<IfModule mod_authz_core.c>
+  Require all granted
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Allow from all
+</IfModule>
+
+# Kisi bhi PHP file ko execute na karo (sirf images serve hon)
+<FilesMatch "\.(php|phtml|php\d)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
@@ -11,15 +20,8 @@
   </IfModule>
 </FilesMatch>
 
-Options -Indexes -ExecCGI
-RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .phps
-RemoveType .php .phtml .php3 .php4 .php5 .php7 .phps
-
-# Image caching
-<IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresByType image/jpeg "access plus 1 month"
-  ExpiresByType image/png "access plus 1 month"
-  ExpiresByType image/webp "access plus 1 month"
-  ExpiresByType image/gif "access plus 1 month"
-</IfModule>
+AddType image/jpeg .jpg .jpeg
+AddType image/png  .png
+AddType image/webp .webp
+AddType image/gif  .gif
+AddDefaultCharset UTF-8

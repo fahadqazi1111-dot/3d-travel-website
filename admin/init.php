@@ -4,6 +4,14 @@
  */
 require_once dirname(__DIR__) . '/includes/functions.php';
 
+/* Admin pages dynamic hain — browser/LiteSpeed cache par kabhi mat do
+   (warna settings save karne par purana page dikhta hai). */
+if (!headers_sent()) {
+    header('Cache-Control: no-cache, must-revalidate, max-age=0');
+    header('X-LiteSpeed-Cache-Control: no-cache');
+    header('Vary: Cookie');
+}
+
 if (!defined('ADMIN_AREA')) { define('ADMIN_AREA', true); }
 
 // Admin login ho to header("Location") fresh rakhne ke liye

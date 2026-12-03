@@ -10,6 +10,15 @@ if (!defined('ROOT_PATH')) {
 require_once ROOT_PATH . '/includes/functions.php';
 require_once ROOT_PATH . '/includes/content.php';
 
+/* Dynamic HTML ko kabhi cache mat karo (browser + LiteSpeed/CDN).
+   Iske bina language switch (?lang=en/hi/tl) par purana cached page
+   dikh sakta hai aur purani tooti hui asset response bhi chipakti hai. */
+if (!headers_sent()) {
+    header('Cache-Control: no-cache, must-revalidate, max-age=0');
+    header('X-LiteSpeed-Cache-Control: no-cache');
+    header('Vary: Cookie');
+}
+
 $navMode   = $navMode ?? 'home';
 $pageTitle = $pageTitle ?? (brand() . ' — ' . setting('brand_tagline', 'India ⇄ Philippines Travel Specialist'));
 $pageDesc  = $pageDesc ?? 'The specialist travel brand for the India–Philippines corridor in both directions: visa-free Philippines packages from India (14-day visa-free entry, non-stop Delhi–Manila since Oct 2025), Kerala Ayurveda wellness retreats for Filipino travelers, honeymoons, island-hopping and corporate MICE. INR pricing, vegetarian/Jain meals, WhatsApp-first support.';

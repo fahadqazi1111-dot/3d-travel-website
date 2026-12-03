@@ -255,14 +255,16 @@ function url(string $path = ''): string
 }
 
 /**
- * Asset cache-buster: file-mtime version query (?v=<mtime>).
- * Har deploy/code-change par browsers cache automatically refresh karte hain
- * — purane JS/CSS kabhi serve nahi hota (favicon, sound fix, sab ke liye).
+ * Asset cache-buster: file-mtime version + release salt (?v=<mtime>-rN).
+ * Har deploy par ASSET_RELEASE badalte hi URLs change ho jate hain — koi
+ * bhi purana cached copy (browser/LiteSpeed/CDN jo 404 ya toota response
+ * cache kar chuka ho) naya asset zaroor fetch karta hai.
  */
 function asset_v(string $relPath): string
 {
     $file = ROOT_PATH . '/' . ltrim($relPath, '/');
-    return is_file($file) ? (string) filemtime($file) : '1';
+    $mtime = is_file($file) ? (string) filemtime($file) : '1';
+    return $mtime . '-' . (defined('ASSET_RELEASE') ? ASSET_RELEASE : 'r1');
 }
 
 /**

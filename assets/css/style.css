@@ -4009,7 +4009,7 @@
   height: 100svh;
   overflow: hidden;
   contain: layout paint;
-  background: linear-gradient(#f7a97c, #4fb4ff);
+  background: #0a0f1a;          /* dark pre-load backdrop (no blue flash) */
 }
 .travora #cvhost {
   position: absolute;
@@ -4330,6 +4330,7 @@
   overflow: hidden;
   pointer-events: none;
   transition: opacity 1.1s ease 0.15s;
+  display: none;                /* removed blue pre-load fallback on all templates */
 }
 .travora .poster-sky i {
   display: block;

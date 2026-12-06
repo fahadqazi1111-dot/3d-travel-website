@@ -7,7 +7,7 @@ $pageTitle = 'Site Settings';
 /* Settings keys jo is panel se manage hoti hain */
 $settingKeys = [
     'brand_name', 'brand_tagline', 'wa_number', 'phone_display', 'contact_email',
-    'cities', 'desks_line', 'hero_audio_default', 'footer_about', 'footer_credit',
+    'cities', 'desks_line', 'hero_style', 'hero_audio_default', 'footer_about', 'footer_credit',
     'meta_title', 'notify_email',
 ];
 
@@ -61,7 +61,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!array_key_exists($k, $_POST)) {
             continue;
         }
-        save_setting($k, trim((string) $_POST[$k]));
+        $val = trim((string) $_POST[$k]);
+        if ($k === 'hero_style') {
+            $val = array_key_exists($val, hero_styles()) ? $val : 'cinematic';
+        }
+        save_setting($k, $val);
     }
     flash_set('success', 'Settings save ho gayi hain.');
     header('Location: settings.php');
@@ -73,6 +77,7 @@ require __DIR__ . '/includes/admin_header.php';
 $s = settings();
 $V = function (string $k, string $d = '') use ($s) { return e($s[$k] ?? $d); };
 $audioDefault = ($s['hero_audio_default'] ?? 'on') === 'off' ? 'off' : 'on';
+$heroStyle = hero_style();
 $account = qrow('SELECT * FROM admin_users WHERE id = ?', [$_SESSION['admin_id']]);
 $loginName = $account['username'] ?? 'admin';
 ?>
@@ -132,6 +137,25 @@ $loginName = $account['username'] ?? 'admin';
       <div class="a-card">
         <div class="a-card-head"><h2>Hero</h2></div>
         <div class="a-card-body a-form">
+          <div class="a-group">
+            <label>Hero Section (prebuilt styles)</label>
+            <div class="hero-style-grid">
+              <?php foreach (hero_styles() as $code => $info): ?>
+              <div class="hero-style-card<?php echo $heroStyle === $code ? ' selected' : ''; ?>" data-style="<?php echo e($code); ?>">
+                <label class="hero-style-pick">
+                  <input type="radio" name="hero_style" value="<?php echo e($code); ?>" <?php echo $heroStyle === $code ? 'checked' : ''; ?>>
+                  <span class="hero-style-thumb hero-style-thumb--<?php echo e($code); ?>" aria-hidden="true"></span>
+                  <span class="hero-style-meta">
+                    <span class="hero-style-name"><?php echo e($info['label']); ?></span>
+                    <span class="hero-style-tag"><?php echo $info['type'] === 'pro' ? 'Pro' : 'Simple'; ?> · <?php echo e($code); ?></span>
+                  </span>
+                </label>
+                <button type="button" class="hero-style-preview-btn" data-style="<?php echo e($code); ?>">Preview</button>
+              </div>
+              <?php endforeach; ?>
+            </div>
+            <span class="hint">Home page ka hero section choose karein. <strong>Cinematic</strong> = aapki di hui video, scroll se scrub hoti hai (scroll down = aage, scroll up = peeche, smooth). <strong>3D Flight World</strong> = original legacy engine. <strong>Aurora</strong> = lightweight procedural aurora sky. <strong>Poster</strong> = static image + Ken Burns parallax. <strong>Preview</strong> button se koi bhi style live dekhein, phir <strong>Save</strong> se apply karein.</span>
+          </div>
           <div class="a-group">
             <label>Hero Cabin-Sound Default State</label>
             <div class="radio-pills">
@@ -242,5 +266,36 @@ $loginName = $account['username'] ?? 'admin';
     </form>
   </div>
 </div>
+
+<!-- Hero live-preview modal — admin can see any hero section before applying -->
+<div id="heroPreviewModal" class="hero-preview-modal" role="dialog" aria-modal="true" aria-label="Hero section preview">
+  <div class="hero-preview-box">
+    <button type="button" class="hero-preview-close" aria-label="Close preview">&times;</button>
+    <iframe id="heroPreviewFrame" src="about:blank" title="Hero preview"></iframe>
+    <div class="hero-preview-hint">Scroll inside to preview the hero &middot; Esc to close</div>
+  </div>
+</div>
+<script>
+(function () {
+  var modal = document.getElementById('heroPreviewModal');
+  var frame = document.getElementById('heroPreviewFrame');
+  if (!modal || !frame) return;
+  var base = <?php echo json_encode(url('index.php')); ?>;
+  function open(style) {
+    frame.src = base + '?hero_preview=' + encodeURIComponent(style);
+    modal.classList.add('open');
+  }
+  function close() {
+    modal.classList.remove('open');
+    frame.src = 'about:blank';
+  }
+  document.querySelectorAll('.hero-style-preview-btn').forEach(function (b) {
+    b.addEventListener('click', function () { open(b.getAttribute('data-style')); });
+  });
+  modal.querySelector('.hero-preview-close').addEventListener('click', close);
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
 
 <?php require __DIR__ . '/includes/admin_footer.php'; ?>

@@ -44,7 +44,12 @@ $preloadHero = $preloadHero ?? false;
 <link rel="apple-touch-icon" sizes="180x180" href="<?php echo e(url('assets/img/apple-touch-icon.png')); ?>?v=2">
 <meta name="apple-mobile-web-app-title" content="<?php echo e(brand()); ?>">
 <?php if ($preloadHero): ?>
-<link rel="modulepreload" href="<?php echo e(url('assets/travora/travora-world.js') . '?v=' . asset_v('assets/travora/travora-world.js')); ?>" fetchpriority="high">
+<link rel="modulepreload" href="<?php echo e(url('assets/travora/' . hero_engine_file()) . '?v=' . asset_v('assets/travora/' . hero_engine_file())); ?>" fetchpriority="high">
+<?php if (hero_style() === 'cinematic'): ?>
+<link rel="preload" as="video" href="<?php echo e(url('assets/hero-pano/flight.mp4')); ?>" fetchpriority="high">
+<?php elseif (hero_style() === 'poster'): ?>
+<link rel="preload" as="image" href="<?php echo e(url('assets/img/hero-el-nido.webp')); ?>">
+<?php endif; ?>
 <link rel="preload" as="audio" href="<?php echo e(url('assets/audio/jet-cabin.mp3')); ?>">
 <?php endif; ?>
 <link rel="stylesheet" href="<?php echo e(url('assets/css/style.css') . '?v=' . asset_v('assets/css/style.css')); ?>">

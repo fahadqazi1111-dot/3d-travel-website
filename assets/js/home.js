@@ -27,8 +27,11 @@
       var script = document.createElement('script');
       script.id = 'travora-world-script';
       script.type = 'module';
-      script.src = (document.querySelector('script[src*="home.js"]').src.split('/assets/')[0]) + '/assets/travora/travora-world.js';
-      /* Agar 3D world script hi load na ho (slow network / blocked),
+      /* Hero engine is chosen by admin (Site Settings → Hero Section).
+         root[data-hero-engine] holds the filename for the selected style. */
+      var heroEngine = root.getAttribute('data-hero-engine') || 'hero-scene.js';
+      script.src = (document.querySelector('script[src*="home.js"]').src.split('/assets/')[0]) + '/assets/travora/' + heroEngine;
+      /* Agar hero scene script load na ho (slow network / blocked),
          poster-sky fallback par switch karo — board kabhi stuck nahi rehta. */
       script.addEventListener('error', function () { root.classList.add('no3d'); });
       document.body.appendChild(script);

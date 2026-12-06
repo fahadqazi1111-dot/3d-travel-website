@@ -239,6 +239,35 @@ function save_setting(string $key, string $value): void
     settings(true); // refresh cache
 }
 
+/* ================= HERO STYLE SWITCHER =================
+   Prebuilt hero sections — admin Site Settings se choose karte hain.
+   Har style ka apna engine file hai (assets/travora/*.js). */
+function hero_styles(): array
+{
+    return [
+        'cinematic' => ['label' => 'Cinematic Day→Night Flight', 'engine' => 'hero-scene.js',     'type' => 'pro'],
+        'original'  => ['label' => '3D Flight World (legacy)',   'engine' => 'travora-world.js',  'type' => 'pro'],
+        'aurora'    => ['label' => 'Aurora Sky',                 'engine' => 'aurora-scene.js',   'type' => 'simple'],
+        'poster'    => ['label' => 'Poster Parallax',            'engine' => 'poster-scene.js',   'type' => 'simple'],
+    ];
+}
+function hero_style(): string
+{
+    /* Admin live-preview override (?hero_preview=style) — visual only,
+       nothing is saved. Lets the admin see a hero section before applying. */
+    $preview = isset($_GET['hero_preview']) ? (string) $_GET['hero_preview'] : '';
+    if ($preview !== '' && array_key_exists($preview, hero_styles())) {
+        return $preview;
+    }
+    $s = setting('hero_style', 'cinematic');
+    return array_key_exists($s, hero_styles()) ? $s : 'cinematic';
+}
+function hero_engine_file(): string
+{
+    $all = hero_styles();
+    return $all[hero_style()]['engine'] ?? 'hero-scene.js';
+}
+
 /* ================= OUTPUT / SECURITY ================= */
 
 function e($str): string

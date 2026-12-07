@@ -79,10 +79,8 @@
   window.addEventListener('resize', resize, { passive: true });
   window.addEventListener('orientationchange', resize, { passive: true });
 
-  /* ---- our own loading bar (independent of the site .board) ---- */
-  const bar = document.createElement('div');
-  bar.style.cssText = 'position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#f7a97c,#fff);z-index:5;transition:width .12s ease;box-shadow:0 0 12px rgba(255,200,140,.7)';
-  host.appendChild(bar);
+  /* (No visible loading bar — the instant poster already gives a
+     background, and frame extraction happens silently in the background.) */
 
   /* ---- video element (off-DOM; used only to source frames) ---- */
   const video = document.createElement('video');
@@ -176,7 +174,7 @@
   }
 
   function startExtraction() {
-    if (!hasCIB) { reveal(); try { bar.remove(); } catch (e) {} return; }   // fallback: no extraction
+    if (!hasCIB) { reveal(); return; }   // fallback: no extraction
     const n = Math.max(2, Math.round(duration * EXTRACT_FPS));
     const interval = duration / n;     // media-time between captures
     frames = new Array(n);
@@ -189,16 +187,12 @@
       try { video.pause(); } catch (e) {}
       // drop any nulls (failed captures) and compact
       frames = frames.filter(Boolean);
-      bar.style.width = '100%';
       reveal();
-      window.setTimeout(() => { bar.style.opacity = '0'; }, 400);
-      window.setTimeout(() => { try { bar.remove(); } catch (e) {} }, 900);
     };
 
     const captureAt = (idx) => {
       createImageBitmap(video).then((bmp) => {
         frames[idx] = bmp;
-        bar.style.width = ((captured / n) * 100).toFixed(1) + '%';
         if (idx === 0) reveal();                       // show first frame immediately
       }).catch(() => {});
     };

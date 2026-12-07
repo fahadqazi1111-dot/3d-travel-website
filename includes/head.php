@@ -46,7 +46,8 @@ $preloadHero = $preloadHero ?? false;
 <?php if ($preloadHero): ?>
 <link rel="modulepreload" href="<?php echo e(url('assets/travora/' . hero_engine_file()) . '?v=' . asset_v('assets/travora/' . hero_engine_file())); ?>" fetchpriority="high">
 <?php if (hero_style() === 'cinematic'): ?>
-<link rel="preload" as="video" href="<?php echo e(url('assets/hero-pano/flight.mp4')); ?>" fetchpriority="high">
+<link rel="preload" as="image" href="<?php echo e(url('assets/hero-pano/flight-poster.jpg')); ?>" fetchpriority="high">
+<link rel="preload" as="video" href="<?php echo e(url('assets/hero-pano/flight.mp4')); ?>">
 <?php elseif (hero_style() === 'poster'): ?>
 <link rel="preload" as="image" href="<?php echo e(url('assets/img/hero-el-nido.webp')); ?>">
 <?php endif; ?>

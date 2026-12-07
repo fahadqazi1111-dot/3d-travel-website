@@ -33,6 +33,7 @@
   if (!root || !host) return;
 
   const VIDEO_SRC = new URL('../hero-pano/flight.mp4', import.meta.url).href;
+  const POSTER_SRC = new URL('../hero-pano/flight-poster.jpg', import.meta.url).href;
   const EXTRACT_FPS = 12;                 // frames per second to pre-decode
 
   /* ---- canvas (loader contract) ---- */
@@ -102,6 +103,18 @@
   let revealed = false;
   let displayFrame = 0;
   let lastDrawnIdx = -1;
+  let posterImg = null;     // instant first-frame poster (shown before video frames are ready)
+
+  /* INSTANT POSTER: a tiny JPEG of the first frame (94KB) loads in a blink
+     and is painted to the canvas the moment it arrives — so the hero
+     background appears essentially instantly when the site opens, instead
+     of staying blank for the ~5s it takes to download + extract the video. */
+  const poster = new Image();
+  poster.onload = () => {
+    posterImg = poster;
+    reveal();              /* show the canvas with the poster immediately */
+  };
+  poster.src = POSTER_SRC;
 
   function reveal() {
     if (revealed) return;
@@ -118,7 +131,7 @@
         /* landscape: 1:1 at video native (crispest) */
         ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
       } else {
-        /* portrait mobile: clamped cover — guarantee ≥58% of the video width
+        /* portrait mobile: clamped cover — guarantee ≥85% of the video width
            stays visible (plane's wings stay in frame), letterbox the rest
            with the dark hero backdrop. */
         const cw = canvas.width, ch = canvas.height;
@@ -138,8 +151,13 @@
     } catch (e) {}
   }
   function paintCurrent() {
-    if (!frames.length) return;
-    drawFrame(frames[clamp(Math.round(displayFrame), 0, frames.length - 1)]);
+    /* Video frames ready → scrub with them. Otherwise show the instant poster
+       (if loaded) so the bg is never blank while the video extracts. */
+    if (frames.length) {
+      drawFrame(frames[clamp(Math.round(displayFrame), 0, frames.length - 1)]);
+    } else if (posterImg) {
+      drawFrame(posterImg);
+    }
   }
 
   /* ---- PLAY-BASED frame extraction (reliable, no seeking) ----
@@ -214,9 +232,9 @@
       requestAnimationFrame(tick);
     }
 
-    try { video.playbackRate = 2; } catch (e) {}        // halve extraction time
+    try { video.playbackRate = 4; } catch (e) {}        // 4× → extraction finishes in ~2s
     video.play().catch(() => {});
-    window.setTimeout(finish, (duration / 2) * 1000 + 4000);  // safety
+    window.setTimeout(finish, (duration / 4) * 1000 + 4000);  // safety
   }
 
   let extractionStarted = false;

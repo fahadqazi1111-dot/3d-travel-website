@@ -24,7 +24,7 @@
 
   const SPRITE_SRC = new URL('../hero-pano/flight-sprite.jpg', import.meta.url).href;
   const POSTER_SRC = new URL('../hero-pano/flight-poster.jpg', import.meta.url).href;
-  const COLS = 12, ROWS = 8;              /* sprite grid → 96 frames */
+  const COLS = 8, ROWS = 8;               /* sprite grid → 64 frames */
   const FRAME_W = 1280, FRAME_H = 720;    /* per-frame size in the sprite (native HD) */
   const TOTAL = COLS * ROWS;
 
@@ -62,40 +62,8 @@
   window.addEventListener('resize', resize, { passive: true });
   window.addEventListener('orientationchange', resize, { passive: true });
 
-  /* ---- "Preparing Your Flight" loader (shows until the sprite is ready) ----
-     A tasteful, responsive little animation: a plane flies along a dashed
-     flight path above the label. Fades out the moment scrubbing goes live. */
-  const loader = document.createElement('div');
-  loader.className = 'hero-flight-loader';
-  loader.innerHTML =
-    '<div class="hero-flight-track"><svg class="hero-flight-plane" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.2 7.5L22 14v2l-7.8-2.2L13 20l2 1.5V23l-3-1-3 1v-1.5L11 20l-1.2-6.2L2 16v-2l7.8-4.5z"/></svg></div>' +
-    '<span class="hero-flight-label">Preparing Your Flight</span>';
-  loader.style.cssText = 'position:absolute;left:50%;bottom:18%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:6;pointer-events:none;transition:opacity .6s ease;color:rgba(255,255,255,.92);text-shadow:0 2px 12px rgba(0,0,0,.6)';
-  const track = loader.querySelector('.hero-flight-track');
-  const plane = loader.querySelector('.hero-flight-plane');
-  const label = loader.querySelector('.hero-flight-label');
-  track.style.cssText = 'position:relative;width:140px;height:18px;border-top:2px dashed rgba(255,255,255,.4)';
-  plane.style.cssText = 'position:absolute;top:-10px;left:0;width:20px;height:20px;color:#ffd394;filter:drop-shadow(0 0 6px rgba(255,180,90,.7))';
-  label.style.cssText = 'font-size:.72rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;opacity:.9';
-  host.appendChild(loader);
-  /* fly the plane along the dashed path, looping */
-  plane.animate(
-    [{ transform: 'translateX(0)' }, { transform: 'translateX(124px)' }],
-    { duration: 1800, iterations: Infinity, easing: 'cubic-bezier(.4,0,.6,1)' }
-  );
-  const loaderStart = performance.now();
-  let loaderHidden = false;
-  function hideLoader() {
-    if (loaderHidden) return;
-    /* Keep the animation on screen for a brief, consistent intro moment so
-       the "Preparing Your Flight" beat always reads — even when the sprite
-       is already cached and scrubbing is live underneath. */
-    const elapsed = performance.now() - loaderStart;
-    if (elapsed < 800) { window.setTimeout(hideLoader, 800 - elapsed); return; }
-    loaderHidden = true;
-    loader.style.opacity = '0';
-    window.setTimeout(() => { try { loader.remove(); } catch (e) {} }, 650);
-  }
+  /* (No "Preparing Your Flight" loader — the instant poster already gives a
+     background the moment the site opens, so no separate loading UI is shown.) */
 
   /* ---- helpers ---- */
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -113,15 +81,8 @@
   poster.src = POSTER_SRC;
 
   const spriteImg = new Image();
-  spriteImg.onload = () => {
-    sprite = spriteImg;
-    reveal();
-    hideLoader();           /* sprite ready → scrubbing live → fade out the loader */
-  };
-  spriteImg.onerror = hideLoader;   /* if the sprite fails, don't leave the loader up */
+  spriteImg.onload = () => { sprite = spriteImg; reveal(); };
   spriteImg.src = SPRITE_SRC;
-  /* safety: never let the loader stay more than 8s (e.g. slow connection) */
-  window.setTimeout(hideLoader, 8000);
 
   function reveal() {
     if (revealed) return;

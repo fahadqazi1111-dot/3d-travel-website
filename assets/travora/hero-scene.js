@@ -43,24 +43,40 @@
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
 
-  let W = 1280, H = 720;
+  let W = 1280, H = 720, dpr = 1, portraitMode = false;
   function resize() {
-    /* Canvas internal = video NATIVE resolution so drawImage is 1:1 (no
-       in-canvas upscale → crispest possible). CSS object-fit:cover then
-       scales the canvas to fill the hero (single, browser-handled upscale). */
     const vw = video.videoWidth || 1280;
     const vh = video.videoHeight || 720;
-    if (canvas.width !== vw) canvas.width = vw;
-    if (canvas.height !== vh) canvas.height = vh;
-    W = vw; H = vh;
-    canvas.style.objectFit = 'cover';
+    const videoAspect = vw / vh;
+    const r = host.getBoundingClientRect();
+    const hostAspect = r.width / Math.max(1, r.height);
+    portraitMode = hostAspect < videoAspect;     /* portrait/narrow = mobile */
+
     canvas.style.width = '100%';
     canvas.style.height = '100%';
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
+
+    if (portraitMode) {
+      /* PORTRAIT (mobile): hero-sized canvas; drawFrame does a CLAMPED cover
+         that keeps ≥58% of the video width visible so the plane's wings stay
+         in frame, with dark letterbox top/bottom. Video is downscaled → crisp. */
+      dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      canvas.width  = Math.max(1, Math.round(r.width * dpr));
+      canvas.height = Math.max(1, Math.round(r.height * dpr));
+      canvas.style.objectFit = 'fill';            /* we letterbox ourselves */
+    } else {
+      /* LANDSCAPE (desktop): canvas = video NATIVE → drawImage is 1:1 (crisp),
+         CSS object-fit:cover fills the hero with minimal crop. */
+      canvas.width  = vw;
+      canvas.height = vh;
+      canvas.style.objectFit = 'cover';
+    }
+    W = canvas.width; H = canvas.height;
     paintCurrent();
   }
   window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('orientationchange', resize, { passive: true });
 
   /* ---- our own loading bar (independent of the site .board) ---- */
   const bar = document.createElement('div');
@@ -97,9 +113,29 @@
 
   function drawFrame(bmp) {
     if (!bmp) return;
-    /* 1:1 draw at video native — canvas is sized to the video native res,
-       so this is pixel-perfect with no internal scaling (sharpest). */
-    try { ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height); } catch (e) {}
+    try {
+      if (!portraitMode) {
+        /* landscape: 1:1 at video native (crispest) */
+        ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+      } else {
+        /* portrait mobile: clamped cover — guarantee ≥58% of the video width
+           stays visible (plane's wings stay in frame), letterbox the rest
+           with the dark hero backdrop. */
+        const cw = canvas.width, ch = canvas.height;
+        const vw = bmp.width, vh = bmp.height;
+        ctx.fillStyle = '#0a0f1a';
+        ctx.fillRect(0, 0, cw, ch);
+        const coverScale = Math.max(cw / vw, ch / vh);
+        const MIN_VISIBLE = 0.85;                 /* min fraction of video width visible — wings fully in frame with margin */
+        let scale = coverScale;
+        if (cw / (scale * vw) < MIN_VISIBLE) {
+          scale = cw / (MIN_VISIBLE * vw);        /* zoom out so wings fit */
+        }
+        const dw = vw * scale, dh = vh * scale;
+        const dx = (cw - dw) / 2, dy = (ch - dh) / 2;
+        ctx.drawImage(bmp, dx, dy, dw, dh);
+      }
+    } catch (e) {}
   }
   function paintCurrent() {
     if (!frames.length) return;

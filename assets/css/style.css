@@ -4227,8 +4227,11 @@
   }
   .travora .copy {
     left: 20px;
-    right: 40px;
+    right: 20px;
     bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(76px, 10vh, 96px));
+  }
+  .travora .copy .row {
+    gap: 12px;
   }
   .travora .route {
     right: 12px;

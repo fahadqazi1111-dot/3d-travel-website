@@ -1,29 +1,19 @@
 /* ============================================================
-   ARCHIPELAGO & CO. — hero-scene.js  (Scroll-Scrubbed Video Flight)
+   ARCHIPELAGO & CO. — hero-scene.js  (Scroll-Scrubbed Sprite Flight)
    ============================================================
-   Uses the ACTUAL supplied flight video (assets/hero-pano/flight.mp4),
-   scrubbed by scroll: scroll DOWN = forward, scroll UP = backward.
+   Scrubs the flight via a PRE-GENERATED SPRITE SHEET:
+     · assets/hero-pano/flight-sprite.jpg  (96 frames, 12×8 grid, 960×540)
 
-   BUTTERY-SMOOTH TECHNIQUE — no live seeking at scrub time:
-   On load we PRE-DECODE every frame of the video into an ImageBitmap
-   array. Scrubbing then just picks frames[i] and drawImage()s it —
-   zero currentTime seeks, zero decoder stalls, zero "jhatka". The
-   frame index eases toward the scroll target so it glides like butter,
-   and stops cleanly the instant scrolling settles.
+   Why a sprite sheet (not the <video> element):
+   · NO re-extraction on every page reload — the sprite is a static image
+     the browser HTTP-caches, so scrubbing is available the moment it loads.
+   · NO <video>.play()/requestVideoFrameCallback dependency → can't get
+     stuck if autoplay is blocked or rvfc doesn't fire.
+   · Scrubbing = drawImage(sprite, srcX, srcY, ...) → instant, GPU-backed,
+     buttery smooth (the eased frame index glides; no seeking at all).
 
-   Why this fixes the lag/jerk you saw:
-   · Setting <video>.currentTime is an async seek (10–100ms+, keyframe
-     dependent) — doing that per scroll frame caused the stutter and the
-     jerky stop. We don't seek at scrub time at all anymore.
-   · drawImage(ImageBitmap) is ~sub-millisecond, GPU-backed, and never
-     blocks → 60fps glide with no dropped frames.
-   · Full preload + frame extraction happen once, up front, behind a
-     progress bar. After that, scrubbing is free.
-
-   Frames are extracted at the video's native resolution (HD) with
-   high-quality smoothing, so the hero stays sharp.
-
-   Painted to a canvas (#c) so the site loader contract still works.
+   A tiny poster (flight-poster.jpg, 94KB) is painted instantly while the
+   sprite loads, so the background is never blank.
    ============================================================ */
 (() => {
   'use strict';
@@ -32,9 +22,11 @@
   const host = document.getElementById('cvhost');
   if (!root || !host) return;
 
-  const VIDEO_SRC = new URL('../hero-pano/flight.mp4', import.meta.url).href;
+  const SPRITE_SRC = new URL('../hero-pano/flight-sprite.jpg', import.meta.url).href;
   const POSTER_SRC = new URL('../hero-pano/flight-poster.jpg', import.meta.url).href;
-  const EXTRACT_FPS = 12;                 // frames per second to pre-decode
+  const COLS = 12, ROWS = 8;              /* sprite grid → 96 frames */
+  const FRAME_W = 960, FRAME_H = 540;     /* per-frame size in the sprite */
+  const TOTAL = COLS * ROWS;
 
   /* ---- canvas (loader contract) ---- */
   const canvas = document.createElement('canvas');
@@ -44,75 +36,50 @@
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
 
-  let W = 1280, H = 720, dpr = 1, portraitMode = false;
+  let portraitMode = false;
   function resize() {
-    const vw = video.videoWidth || 1280;
-    const vh = video.videoHeight || 720;
-    const videoAspect = vw / vh;
     const r = host.getBoundingClientRect();
     const hostAspect = r.width / Math.max(1, r.height);
-    portraitMode = hostAspect < videoAspect;     /* portrait/narrow = mobile */
-
+    portraitMode = hostAspect < (FRAME_W / FRAME_H);   /* portrait = mobile */
     canvas.style.width = '100%';
     canvas.style.height = '100%';
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-
     if (portraitMode) {
-      /* PORTRAIT (mobile): hero-sized canvas; drawFrame does a CLAMPED cover
-         that keeps ≥58% of the video width visible so the plane's wings stay
-         in frame, with dark letterbox top/bottom. Video is downscaled → crisp. */
-      dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      /* mobile: hero-sized canvas; drawFrame letterboxes manually */
+      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
       canvas.width  = Math.max(1, Math.round(r.width * dpr));
       canvas.height = Math.max(1, Math.round(r.height * dpr));
-      canvas.style.objectFit = 'fill';            /* we letterbox ourselves */
+      canvas.style.objectFit = 'fill';
     } else {
-      /* LANDSCAPE (desktop): canvas = video NATIVE → drawImage is 1:1 (crisp),
-         CSS object-fit:cover fills the hero with minimal crop. */
-      canvas.width  = vw;
-      canvas.height = vh;
+      /* desktop: canvas = frame native → 1:1 drawImage (crisp) */
+      canvas.width  = FRAME_W;
+      canvas.height = FRAME_H;
       canvas.style.objectFit = 'cover';
     }
-    W = canvas.width; H = canvas.height;
     paintCurrent();
   }
   window.addEventListener('resize', resize, { passive: true });
   window.addEventListener('orientationchange', resize, { passive: true });
 
-  /* (No visible loading bar — the instant poster already gives a
-     background, and frame extraction happens silently in the background.) */
-
-  /* ---- video element (off-DOM; used only to source frames) ---- */
-  const video = document.createElement('video');
-  video.src = VIDEO_SRC;
-  video.muted = true;
-  video.playsInline = true;
-  video.preload = 'auto';
-  video.style.cssText = 'position:fixed;left:-99999px;top:0;width:1280px;height:720px;opacity:0.01;pointer-events:none;';
-  document.body.appendChild(video);
-
-  const hasCIB = typeof createImageBitmap === 'function';
-
   /* ---- helpers ---- */
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const MIN_VISIBLE = 0.85;   /* min fraction of frame width visible on mobile (wings in frame) */
 
-  let duration = 0;
-  let frames = [];          // ImageBitmap[]
+  /* ---- poster (instant bg while sprite loads) + sprite sheet ---- */
+  let posterImg = null;
+  let sprite = null;
   let revealed = false;
   let displayFrame = 0;
   let lastDrawnIdx = -1;
-  let posterImg = null;     // instant first-frame poster (shown before video frames are ready)
 
-  /* INSTANT POSTER: a tiny JPEG of the first frame (94KB) loads in a blink
-     and is painted to the canvas the moment it arrives — so the hero
-     background appears essentially instantly when the site opens, instead
-     of staying blank for the ~5s it takes to download + extract the video. */
   const poster = new Image();
-  poster.onload = () => {
-    posterImg = poster;
-    reveal();              /* show the canvas with the poster immediately */
-  };
+  poster.onload = () => { posterImg = poster; reveal(); };
   poster.src = POSTER_SRC;
+
+  const spriteImg = new Image();
+  spriteImg.onload = () => { sprite = spriteImg; reveal(); };
+  spriteImg.src = SPRITE_SRC;
 
   function reveal() {
     if (revealed) return;
@@ -122,139 +89,52 @@
     paintCurrent();
   }
 
-  function drawFrame(bmp) {
-    if (!bmp) return;
-    try {
-      if (!portraitMode) {
-        /* landscape: 1:1 at video native (crispest) */
-        ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
-      } else {
-        /* portrait mobile: clamped cover — guarantee ≥85% of the video width
-           stays visible (plane's wings stay in frame), letterbox the rest
-           with the dark hero backdrop. */
-        const cw = canvas.width, ch = canvas.height;
-        const vw = bmp.width, vh = bmp.height;
-        ctx.fillStyle = '#0a0f1a';
-        ctx.fillRect(0, 0, cw, ch);
-        const coverScale = Math.max(cw / vw, ch / vh);
-        const MIN_VISIBLE = 0.85;                 /* min fraction of video width visible — wings fully in frame with margin */
-        let scale = coverScale;
-        if (cw / (scale * vw) < MIN_VISIBLE) {
-          scale = cw / (MIN_VISIBLE * vw);        /* zoom out so wings fit */
-        }
-        const dw = vw * scale, dh = vh * scale;
-        const dx = (cw - dw) / 2, dy = (ch - dh) / 2;
-        ctx.drawImage(bmp, dx, dy, dw, dh);
-      }
-    } catch (e) {}
+  /* draw an arbitrary image cover-fit (used for the poster fallback) */
+  function drawCover(img) {
+    const cw = canvas.width, ch = canvas.height;
+    if (!portraitMode) {
+      ctx.drawImage(img, 0, 0, cw, ch);
+    } else {
+      ctx.fillStyle = '#0a0f1a';
+      ctx.fillRect(0, 0, cw, ch);
+      const coverScale = Math.max(cw / img.width, ch / img.height);
+      let scale = coverScale;
+      if (cw / (scale * img.width) < MIN_VISIBLE) scale = cw / (MIN_VISIBLE * img.width);
+      const dw = img.width * scale, dh = img.height * scale;
+      ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+    }
   }
+
+  /* draw frame `idx` from the sprite sheet */
+  function drawFrame(idx) {
+    if (!sprite) { if (posterImg) drawCover(posterImg); return; }
+    const col = idx % COLS;
+    const row = Math.floor(idx / COLS);
+    const sx = col * FRAME_W;
+    const sy = row * FRAME_H;
+    if (!portraitMode) {
+      /* desktop: 1:1 (canvas is frame-native) */
+      ctx.drawImage(sprite, sx, sy, FRAME_W, FRAME_H, 0, 0, canvas.width, canvas.height);
+    } else {
+      /* mobile: clamped cover (wings in frame, dark letterbox) */
+      const cw = canvas.width, ch = canvas.height;
+      ctx.fillStyle = '#0a0f1a';
+      ctx.fillRect(0, 0, cw, ch);
+      const coverScale = Math.max(cw / FRAME_W, ch / FRAME_H);
+      let scale = coverScale;
+      if (cw / (scale * FRAME_W) < MIN_VISIBLE) scale = cw / (MIN_VISIBLE * FRAME_W);
+      const dw = FRAME_W * scale, dh = FRAME_H * scale;
+      ctx.drawImage(sprite, sx, sy, FRAME_W, FRAME_H, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+    }
+  }
+
   function paintCurrent() {
-    /* Video frames ready → scrub with them. Otherwise show the instant poster
-       (if loaded) so the bg is never blank while the video extracts. */
-    if (frames.length) {
-      drawFrame(frames[clamp(Math.round(displayFrame), 0, frames.length - 1)]);
+    if (sprite) {
+      drawFrame(clamp(Math.round(displayFrame), 0, TOTAL - 1));
     } else if (posterImg) {
-      drawFrame(posterImg);
+      drawCover(posterImg);
     }
   }
-
-  /* ---- PLAY-BASED frame extraction (reliable, no seeking) ----
-     We play the video through once (muted, 2× speed) and capture each
-     presented frame via requestVideoFrameCallback. This avoids every
-     problem with seeking (keyframe snapping, seek/stale-frame races,
-     duplicate captures) — the decoder hands us the real frames in order. */
-  const hasRVFC = typeof video.requestVideoFrameCallback === 'function';
-
-  function fullyBuffered() {
-    try {
-      const b = video.buffered;
-      if (!b || b.length === 0) return false;
-      return b.end(b.length - 1) >= (duration || video.duration) - 0.1;
-    } catch (e) { return false; }
-  }
-
-  function startExtraction() {
-    if (!hasCIB) { reveal(); return; }   // fallback: no extraction
-    const n = Math.max(2, Math.round(duration * EXTRACT_FPS));
-    const interval = duration / n;     // media-time between captures
-    frames = new Array(n);
-    let nextT = 0;
-    let captured = 0;
-    let done = false;
-
-    const finish = () => {
-      if (done) return; done = true;
-      try { video.pause(); } catch (e) {}
-      // drop any nulls (failed captures) and compact
-      frames = frames.filter(Boolean);
-      reveal();
-    };
-
-    const captureAt = (idx) => {
-      createImageBitmap(video).then((bmp) => {
-        frames[idx] = bmp;
-        if (idx === 0) reveal();                       // show first frame immediately
-      }).catch(() => {});
-    };
-
-    if (hasRVFC) {
-      const onFrame = (now, metadata) => {
-        if (done) return;
-        video.requestVideoFrameCallback(onFrame);
-        const t = metadata.mediaTime;
-        while (t >= nextT - 1e-6 && captured < n) {
-          captureAt(captured);
-          captured++;
-          nextT += interval;
-        }
-        if (metadata.mediaTime >= duration - 0.05 || captured >= n) finish();
-      };
-      video.requestVideoFrameCallback(onFrame);
-    } else {
-      // fallback: sample currentTime on rAF
-      const tick = () => {
-        if (done) return;
-        const t = video.currentTime;
-        while (t >= nextT - 1e-6 && captured < n) {
-          captureAt(captured);
-          captured++;
-          nextT += interval;
-        }
-        if (captured >= n || t >= duration - 0.05) { finish(); return; }
-        requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }
-
-    try { video.playbackRate = 4; } catch (e) {}        // 4× → extraction finishes in ~2s
-    video.play().catch(() => {});
-    window.setTimeout(finish, (duration / 4) * 1000 + 4000);  // safety
-  }
-
-  let extractionStarted = false;
-  let bufferPoll = 0;
-  function ensureStart() {
-    if (duration <= 0) {
-      duration = video.duration || 0;
-      if (duration > 0) resize();
-    }
-    if (duration <= 0 || extractionStarted) return;
-    if (fullyBuffered() || video.readyState >= 4) {
-      extractionStarted = true;
-      window.clearTimeout(bufferPoll);
-      startExtraction();
-    } else {
-      window.clearTimeout(bufferPoll);
-      bufferPoll = window.setTimeout(ensureStart, 200);   // keep waiting for full buffer
-    }
-  }
-  video.addEventListener('loadedmetadata', ensureStart);
-  video.addEventListener('durationchange', ensureStart);
-  video.addEventListener('progress', ensureStart);
-  video.addEventListener('canplaythrough', ensureStart);
-  if (video.readyState >= 1) ensureStart();
-  /* (No priming play/pause here — it conflicts with extraction's play().
-     Extraction plays the video itself, muted, which autoplay allows.) */
 
   /* ---- state ---- */
   let scrollProg = 0;
@@ -277,26 +157,20 @@
   }
   document.addEventListener('visibilitychange', () => { tabVisible = !document.hidden; });
 
-  /* ---- scrub loop: ease the frame index, draw the nearest frame ----
-     No seeking here — just drawImage(frames[idx]). That's the whole
-     point: instant, GPU-backed, never blocks, 60fps glide. */
+  /* ---- scrub loop: ease the frame index, draw the nearest frame ---- */
   function step(now) {
     requestAnimationFrame(step);
     if (!visible || !tabVisible) { last = now; return; }
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     updateScroll();
-    if (!frames.length) return;
-
-    const target = scrollProg * (frames.length - 1);
-    /* frame-rate-independent ease (~9/s). Hard scroll = big gap = fast
-       catch-up = teez; gentle scroll = slow glide. Stops cleanly. */
-    const ease = 1 - Math.exp(-dt * 9);
+    if (!sprite) return;                 /* still loading — poster holds */
+    const target = scrollProg * (TOTAL - 1);
+    const ease = 1 - Math.exp(-dt * 10); /* frame-rate-independent glide */
     displayFrame += (target - displayFrame) * ease;
-
-    const idx = clamp(Math.round(displayFrame), 0, frames.length - 1);
+    const idx = clamp(Math.round(displayFrame), 0, TOTAL - 1);
     if (idx !== lastDrawnIdx) {
-      drawFrame(frames[idx]);
+      drawFrame(idx);
       lastDrawnIdx = idx;
     }
   }

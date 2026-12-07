@@ -28,7 +28,7 @@
 
   const SPRITE_SRC = new URL('../hero-pano/flight-sprite.jpg', import.meta.url).href;
   const POSTER_SRC = new URL('../hero-pano/flight-poster.jpg', import.meta.url).href;
-  const COLS = 8, ROWS = 8;               /* sprite grid → 64 frames */
+  const COLS = 8, ROWS = 6;               /* sprite grid → 48 frames */
   const FRAME_W = 1280, FRAME_H = 720;    /* per-frame size (native HD) */
   const TOTAL = COLS * ROWS;
   const MIN_VISIBLE = 0.85;               /* mobile: min frame-width visible (wings in frame) */

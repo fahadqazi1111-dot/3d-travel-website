@@ -2,18 +2,22 @@
    ARCHIPELAGO & CO. — hero-scene.js  (Scroll-Scrubbed Sprite Flight)
    ============================================================
    Scrubs the flight via a PRE-GENERATED SPRITE SHEET:
-     · assets/hero-pano/flight-sprite.jpg  (96 frames, 12×8 grid, 960×540)
+     · assets/hero-pano/flight-sprite.jpg  (64 frames, 8×8 grid, 1280×720)
 
    Why a sprite sheet (not the <video> element):
    · NO re-extraction on every page reload — the sprite is a static image
      the browser HTTP-caches, so scrubbing is available the moment it loads.
    · NO <video>.play()/requestVideoFrameCallback dependency → can't get
      stuck if autoplay is blocked or rvfc doesn't fire.
-   · Scrubbing = drawImage(sprite, srcX, srcY, ...) → instant, GPU-backed,
-     buttery smooth (the eased frame index glides; no seeking at all).
+   · Scrubbing = drawImage(sprite, srcX, srcY, ...) → instant, buttery.
 
-   A tiny poster (flight-poster.jpg, 94KB) is painted instantly while the
-   sprite loads, so the background is never blank.
+   The canvas renders at the live viewport resolution (× dpr) so the
+   1280×720 frames are drawn cover-fit with high-quality smoothing —
+   crispest possible for a 720p source (no CSS upscale blur).
+
+   A premium "Preparing Your Flight" loader shows until the sprite is
+   fully loaded, then fades out. A tiny 94KB poster paints instantly
+   behind it so the background is never blank.
    ============================================================ */
 (() => {
   'use strict';
@@ -25,8 +29,9 @@
   const SPRITE_SRC = new URL('../hero-pano/flight-sprite.jpg', import.meta.url).href;
   const POSTER_SRC = new URL('../hero-pano/flight-poster.jpg', import.meta.url).href;
   const COLS = 8, ROWS = 8;               /* sprite grid → 64 frames */
-  const FRAME_W = 1280, FRAME_H = 720;    /* per-frame size in the sprite (native HD) */
+  const FRAME_W = 1280, FRAME_H = 720;    /* per-frame size (native HD) */
   const TOTAL = COLS * ROWS;
+  const MIN_VISIBLE = 0.85;               /* mobile: min frame-width visible (wings in frame) */
 
   /* ---- canvas (loader contract) ---- */
   const canvas = document.createElement('canvas');
@@ -40,36 +45,61 @@
   function resize() {
     const r = host.getBoundingClientRect();
     const hostAspect = r.width / Math.max(1, r.height);
-    portraitMode = hostAspect < (FRAME_W / FRAME_H);   /* portrait = mobile */
+    portraitMode = hostAspect < (FRAME_W / FRAME_H);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    /* Canvas at live viewport resolution → drawImage cover-fits the frame
+       with high-quality smoothing (no separate CSS upscale = crisper). */
+    canvas.width  = Math.max(1, Math.round(r.width * dpr));
+    canvas.height = Math.max(1, Math.round(r.height * dpr));
     canvas.style.width = '100%';
     canvas.style.height = '100%';
+    canvas.style.objectFit = 'fill';
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    if (portraitMode) {
-      /* mobile: hero-sized canvas; drawFrame letterboxes manually */
-      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
-      canvas.width  = Math.max(1, Math.round(r.width * dpr));
-      canvas.height = Math.max(1, Math.round(r.height * dpr));
-      canvas.style.objectFit = 'fill';
-    } else {
-      /* desktop: canvas = frame native → 1:1 drawImage (crisp) */
-      canvas.width  = FRAME_W;
-      canvas.height = FRAME_H;
-      canvas.style.objectFit = 'cover';
-    }
     paintCurrent();
   }
   window.addEventListener('resize', resize, { passive: true });
   window.addEventListener('orientationchange', resize, { passive: true });
 
-  /* (No "Preparing Your Flight" loader — the instant poster already gives a
-     background the moment the site opens, so no separate loading UI is shown.) */
+  /* ---- premium "Preparing Your Flight" loader (until sprite fully loads) ---- */
+  const styleTag = document.createElement('style');
+  styleTag.textContent =
+    '@keyframes hfl-fly{0%{transform:translateX(-22px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(182px);opacity:0}}' +
+    '@keyframes hfl-pulse{0%,100%{opacity:.55}50%{opacity:1}}' +
+    '@keyframes hfl-glow{0%,100%{filter:drop-shadow(0 0 4px rgba(255,180,90,.45))}50%{filter:drop-shadow(0 0 11px rgba(255,180,90,.9))}}';
+  document.head.appendChild(styleTag);
+
+  const loader = document.createElement('div');
+  loader.innerHTML =
+    '<div class="hfl-track"></div>' +
+    '<svg class="hfl-plane" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.2 7.5L22 14v2l-7.8-2.2L13 20l2 1.5V23l-3-1-3 1v-1.5L11 20l-1.2-6.2L2 16v-2l7.8-4.5z"/></svg>' +
+    '<span class="hfl-label">Preparing Your Flight</span>';
+  loader.style.cssText =
+    'position:absolute;left:50%;bottom:24%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:14px;z-index:6;pointer-events:none;transition:opacity .6s ease';
+  const track = loader.querySelector('.hfl-track');
+  track.style.cssText = 'position:relative;width:180px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 100%);box-shadow:0 0 12px rgba(255,200,140,.25)';
+  const planeEl = loader.querySelector('.hfl-plane');
+  planeEl.style.cssText = 'position:absolute;top:-12px;left:0;width:22px;height:22px;color:#ffd394;animation:hfl-fly 2.1s cubic-bezier(.4,0,.6,1) infinite,hfl-glow 2.1s ease-in-out infinite';
+  const labelEl = loader.querySelector('.hfl-label');
+  labelEl.style.cssText = 'font-size:.7rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.92);text-shadow:0 2px 12px rgba(0,0,0,.7);animation:hfl-pulse 2.4s ease-in-out infinite';
+  host.appendChild(loader);
+
+  const loaderStart = performance.now();
+  let loaderHidden = false;
+  function hideLoader() {
+    if (loaderHidden) return;
+    const elapsed = performance.now() - loaderStart;
+    /* brief floor so the loader never flashes as a glitch on cached loads */
+    if (elapsed < 450) { window.setTimeout(hideLoader, 450 - elapsed); return; }
+    loaderHidden = true;
+    loader.style.opacity = '0';
+    window.setTimeout(() => { try { loader.remove(); styleTag.remove(); } catch (e) {} }, 650);
+  }
 
   /* ---- helpers ---- */
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const MIN_VISIBLE = 0.85;   /* min fraction of frame width visible on mobile (wings in frame) */
 
-  /* ---- poster (instant bg while sprite loads) + sprite sheet ---- */
+  /* ---- poster (instant bg) + sprite sheet ---- */
   let posterImg = null;
   let sprite = null;
   let revealed = false;
@@ -81,8 +111,10 @@
   poster.src = POSTER_SRC;
 
   const spriteImg = new Image();
-  spriteImg.onload = () => { sprite = spriteImg; reveal(); };
+  spriteImg.onload = () => { sprite = spriteImg; reveal(); hideLoader(); };
+  spriteImg.onerror = hideLoader;
   spriteImg.src = SPRITE_SRC;
+  window.setTimeout(hideLoader, 10000);   /* safety: never trap the loader */
 
   function reveal() {
     if (revealed) return;
@@ -92,41 +124,42 @@
     paintCurrent();
   }
 
-  /* draw an arbitrary image cover-fit (used for the poster fallback) */
+  /* cover-fit draw of any source image/bitmap into the viewport-sized canvas */
   function drawCover(img) {
     const cw = canvas.width, ch = canvas.height;
     if (!portraitMode) {
-      ctx.drawImage(img, 0, 0, cw, ch);
+      const s = Math.max(cw / img.width, ch / img.height);
+      const dw = img.width * s, dh = img.height * s;
+      ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
     } else {
       ctx.fillStyle = '#0a0f1a';
       ctx.fillRect(0, 0, cw, ch);
       const coverScale = Math.max(cw / img.width, ch / img.height);
-      let scale = coverScale;
-      if (cw / (scale * img.width) < MIN_VISIBLE) scale = cw / (MIN_VISIBLE * img.width);
-      const dw = img.width * scale, dh = img.height * scale;
+      let s = coverScale;
+      if (cw / (s * img.width) < MIN_VISIBLE) s = cw / (MIN_VISIBLE * img.width);
+      const dw = img.width * s, dh = img.height * s;
       ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
     }
   }
 
-  /* draw frame `idx` from the sprite sheet */
   function drawFrame(idx) {
     if (!sprite) { if (posterImg) drawCover(posterImg); return; }
     const col = idx % COLS;
     const row = Math.floor(idx / COLS);
     const sx = col * FRAME_W;
     const sy = row * FRAME_H;
+    const cw = canvas.width, ch = canvas.height;
     if (!portraitMode) {
-      /* desktop: 1:1 (canvas is frame-native) */
-      ctx.drawImage(sprite, sx, sy, FRAME_W, FRAME_H, 0, 0, canvas.width, canvas.height);
+      const s = Math.max(cw / FRAME_W, ch / FRAME_H);
+      const dw = FRAME_W * s, dh = FRAME_H * s;
+      ctx.drawImage(sprite, sx, sy, FRAME_W, FRAME_H, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
     } else {
-      /* mobile: clamped cover (wings in frame, dark letterbox) */
-      const cw = canvas.width, ch = canvas.height;
       ctx.fillStyle = '#0a0f1a';
       ctx.fillRect(0, 0, cw, ch);
       const coverScale = Math.max(cw / FRAME_W, ch / FRAME_H);
-      let scale = coverScale;
-      if (cw / (scale * FRAME_W) < MIN_VISIBLE) scale = cw / (MIN_VISIBLE * FRAME_W);
-      const dw = FRAME_W * scale, dh = FRAME_H * scale;
+      let s = coverScale;
+      if (cw / (s * FRAME_W) < MIN_VISIBLE) s = cw / (MIN_VISIBLE * FRAME_W);
+      const dw = FRAME_W * s, dh = FRAME_H * s;
       ctx.drawImage(sprite, sx, sy, FRAME_W, FRAME_H, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
     }
   }
@@ -160,16 +193,16 @@
   }
   document.addEventListener('visibilitychange', () => { tabVisible = !document.hidden; });
 
-  /* ---- scrub loop: ease the frame index, draw the nearest frame ---- */
+  /* ---- scrub loop ---- */
   function step(now) {
     requestAnimationFrame(step);
     if (!visible || !tabVisible) { last = now; return; }
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     updateScroll();
-    if (!sprite) return;                 /* still loading — poster holds */
+    if (!sprite) return;
     const target = scrollProg * (TOTAL - 1);
-    const ease = 1 - Math.exp(-dt * 10); /* frame-rate-independent glide */
+    const ease = 1 - Math.exp(-dt * 10);
     displayFrame += (target - displayFrame) * ease;
     const idx = clamp(Math.round(displayFrame), 0, TOTAL - 1);
     if (idx !== lastDrawnIdx) {

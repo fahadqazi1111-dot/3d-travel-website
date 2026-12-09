@@ -26,8 +26,11 @@
   const host = document.getElementById('cvhost');
   if (!root || !host) return;
 
-  const SPRITE_SRC = new URL('../hero-pano/flight-sprite.jpg', import.meta.url).href;
-  const POSTER_SRC = new URL('../hero-pano/flight-poster.jpg', import.meta.url).href;
+  /* Asset URLs come from cache-busted data attributes (set by index.php with
+     ?v=asset_v) so a stale browser cache can never serve an old sprite/JS —
+     the bug that tiled the sprite sheet on Hostinger. */
+  const SPRITE_SRC = root.getAttribute('data-sprite-url') || new URL('../hero-pano/flight-sprite.jpg', import.meta.url).href;
+  const POSTER_SRC = root.getAttribute('data-poster-url') || new URL('../hero-pano/flight-poster.jpg', import.meta.url).href;
   const COLS = 8, ROWS = 6;               /* sprite grid → 48 frames */
   const FRAME_W = 1280, FRAME_H = 720;    /* per-frame size (native HD) */
   const TOTAL = COLS * ROWS;

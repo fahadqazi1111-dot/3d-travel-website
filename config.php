@@ -39,7 +39,7 @@ $cfg = [
     /* ASSET RELEASE TAG — har naye deploy par isko badlein (r7 → r8 …).
        CSS/JS ke URL (?v=…-r7) mein jata hai taaki koi bhi purana cached
        copy (browser/LiteSpeed/CDN) naya version load karne par majboor ho. */
-    'asset_release' => 'r7',
+    'asset_release' => 'r8',
 ];
 
 /* Zero-config auto-detect: placeholder password = SQLite mode */

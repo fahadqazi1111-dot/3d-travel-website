@@ -118,7 +118,14 @@ echo json_encode($faqJson, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
        HERO — 3D flight world (.travora / #hd / #hero / #cvhost)
        travora-world.js expects exactly this markup.
 ============================================================ */ ?>
-<div class="travora" id="top" data-hero-engine="<?php echo e(hero_engine_file()); ?>">
+<?php
+  $_heroEngineFile = hero_engine_file();
+  $_heroEngineRel  = 'assets/travora/' . $_heroEngineFile;
+?>
+<div class="travora" id="top"
+  data-hero-engine="<?php echo e($_heroEngineFile . '?v=' . asset_v($_heroEngineRel)); ?>"
+  data-sprite-url="<?php echo e(url('assets/hero-pano/flight-sprite.jpg') . '?v=' . asset_v('assets/hero-pano/flight-sprite.jpg')); ?>"
+  data-poster-url="<?php echo e(url('assets/hero-pano/flight-poster.jpg') . '?v=' . asset_v('assets/hero-pano/flight-poster.jpg')); ?>">
   <?php require ROOT_PATH . '/includes/hero-header.php'; ?>
 
   <div>

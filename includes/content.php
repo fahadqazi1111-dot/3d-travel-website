@@ -161,24 +161,17 @@ function comparison_rows(): array
     ];
 }
 
-/* ---------- Testimonials ---------- */
+/* ---------- Testimonials ----------
+   UX-02: the brand has not yet run trips, so named customer testimonials
+   would be fabricated. Show an honest placeholder instead — real reviews
+   will appear here once the first confirmed journeys are complete. */
 function testimonials(): array
 {
     return [
         [
-            'quote' => t('testi1.quote', 'The day-by-day sheet they sent was more detailed than what our hotel had. Ferry buffers, dress codes, even the tarsier silence rule — nothing slipped.'),
-            'name'  => 'Meera K.',
-            'meta'  => t('testi1.meta', 'Bengaluru · Cebu + Bohol Island Explorer'),
-        ],
-        [
-            'quote' => t('testi2.quote', 'As a Filipino traveling to India for Ayurveda, I never had to guess the visa or the diet plan. Everything was on file before I landed in Kochi.'),
-            'name'  => 'Anna L.',
-            'meta'  => t('testi2.meta', 'Manila · Kerala Wellness Retreat'),
-        ],
-        [
-            'quote' => t('testi3.quote', 'Two lagoons, one private boat, one candlelit beach. They thought of the rain backup before I even asked about it.'),
-            'name'  => 'Nikhil & Sarah D.',
-            'meta'  => t('testi3.meta', 'Delhi · Manila + Palawan Honeymoon Special'),
+            'quote' => t('testi.placeholder_quote', 'We are preparing to welcome our first travellers on the India–Philippines corridor. Genuine reviews from confirmed trips will appear here once our first journeys are complete — we will not publish testimonials before then.'),
+            'name'  => t('testi.placeholder_name', brand()),
+            'meta'  => t('testi.placeholder_meta', 'A note from the founders'),
         ],
     ];
 }

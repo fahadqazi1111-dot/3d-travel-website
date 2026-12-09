@@ -115,13 +115,16 @@ echo json_encode($faqJson, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 </script>
 
 <?php /* ============================================================
-       HERO — 3D flight world (.travora / #hd / #hero / #cvhost)
-       travora-world.js expects exactly this markup.
-============================================================ */ ?>
-<?php
+       HERO — canvas styles (cinematic / 3D legacy) render the scroll
+       hero below. Every OTHER hero style renders its own unique static
+       template (includes/hero-templates/<style>.php) — genuinely
+       different layout, typography, buttons & imagery. No scroll/sound/plane.
+============================================================ */
+if (!in_array(hero_style(), ['cinematic', 'original'], true)):
+  require ROOT_PATH . '/includes/hero-templates/' . hero_style() . '.php';
+else:
   $_heroEngineFile = hero_engine_file();
-  $_heroEngineRel  = 'assets/travora/' . $_heroEngineFile;
-?>
+  $_heroEngineRel  = 'assets/travora/' . $_heroEngineFile; ?>
 <div class="travora" id="top"
   data-hero-engine="<?php echo e($_heroEngineFile . '?v=' . asset_v($_heroEngineRel)); ?>"
   data-sprite-url="<?php echo e(url('assets/hero-pano/flight-sprite.jpg') . '?v=' . asset_v('assets/hero-pano/flight-sprite.jpg')); ?>"
@@ -204,6 +207,7 @@ echo json_encode($faqJson, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     </section>
   </div>
 </div>
+<?php endif; ?>
 
 <main id="main" class="flex-1">
 

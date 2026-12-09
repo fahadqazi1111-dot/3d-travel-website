@@ -44,14 +44,16 @@ $preloadHero = $preloadHero ?? false;
 <link rel="apple-touch-icon" sizes="180x180" href="<?php echo e(url('assets/img/apple-touch-icon.png')); ?>?v=2">
 <meta name="apple-mobile-web-app-title" content="<?php echo e(brand()); ?>">
 <?php if ($preloadHero): ?>
+<?php if (hero_engine_file() !== ''): ?>
 <link rel="modulepreload" href="<?php echo e(url('assets/travora/' . hero_engine_file()) . '?v=' . asset_v('assets/travora/' . hero_engine_file())); ?>" fetchpriority="high">
+<?php endif; ?>
 <?php if (hero_style() === 'cinematic'): ?>
 <link rel="preload" as="image" href="<?php echo e(url('assets/hero-pano/flight-poster.jpg')); ?>" fetchpriority="high">
 <link rel="preload" as="image" href="<?php echo e(url('assets/hero-pano/flight-sprite.jpg')); ?>" fetchpriority="high">
-<?php elseif (hero_style() === 'poster'): ?>
-<link rel="preload" as="image" href="<?php echo e(url('assets/img/hero-el-nido.webp')); ?>">
 <?php endif; ?>
+<?php if (in_array(hero_style(), ['cinematic', 'original'], true)): ?>
 <link rel="preload" as="audio" href="<?php echo e(url('assets/audio/jet-cabin.mp3')); ?>">
+<?php endif; ?>
 <?php endif; ?>
 <link rel="stylesheet" href="<?php echo e(url('assets/css/style.css') . '?v=' . asset_v('assets/css/style.css')); ?>">
 <script>document.documentElement.classList.add('js-reveal-on');</script>

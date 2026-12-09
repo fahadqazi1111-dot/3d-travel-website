@@ -38,7 +38,7 @@ $citiesTxt  = setting('cities', 'New Delhi · Manila');
 /* FULL SITE translation: settings-driven footer text (hi/tl) */
 $citiesTxt     = tr_text('setting.cities', $citiesTxt);
 $footerAbout   = tr_text('setting.footer_about', setting('footer_about', 'The boutique travel specialist for the India ⇄ Philippines corridor — leisure, honeymoon, wellness and corporate journeys, both directions.'));
-$footerCredit  = tr_text('setting.footer_credit', setting('footer_credit', 'IATA-accredited ticketing partners · DOT-accredited ground handlers · visa rules reverified monthly against DFA / MEA sources.'));
+$footerCredit  = tr_text('setting.footer_credit', setting('footer_credit', 'Visa & entry rules reverified monthly against official DFA / MEA sources. Ticketing partners and ground handlers verified for every departure.'));
 $footerTagline = tr_text('setting.brand_tagline', setting('brand_tagline', 'India ⇄ Philippines Travel Specialist'));
 ?>
 <footer class="relative mt-auto overflow-hidden bg-deep text-deep-foreground">
@@ -119,9 +119,16 @@ $footerTagline = tr_text('setting.brand_tagline', setting('brand_tagline', 'Indi
 
     <!-- Bottom bar -->
     <div class="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-      <p class="text-[12px] text-white/45">
-        © <?php echo e($year); ?> <?php echo e(brand()); ?> — <?php echo t('footer.made_for', 'made for the India ⇄ Philippines corridor.'); ?>
-      </p>
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
+        <p class="text-[12px] text-white/45">
+          © <?php echo e($year); ?> <?php echo e(brand()); ?> — <?php echo t('footer.made_for', 'made for the India ⇄ Philippines corridor.'); ?>
+        </p>
+        <nav class="flex flex-wrap gap-x-4 gap-y-1 text-[12px]" aria-label="Legal">
+          <a class="text-white/55 underline-offset-2 hover:text-white hover:underline" href="<?php echo e(url('privacy.php')); ?>">Privacy Policy</a>
+          <a class="text-white/55 underline-offset-2 hover:text-white hover:underline" href="<?php echo e(url('terms.php')); ?>">Terms of Service</a>
+          <a class="text-white/55 underline-offset-2 hover:text-white hover:underline" href="<?php echo e(url('refund.php')); ?>">Cancellation &amp; Refund</a>
+        </nav>
+      </div>
       <p class="text-[11px] text-white/35">
         <?php echo e($footerCredit); ?>
       </p>

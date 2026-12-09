@@ -3,7 +3,9 @@
  * PHP built-in server router (mirrors .htaccess security rules).
  * - Blocks sensitive files (config, schema, sql, sqlite db).
  * - Blocks direct access to includes/.
- * - Lets the built-in server serve everything else (static + PHP).
+ * - Serves ALL static assets through PHP with long-cache headers + byte-range
+ *   support (so the browser caches the sprite/JS/CSS and never re-downloads
+ *   on refresh — fixes the "extreme slow / reload every refresh" issue).
  */
 $uri  = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 $base = basename($uri);
@@ -26,17 +28,27 @@ if (preg_match('#^/includes(/|$)#i', $uri)) {
     return true;
 }
 
-/* Media files (video/audio): serve with HTTP byte-range support.
-   PHP's built-in server returns 200 for Range requests, which makes
-   browsers refuse to seek/scrub media — fatal for the scroll-scrubbed
-   hero video. Handle 206 Partial Content here. */
-$mediaTypes = [
+/* ---- Serve static assets through PHP with cache headers + byte-range ----
+   All static assets are cache-busted with ?v=asset_v (mtime-release), so they
+   are immutable per release → safe to cache for a year. Byte-range support is
+   included so video/audio can seek/scrub. Serving through PHP (instead of
+   returning false) guarantees the Cache-Control header is actually sent — the
+   built-in server ignores router-set headers when it serves files itself. */
+$mimeTypes = [
+    'js'   => 'application/javascript', 'mjs' => 'application/javascript',
+    'css'  => 'text/css',
+    'jpg'  => 'image/jpeg', 'jpeg' => 'image/jpeg', 'png' => 'image/png',
+    'webp' => 'image/webp', 'gif' => 'image/gif', 'svg' => 'image/svg+xml',
+    'ico'  => 'image/x-icon',
+    'woff' => 'font/woff', 'woff2' => 'font/woff2', 'ttf' => 'font/ttf', 'otf' => 'font/otf',
     'mp4'  => 'video/mp4', 'webm' => 'video/webm', 'ogg' => 'video/ogg',
-    'mov'  => 'video/quicktime', 'm4v' => 'video/x-m4v', 'mp3' => 'audio/mpeg',
-    'm4a'  => 'audio/mp4', 'wav' => 'audio/wav',
+    'mov'  => 'video/quicktime', 'm4v' => 'video/x-m4v',
+    'mp3'  => 'audio/mpeg', 'm4a' => 'audio/mp4', 'wav' => 'audio/wav',
+    'pdf'  => 'application/pdf',
+    'webmanifest' => 'application/manifest+json',
 ];
 $ext = strtolower(pathinfo($uri, PATHINFO_EXTENSION));
-if (isset($mediaTypes[$ext])) {
+if (isset($mimeTypes[$ext])) {
     $file = __DIR__ . urldecode($uri);
     if (is_file($file)) {
         $size = (int) filesize($file);
@@ -61,10 +73,12 @@ if (isset($mediaTypes[$ext])) {
         } else {
             http_response_code(200);
         }
-        header('Content-Type: ' . $mediaTypes[$ext]);
+        header('Content-Type: ' . $mimeTypes[$ext]);
         header('Accept-Ranges: bytes');
         header('Content-Length: ' . ($end - $start + 1));
-        // Stream the requested byte range in chunks.
+        /* Long-cache: assets are cache-busted via ?v=, so a year is safe and
+           means the browser reuses the cached sprite/JS on every refresh. */
+        header('Cache-Control: public, max-age=31536000, immutable');
         $fp = fopen($file, 'rb');
         fseek($fp, $start);
         $remaining = $end - $start + 1;
@@ -80,5 +94,5 @@ if (isset($mediaTypes[$ext])) {
     }
 }
 
-// Let the built-in server handle everything else (static files + PHP pages)
+// Let the built-in server handle everything else (PHP pages, etc.)
 return false;

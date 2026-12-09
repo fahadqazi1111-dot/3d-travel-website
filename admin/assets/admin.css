@@ -198,6 +198,16 @@ table.a-table { width: 100%; border-collapse: collapse; font-size: .9rem; min-wi
 .hero-style-thumb--aurora::after    { content:""; position:absolute; inset:0; background: linear-gradient(90deg, transparent, rgba(52,211,153,.5), rgba(99,102,241,.45), transparent); mix-blend-mode: screen; }
 .hero-style-thumb--poster    { background: linear-gradient(180deg, #1a2b4a, #c98a5a 80%); }
 .hero-style-thumb--poster::after    { content:""; position:absolute; inset:0; background: radial-gradient(ellipse at 50% 130%, rgba(255,240,210,.6), transparent 60%); }
+.hero-style-thumb--horizon   { background: linear-gradient(180deg, #1b1d3a 0%, #b35a2e 60%, #0c1020 78%); }
+.hero-style-thumb--horizon::after   { content:""; position:absolute; inset:0; background: radial-gradient(circle at 50% 70%, rgba(255,200,120,.85), transparent 45%); }
+.hero-style-thumb--mesh      { background: #0e1116; }
+.hero-style-thumb--mesh::after      { content:""; position:absolute; inset:0; background: radial-gradient(circle at 25% 35%, rgba(20,120,110,.6), transparent 45%), radial-gradient(circle at 75% 60%, rgba(214,110,80,.55), transparent 45%), radial-gradient(circle at 55% 30%, rgba(220,170,80,.45), transparent 40%); mix-blend-mode: screen; }
+.hero-style-thumb--minimal   { background: #0e1116; }
+.hero-style-thumb--minimal::after   { content:""; position:absolute; left:8%; right:8%; bottom:14%; height:2px; background: linear-gradient(90deg, transparent, #e0a45c, transparent); box-shadow: 0 0 8px rgba(224,164,92,.6); }
+.hero-style-thumb--starfield { background: linear-gradient(180deg, #05070f, #0a1226 60%, #0c0a18); }
+.hero-style-thumb--starfield::after { content:""; position:absolute; inset:0; background-image: radial-gradient(1px 1px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 60% 20%, #fff, transparent), radial-gradient(1px 1px at 80% 50%, #cfe, transparent), radial-gradient(1px 1px at 35% 60%, #fff, transparent), radial-gradient(1px 1px at 70% 75%, #fce, transparent); }
+.hero-style-thumb--waves     { background: linear-gradient(180deg, #0a1424 0%, #0a1424 45%, #0e2a33 60%, #10323c 100%); }
+.hero-style-thumb--waves::after     { content:""; position:absolute; inset:45% 0 0; background: repeating-linear-gradient(180deg, transparent 0 8px, rgba(120,200,190,.12) 8px 10px); }
 .hero-style-meta { display: flex; flex-direction: column; gap: 2px; }
 .hero-style-name { font-weight: 800; font-size: .86rem; color: var(--a-dark); }
 .hero-style-card.selected .hero-style-name,

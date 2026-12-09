@@ -245,10 +245,15 @@ function save_setting(string $key, string $value): void
 function hero_styles(): array
 {
     return [
-        'cinematic' => ['label' => 'Cinematic Day→Night Flight', 'engine' => 'hero-scene.js',     'type' => 'pro'],
-        'original'  => ['label' => '3D Flight World (legacy)',   'engine' => 'travora-world.js',  'type' => 'pro'],
-        'aurora'    => ['label' => 'Aurora Sky',                 'engine' => 'aurora-scene.js',   'type' => 'simple'],
-        'poster'    => ['label' => 'Poster Parallax',            'engine' => 'poster-scene.js',   'type' => 'simple'],
+        'cinematic' => ['label' => 'Cinematic Flight (scroll-scrub video)', 'engine' => 'hero-scene.js',     'type' => 'pro'],
+        'horizon'   => ['label' => 'Horizon Glow',              'engine' => 'horizon-scene.js',   'type' => 'simple'],
+        'mesh'      => ['label' => 'Mesh Gradient',             'engine' => 'mesh-scene.js',      'type' => 'simple'],
+        'minimal'   => ['label' => 'Minimal Solid',             'engine' => 'minimal-scene.js',   'type' => 'simple'],
+        'starfield' => ['label' => 'Starfield Night',           'engine' => 'starfield-scene.js', 'type' => 'simple'],
+        'waves'     => ['label' => 'Calm Waves',                'engine' => 'waves-scene.js',     'type' => 'simple'],
+        'aurora'    => ['label' => 'Aurora Sky',                'engine' => 'aurora-scene.js',    'type' => 'simple'],
+        'poster'    => ['label' => 'Poster Parallax',           'engine' => 'poster-scene.js',    'type' => 'simple'],
+        'original'  => ['label' => '3D Flight World (legacy)',  'engine' => 'travora-world.js',   'type' => 'pro'],
     ];
 }
 function hero_style(): string

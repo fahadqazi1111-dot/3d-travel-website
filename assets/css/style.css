@@ -4009,7 +4009,10 @@
   height: 100svh;
   overflow: hidden;
   contain: layout paint;
-  background: #0a0f1a;          /* dark pre-load backdrop (no blue flash) */
+  /* Bulletproof full-bleed poster backdrop — cover + no-repeat means the
+     poster can NEVER tile, even if the hero JS fails or a stale cached
+     asset is served. The canvas covers this once hero-scene.js loads. */
+  background: #0a0f1a url('../hero-pano/flight-poster.jpg') center center / cover no-repeat;
 }
 .travora #cvhost {
   position: absolute;
@@ -4333,7 +4336,7 @@
   overflow: hidden;
   pointer-events: none;
   transition: opacity 1.1s ease 0.15s;
-  display: none;                /* removed blue pre-load fallback on all templates */
+  display: none !important;     /* never show the CSS fallback — poster bg on .stick covers it */
 }
 .travora .poster-sky i {
   display: block;

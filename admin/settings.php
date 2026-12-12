@@ -9,6 +9,13 @@ $settingKeys = [
     'brand_name', 'brand_tagline', 'wa_number', 'phone_display', 'contact_email',
     'cities', 'desks_line', 'hero_style', 'hero_audio_default', 'footer_about', 'footer_credit',
     'meta_title', 'notify_email',
+    // P0/P1 admin-editable business info (UX-01, UX-03, UX-08, UX-09, UX-11)
+    'registered_entity', 'gstin', 'office_address_in', 'office_address_ph',
+    'accreditation_iata', 'accreditation_dot',
+    'about_story', 'founder_1_name', 'founder_1_role', 'founder_1_bio',
+    'founder_2_name', 'founder_2_role', 'founder_2_bio',
+    'flight_airline', 'flight_route', 'flight_frequency', 'flight_times',
+    'payment_deposit_pct', 'payment_methods', 'payment_note',
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -169,6 +176,129 @@ $loginName = $account['username'] ?? 'admin';
               </label>
             </div>
             <span class="hint">Home page hero ki cabin-sound default state — ON rakhein to page khulte hi ambient sound play hoga (browser block kare to visitor ko button dikhega), OFF rakhein to visitor button se sound on kar sakta hai.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Business & Legal Info (UX-01, UX-03, UX-08, UX-09, UX-11) -->
+      <div class="a-card">
+        <div class="a-card-head"><h2>Business &amp; Legal Info</h2></div>
+        <div class="a-card-body a-form">
+          <div class="a-form-row">
+            <div class="a-group">
+              <label for="registered_entity">Registered Entity Name</label>
+              <input class="a-input" id="registered_entity" name="registered_entity" value="<?php echo $V('registered_entity', ''); ?>" placeholder="e.g. Namaste Mabuhay Travel Pvt Ltd">
+              <span class="hint">Company name for footer + legal pages. Empty = not shown.</span>
+            </div>
+            <div class="a-group">
+              <label for="gstin">GSTIN / CIN</label>
+              <input class="a-input" id="gstin" name="gstin" value="<?php echo $V('gstin', ''); ?>" placeholder="e.g. 27ABCDE1234F1Z5">
+              <span class="hint">Tax ID for invoices + footer. Empty = not shown.</span>
+            </div>
+          </div>
+          <div class="a-form-row">
+            <div class="a-group">
+              <label for="office_address_in">India Office Address</label>
+              <textarea class="a-textarea" id="office_address_in" name="office_address_in" rows="2" placeholder="Full address, New Delhi"><?php echo $V('office_address_in', ''); ?></textarea>
+            </div>
+            <div class="a-group">
+              <label for="office_address_ph">Manila Office Address</label>
+              <textarea class="a-textarea" id="office_address_ph" name="office_address_ph" rows="2" placeholder="Full address, Manila"><?php echo $V('office_address_ph', ''); ?></textarea>
+            </div>
+          </div>
+          <div class="a-form-row">
+            <div class="a-group">
+              <label for="accreditation_iata">IATA Accreditation Number</label>
+              <input class="a-input" id="accreditation_iata" name="accreditation_iata" value="<?php echo $V('accreditation_iata', ''); ?>" placeholder="e.g. 12345678">
+              <span class="hint">Empty = IATA claim not shown (honest until granted).</span>
+            </div>
+            <div class="a-group">
+              <label for="accreditation_dot">DOT Accreditation Number (PH)</label>
+              <input class="a-input" id="accreditation_dot" name="accreditation_dot" value="<?php echo $V('accreditation_dot', ''); ?>" placeholder="e.g. DOT-R-IX-1234">
+              <span class="hint">Empty = DOT claim not shown.</span>
+            </div>
+          </div>
+          <div class="a-group">
+            <label for="about_story">About Page — Brand Story</label>
+            <textarea class="a-textarea" id="about_story" name="about_story" rows="3" placeholder="2-3 paragraphs about why you started this corridor-only travel brand."><?php echo $V('about_story', ''); ?></textarea>
+          </div>
+          <div class="a-form-row">
+            <div class="a-group">
+              <label for="founder_1_name">Founder 1 — Name</label>
+              <input class="a-input" id="founder_1_name" name="founder_1_name" value="<?php echo $V('founder_1_name', ''); ?>" placeholder="Full name">
+            </div>
+            <div class="a-group">
+              <label for="founder_1_role">Founder 1 — Role</label>
+              <input class="a-input" id="founder_1_role" name="founder_1_role" value="<?php echo $V('founder_1_role', ''); ?>" placeholder="e.g. Co-founder & Trip Designer">
+            </div>
+          </div>
+          <div class="a-group">
+            <label for="founder_1_bio">Founder 1 — Bio</label>
+            <textarea class="a-textarea" id="founder_1_bio" name="founder_1_bio" rows="2" placeholder="Short bio — background, travel experience, why this corridor."><?php echo $V('founder_1_bio', ''); ?></textarea>
+          </div>
+          <div class="a-form-row">
+            <div class="a-group">
+              <label for="founder_2_name">Founder 2 — Name</label>
+              <input class="a-input" id="founder_2_name" name="founder_2_name" value="<?php echo $V('founder_2_name', ''); ?>" placeholder="Full name">
+            </div>
+            <div class="a-group">
+              <label for="founder_2_role">Founder 2 — Role</label>
+              <input class="a-input" id="founder_2_role" name="founder_2_role" value="<?php echo $V('founder_2_role', ''); ?>" placeholder="e.g. Co-founder & Operations Lead">
+            </div>
+          </div>
+          <div class="a-group">
+            <label for="founder_2_bio">Founder 2 — Bio</label>
+            <textarea class="a-textarea" id="founder_2_bio" name="founder_2_bio" rows="2" placeholder="Short bio."><?php echo $V('founder_2_bio', ''); ?></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flight Info (UX-11) -->
+      <div class="a-card">
+        <div class="a-card-head"><h2>Flight &amp; Connectivity Info</h2></div>
+        <div class="a-card-body a-form">
+          <div class="a-form-row">
+            <div class="a-group">
+              <label for="flight_airline">Airline</label>
+              <input class="a-input" id="flight_airline" name="flight_airline" value="<?php echo $V('flight_airline', 'Air India'); ?>">
+            </div>
+            <div class="a-group">
+              <label for="flight_route">Route</label>
+              <input class="a-input" id="flight_route" name="flight_route" value="<?php echo $V('flight_route', 'Delhi (DEL) ⇄ Manila (MNL) — non-stop'); ?>">
+            </div>
+          </div>
+          <div class="a-form-row">
+            <div class="a-group">
+              <label for="flight_frequency">Frequency</label>
+              <input class="a-input" id="flight_frequency" name="flight_frequency" value="<?php echo $V('flight_frequency', 'Daily'); ?>">
+              <span class="hint">e.g. Daily, 5x weekly, etc.</span>
+            </div>
+            <div class="a-group">
+              <label for="flight_times">Departure / Arrival Times</label>
+              <input class="a-input" id="flight_times" name="flight_times" value="<?php echo $V('flight_times', ''); ?>" placeholder="e.g. DEL→MNL 23:30→08:00 | MNL→DEL 10:30→15:00">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Info (UX-09) -->
+      <div class="a-card">
+        <div class="a-card-head"><h2>Payment &amp; Booking Info</h2></div>
+        <div class="a-card-body a-form">
+          <div class="a-form-row">
+            <div class="a-group">
+              <label for="payment_deposit_pct">Deposit Percentage</label>
+              <input class="a-input" id="payment_deposit_pct" name="payment_deposit_pct" value="<?php echo $V('payment_deposit_pct', '25'); ?>">
+              <span class="hint">% of total to confirm booking.</span>
+            </div>
+            <div class="a-group">
+              <label for="payment_methods">Payment Methods</label>
+              <input class="a-input" id="payment_methods" name="payment_methods" value="<?php echo $V('payment_methods', 'UPI, Bank Transfer, Cards (India) · GCash, Bank Transfer (Philippines)'); ?>">
+            </div>
+          </div>
+          <div class="a-group">
+            <label for="payment_note">Payment Note</label>
+            <textarea class="a-textarea" id="payment_note" name="payment_note" rows="2"><?php echo $V('payment_note', 'Balance due before departure. GST invoices provided. This website does not process card payments directly.'); ?></textarea>
           </div>
         </div>
       </div>

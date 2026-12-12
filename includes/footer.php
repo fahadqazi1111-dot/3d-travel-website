@@ -39,6 +39,17 @@ $citiesTxt  = setting('cities', 'New Delhi · Manila');
 $citiesTxt     = tr_text('setting.cities', $citiesTxt);
 $footerAbout   = tr_text('setting.footer_about', setting('footer_about', 'The boutique travel specialist for the India ⇄ Philippines corridor — leisure, honeymoon, wellness and corporate journeys, both directions.'));
 $footerCredit  = tr_text('setting.footer_credit', setting('footer_credit', 'Visa & entry rules reverified monthly against official DFA / MEA sources. Ticketing partners and ground handlers verified for every departure.'));
+/* If admin filled real entity/accreditation info, show it instead of the generic line */
+$_entityLine = '';
+$_regEntity = setting('registered_entity', '');
+$_gstin = setting('gstin', '');
+$_iata = setting('accreditation_iata', '');
+$_dot = setting('accreditation_dot', '');
+if ($_regEntity) { $_entityLine .= $_regEntity; }
+if ($_gstin) { $_entityLine .= ($_entityLine ? ' · ' : '') . 'GSTIN: ' . $_gstin; }
+if ($_iata) { $_entityLine .= ($_entityLine ? ' · ' : '') . 'IATA #' . $_iata; }
+if ($_dot) { $_entityLine .= ($_entityLine ? ' · ' : '') . 'DOT #' . $_dot; }
+if ($_entityLine) { $footerCredit = $_entityLine; }
 $footerTagline = tr_text('setting.brand_tagline', setting('brand_tagline', 'India ⇄ Philippines Travel Specialist'));
 ?>
 <footer class="relative mt-auto overflow-hidden bg-deep text-deep-foreground">

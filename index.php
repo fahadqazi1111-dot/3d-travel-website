@@ -284,6 +284,17 @@ else:
         </a>
         <?php echo t('sec1.stamp_b', '— we share everything before you pay a rupee.'); ?>
       </p>
+      <!-- UX-24: downloadable placeholder PDFs -->
+      <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px]">
+        <a href="<?php echo e(url('assets/downloads/sample-ops-sheet.pdf')); ?>" download class="inline-flex items-center gap-1.5 rounded-full border border-foreground/15 bg-card px-3 py-1.5 font-semibold text-ink shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/30">
+          <?php echo icon('file-check', 'h-3.5 w-3.5 text-lagoon'); ?>
+          Sample ops sheet (PDF)
+        </a>
+        <a href="<?php echo e(url('assets/downloads/philippines-visa-checklist.pdf')); ?>" download class="inline-flex items-center gap-1.5 rounded-full border border-foreground/15 bg-card px-3 py-1.5 font-semibold text-ink shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/30">
+          <?php echo icon('passport', 'h-3.5 w-3.5 text-lagoon'); ?>
+          Philippines visa checklist (PDF)
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -320,8 +331,35 @@ else:
       </div>
     </div>
 
+      <?php
+      /* UX-41: link each bulletin card's "Travel info hub" button to the
+         specific pillar guide page based on the card's kicker / title. */
+      $bulletinGuideMap = [
+          'visa'      => 'guide-visa.php',
+          'evisa'     => 'guide-visa.php',
+          'flight'    => 'guide-flights.php',
+          'air india' => 'guide-flights.php',
+          'non-stop'  => 'guide-flights.php',
+          'cost'      => 'guide-costs.php',
+          'price'     => 'guide-costs.php',
+          'pricing'   => 'guide-costs.php',
+          'weather'   => 'guide-best-time.php',
+          'season'    => 'guide-best-time.php',
+          'typhoon'   => 'guide-best-time.php',
+          'month'     => 'guide-best-time.php',
+      ];
+      ?>
     <div class="stagger mt-12 grid gap-5 md:grid-cols-3">
-      <?php foreach ($bulletin as $u): ?>
+      <?php foreach ($bulletin as $u):
+        /* Decide which guide page this bulletin card links to. */
+        $bulletinGuide = '';
+        $haystack = strtolower((string) $u['kicker'] . ' ' . $u['title']);
+        foreach ($bulletinGuideMap as $needle => $page) {
+            if (str_contains($haystack, $needle)) { $bulletinGuide = $page; break; }
+        }
+        $bulletinHubHref = $bulletinGuide ? url($bulletinGuide) : go('travel-info');
+        $bulletinHubLabel = $bulletinGuide ? t('bulletin.hub_link_guide', 'Read the full guide') : t('bulletin.hub_link', 'Travel info hub');
+      ?>
       <div class="rv-item">
         <article class="group flex h-full flex-col rounded-[1.75rem] border border-foreground/8 bg-card p-6 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift sm:p-7">
           <div class="flex items-center justify-between gap-3">
@@ -348,8 +386,8 @@ else:
               <?php echo icon('info', 'h-3.5 w-3.5 shrink-0 text-foreground/45'); ?>
               <p class="text-[11.5px] leading-snug text-foreground/55"><?php echo t('bulletin.source', 'Source:'); ?> <?php echo e($u['source']); ?> &middot; <?php echo t('bulletin.verified', 'verified'); ?> <?php echo e($u['verified']); ?></p>
             </div>
-            <a href="<?php echo e(go('travel-info')); ?>" class="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-terracotta transition-colors hover:text-terracotta/80">
-              <?php echo t('bulletin.hub_link', 'Travel info hub'); ?>
+            <a href="<?php echo e($bulletinHubHref); ?>" class="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-terracotta transition-colors hover:text-terracotta/80">
+              <?php echo $bulletinHubLabel; ?>
               <?php echo icon('arrow-right', 'h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1'); ?>
             </a>
           </div>
@@ -396,7 +434,7 @@ else:
       <div class="relative flex flex-1 items-center">
         <div class="reel-track flex w-max items-stretch gap-5 px-6 will-change-transform sm:gap-6 sm:px-8" data-reel-track>
           <?php foreach ($destinations as $i => $d): ?>
-          <a href="<?php echo e(url('tours.php')); ?>" aria-label="See itineraries including <?php echo e($d['name']); ?>" class="group relative block h-[48svh] min-h-[340px] w-[400px] shrink-0 overflow-hidden rounded-[1.75rem] shadow-lift transition-transform duration-500 hover:-translate-y-1.5">
+          <a href="<?php echo e(url('destination.php') . '?slug=' . rawurlencode($d['slug'])); ?>" aria-label="See itineraries including <?php echo e($d['name']); ?>" class="group relative block h-[48svh] min-h-[340px] w-[400px] shrink-0 overflow-hidden rounded-[1.75rem] shadow-lift transition-transform duration-500 hover:-translate-y-1.5">
             <img src="<?php echo e(img_url($d['image'])); ?>" alt="<?php echo e($d['name']); ?>, <?php echo e($countryLabel($d['country'])); ?> — signature destination" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]" loading="lazy">
             <div aria-hidden class="absolute inset-0 bg-gradient-to-t from-deep/85 via-deep/20 to-transparent"></div>
             <div aria-hidden class="grain absolute inset-0 opacity-[0.06] mix-blend-overlay"></div>
@@ -465,7 +503,7 @@ else:
     </div>
     <div class="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-6 no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6">
       <?php foreach ($destinations as $i => $d): ?>
-      <a href="<?php echo e(url('tours.php')); ?>" aria-label="See itineraries including <?php echo e($d['name']); ?>" class="group relative block h-[52svh] min-h-[340px] w-[84vw] max-w-[480px] shrink-0 overflow-hidden rounded-[1.75rem] shadow-lift transition-transform duration-500 hover:-translate-y-1.5 sm:w-[440px] snap-center">
+      <a href="<?php echo e(url('destination.php') . '?slug=' . rawurlencode($d['slug'])); ?>" aria-label="See itineraries including <?php echo e($d['name']); ?>" class="group relative block h-[52svh] min-h-[340px] w-[84vw] max-w-[480px] shrink-0 overflow-hidden rounded-[1.75rem] shadow-lift transition-transform duration-500 hover:-translate-y-1.5 sm:w-[440px] snap-center">
         <img src="<?php echo e(img_url($d['image'])); ?>" alt="<?php echo e($d['name']); ?>, <?php echo e($countryLabel($d['country'])); ?> — signature destination" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]" loading="lazy">
         <div aria-hidden class="absolute inset-0 bg-gradient-to-t from-deep/85 via-deep/20 to-transparent"></div>
         <div aria-hidden class="grain absolute inset-0 opacity-[0.06] mix-blend-overlay"></div>
@@ -630,34 +668,51 @@ else:
     </div>
 
     <div class="stagger mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-2 lg:overflow-visible lg:px-0 xl:grid-cols-3 lg:pb-0">
-      <?php $nTours = count($tours); foreach ($tours as $idx => $t): ?>
+      <?php $nTours = count($tours); foreach ($tours as $idx => $t):
+        $tourUrl = url('tour.php?slug=' . urlencode($t['slug']));
+        $tourDays = tour_days($t['days']);
+        /* UX-49: show only the first 2-3 day summaries on the card, not the
+           full itinerary. The full day-by-day ops sheet lives on tour.php. */
+        $summaryDays = array_slice($tourDays, 0, 3);
+      ?>
       <div class="rv-item min-w-[86%] snap-center sm:min-w-[380px] lg:min-w-0<?php echo $idx === $nTours - 1 ? ' lg:col-span-2 xl:col-span-1' : ''; ?>">
         <article class="flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-foreground/8 bg-card shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift">
-          <div class="relative aspect-[16/10] w-full overflow-hidden">
-            <img src="<?php echo e(img_url($t['image'])); ?>" alt="<?php echo e($t['title']); ?>" class="absolute inset-0 h-full w-full object-cover" loading="lazy">
+          <a href="<?php echo e($tourUrl); ?>" aria-label="Open the full day-by-day plan for <?php echo e($t['title']); ?>" class="group relative block aspect-[16/10] w-full overflow-hidden">
+            <img src="<?php echo e(img_url($t['image'])); ?>" alt="<?php echo e($t['title']); ?> — <?php echo e($t['direction'] === 'Philippines → India' ? 'Philippines to India' : 'India to Philippines'); ?> itinerary cover image showing a signature scene from this route" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]" loading="lazy">
             <div class="absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
               <span class="rounded-full glass-dark px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white"><?php echo e($t['direction'] === 'Philippines → India' ? 'PH → India' : 'India → PH'); ?></span>
               <span class="rounded-full glass-dark px-3 py-1.5 text-[10px] font-bold tracking-[0.12em] text-butter"><?php echo e($t['nights']); ?></span>
             </div>
-            <div class="absolute bottom-3 left-3 rounded-full glass-light px-3.5 py-1.5 text-[12px] font-bold text-ink"><?php echo t('tour.from', 'from'); ?> <?php echo e(inr($t['price_inr'])); ?> <?php echo t('tour.per_person', '/ person · land package'); ?></div>
-          </div>
+            <div class="absolute bottom-3 left-3 rounded-full glass-light px-3.5 py-1.5 text-[12px] font-bold text-ink" data-price-inr="<?php echo e((int) $t['price_inr']); ?>"><?php echo t('tour.from', 'from'); ?> <?php echo e(inr($t['price_inr'])); ?> <?php echo t('tour.per_person', '/ person · land package'); ?></div>
+          </a>
 
           <div class="flex flex-1 flex-col p-5 sm:p-6">
             <h3 class="font-display text-[1.3rem] font-semibold leading-snug text-ink"><?php echo e($t['title']); ?></h3>
             <p class="mt-2 text-[13.5px] leading-relaxed text-muted-foreground"><?php echo e($t['tagline']); ?></p>
             <div class="mt-4 flex flex-wrap gap-1.5">
-              <?php foreach (list_of($t['highlights']) as $h): ?>
+              <?php foreach (array_slice(list_of($t['highlights']), 0, 4) as $h): ?>
               <span class="rounded-full bg-sea px-2.5 py-1 text-[10.5px] font-semibold text-foreground/70"><?php echo e($h); ?></span>
               <?php endforeach; ?>
             </div>
-            <p class="mt-4 text-[12.5px] italic leading-relaxed text-foreground/55"><?php echo e($t['best_for']); ?></p>
+
+            <?php /* UX-49: 2-3 key day summary (no full itinerary on the homepage) */ ?>
+            <?php if ($summaryDays): ?>
+            <ul class="mt-4 flex flex-col gap-1 text-[12px] leading-relaxed text-foreground/70">
+              <?php foreach ($summaryDays as $sd): ?>
+              <li class="flex items-start gap-2">
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-ink text-[10px] font-bold text-white"><?php echo e($sd['day'] ?? '·'); ?></span>
+                <span class="min-w-0"><?php echo e(excerpt((string) ($sd['activity'] ?? ''), 90)); ?></span>
+              </li>
+              <?php endforeach; ?>
+            </ul>
+            <?php endif; ?>
 
             <div class="mt-auto pt-5">
               <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-foreground/40"><?php echo e($t['segment']); ?></p>
-              <button type="button" data-open-sheet="<?php echo e($t['slug']); ?>" class="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink text-[14px] font-semibold text-white transition-all duration-300 hover:bg-terracotta active:scale-[0.98]">
+              <a href="<?php echo e($tourUrl); ?>" class="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink text-[14px] font-semibold text-white transition-all duration-300 hover:bg-terracotta active:scale-[0.98]">
                 <?php echo icon('calendar-range', 'h-4 w-4'); ?>
-                <?php echo t('tour.view_daybyday', 'View day-by-day'); ?>
-              </button>
+                <?php echo t('tour.view_full_itin', 'View full itinerary'); ?>
+              </a>
             </div>
           </div>
         </article>
@@ -699,7 +754,15 @@ else:
     </div>
 
     <div class="stagger mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-      <?php foreach ($services as $c): ?>
+      <?php
+      /* UX-28: link each Travel Info Hub card to its long-form pillar guide. */
+      $guideMap = [
+          'passport' => 'guide-visa.php',
+          'plane'    => 'guide-flights.php',
+          'wallet'   => 'guide-costs.php',
+          'calendar' => 'guide-best-time.php',
+      ];
+      foreach ($services as $c): ?>
       <div class="rv-item h-full">
         <article class="flex h-full flex-col rounded-[1.75rem] border border-foreground/8 bg-card p-6 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift">
           <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-sea text-lagoon">
@@ -715,7 +778,14 @@ else:
             </li>
             <?php endforeach; ?>
           </ul>
-          <div class="mt-auto pt-5">
+          <div class="mt-auto pt-5 flex flex-col gap-2">
+            <?php if (isset($guideMap[$c['icon']])): ?>
+            <a href="<?php echo e(url($guideMap[$c['icon']])); ?>" class="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-ink px-4 text-[13px] font-semibold text-white transition-all duration-300 hover:bg-terracotta active:scale-[0.98]">
+              <?php echo icon('book-user', 'h-3.5 w-3.5'); ?>
+              Read the full guide
+              <?php echo icon('arrow-right', 'h-3.5 w-3.5'); ?>
+            </a>
+            <?php endif; ?>
             <a href="<?php echo e(wa_link('Hi! I have a question about: ' . $c['title'] . '.')); ?>" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-terracotta transition-colors hover:text-terracotta/80 active:scale-[0.98]">
               <?php echo t('sec7.ask_wa', 'Ask on WhatsApp'); ?>
               <?php echo icon('arrow-up-right', 'h-3.5 w-3.5'); ?>
@@ -1017,9 +1087,29 @@ else:
               </div>
 
               <div class="flex flex-col gap-1.5">
-                <label for="enq-phone" class="text-[12px] font-semibold text-foreground/70"><?php echo t('enq.phone', 'WhatsApp number'); ?></label>
-                <input id="enq-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 …" class="enq-input h-11 rounded-xl border border-foreground/15 bg-background px-3 text-[14px] outline-none transition-colors focus:border-lagoon">
+                <label for="enq-phone" class="text-[12px] font-semibold text-foreground/70"><?php echo t('enq.phone', 'WhatsApp number'); ?> <span aria-hidden class="text-terracotta">*</span></label>
+                <div class="flex gap-2">
+                  <select id="enq-country-code" name="phoneCountryCode" autocomplete="tel-country-code" class="enq-input h-11 w-[148px] shrink-0 rounded-xl border border-foreground/15 bg-background px-2 text-[13.5px] outline-none transition-colors focus:border-lagoon">
+                    <option value="+91" selected>India (+91)</option>
+                    <option value="+63">Philippines (+63)</option>
+                    <option value="+">Other</option>
+                  </select>
+                  <input id="enq-phone" name="phone" type="tel" autocomplete="tel" required placeholder="98765 43210" class="enq-input h-11 flex-1 rounded-xl border border-foreground/15 bg-background px-3 text-[14px] outline-none transition-colors focus:border-lagoon">
+                </div>
                 <p class="field-error mt-1 hidden text-[11.5px] font-medium text-destructive" data-error-for="phone"></p>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="enq-budget" class="text-[12px] font-semibold text-foreground/70">Budget band <span aria-hidden class="text-foreground/40">(per person)</span></label>
+                <select id="enq-budget" name="budgetBand" class="enq-input h-11 rounded-xl border border-foreground/15 bg-background px-3 text-[14px] outline-none transition-colors focus:border-lagoon">
+                  <option value="" selected>— Select budget band —</option>
+                  <option value="under_1l">Under ₹1,00,000 per person</option>
+                  <option value="1l_2l">₹1,00,000 – ₹2,00,000 per person</option>
+                  <option value="2l_3l">₹2,00,000 – ₹3,00,000 per person</option>
+                  <option value="above_3l">Above ₹3,00,000 per person</option>
+                  <option value="not_sure">Not sure yet — please advise</option>
+                </select>
+                <p class="field-error mt-1 hidden text-[11.5px] font-medium text-destructive" data-error-for="budgetBand"></p>
               </div>
 
               <div class="flex flex-col gap-1.5">
@@ -1065,6 +1155,18 @@ else:
 
             <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
 
+            <!-- UX-15: flexible dates checkbox -->
+            <label class="mt-2 flex items-start gap-2.5 rounded-xl border border-foreground/10 bg-background/50 px-3 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
+              <input type="checkbox" name="flexibleDates" value="1" class="mt-0.5 h-4 w-4 shrink-0 rounded border-foreground/30 accent-lagoon">
+              <span>My travel dates are flexible — I am open to alternative windows if pricing or weather is better.</span>
+            </label>
+
+            <!-- UX-07: consent checkbox (DPDP Act aligned) -->
+            <label class="mt-2 flex items-start gap-2.5 rounded-xl border border-foreground/10 bg-background/50 px-3 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
+              <input type="checkbox" name="consent" value="1" required class="mt-0.5 h-4 w-4 shrink-0 rounded border-foreground/30 accent-lagoon">
+              <span>I agree to be contacted about my enquiry and have read the <a href="<?php echo e(url('privacy.php')); ?>" class="text-lagoon underline hover:text-lagoon/80">Privacy Policy</a>. My data is used only to plan my trip.</span>
+            </label>
+
             <button type="submit" id="enqSubmit" class="mt-2 flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-2xl bg-ink text-[15px] font-semibold text-white shadow-lift transition-all duration-300 hover:-translate-y-0.5 hover:bg-terracotta active:scale-[0.98] disabled:opacity-60">
               <?php echo icon('send', 'h-4 w-4'); ?>
               <?php echo t('enq.submit', 'Send my enquiry'); ?>
@@ -1081,93 +1183,9 @@ else:
 
 </main>
 
-  <?php /* ---------- day-by-day detail bottom sheets (one per tour) ---------- */ ?>
-  <?php foreach ($tours as $t): $days = tour_days($t['days']); ?>
-  <div aria-hidden="true" class="sheet-backdrop fixed inset-0 z-[70] bg-ink/55 backdrop-blur-sm" data-sheet-backdrop="<?php echo e($t['slug']); ?>" hidden></div>
-  <div role="dialog" aria-modal="true" aria-label="<?php echo e($t['title']); ?>" class="sheet fixed z-[80] flex max-h-[92dvh] flex-col overflow-hidden bg-card shadow-deep outline-none inset-x-0 bottom-0 rounded-t-[2rem] sm:inset-0 sm:bottom-auto sm:left-1/2 sm:right-auto sm:top-1/2 sm:m-0 sm:h-fit sm:max-h-[88dvh] sm:w-[736px] sm:max-w-[92vw] sm:rounded-[2rem]" data-sheet="<?php echo e($t['slug']); ?>" hidden>
-    <div aria-hidden class="mx-auto mt-3 h-1.5 w-10 shrink-0 rounded-full bg-foreground/25 sm:hidden"></div>
-
-    <div class="scroll-slim min-h-0 flex-1 overflow-y-auto overscroll-contain">
-      <div class="relative h-44 sm:h-52">
-        <img src="<?php echo e(img_url($t['image'])); ?>" alt="<?php echo e($t['title']); ?>" class="absolute inset-0 h-full w-full object-cover">
-        <div aria-hidden class="absolute inset-0 bg-gradient-to-t from-deep/70 via-deep/15 to-transparent"></div>
-        <button type="button" aria-label="Close" class="sheet-close absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full glass-dark text-white transition-transform duration-200 active:scale-95">
-          <?php echo icon('x', 'h-5 w-5'); ?>
-        </button>
-        <div class="absolute bottom-4 left-4 flex flex-wrap items-center gap-1.5">
-          <span class="rounded-full glass-dark px-3 py-1.5 text-[10px] font-bold tracking-[0.12em] text-butter"><?php echo e($t['nights']); ?></span>
-          <span class="rounded-full glass-dark px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white"><?php echo e($t['direction'] === 'Philippines → India' ? 'PH → India' : 'India → PH'); ?></span>
-        </div>
-      </div>
-
-      <div class="p-5 sm:p-7">
-        <h3 class="font-display text-[1.55rem] font-semibold text-ink"><?php echo e($t['title']); ?></h3>
-        <p class="mt-3 text-[10px] font-bold uppercase tracking-[0.16em] text-foreground/45"><?php echo e($t['segment']); ?></p>
-        <p class="mt-2 text-[13px] leading-relaxed text-muted-foreground"><?php echo e($t['best_for']); ?></p>
-
-        <p class="mt-3 inline-flex flex-wrap items-baseline gap-2 rounded-full bg-mint/50 px-4 py-2">
-          <span class="text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground/55"><?php echo t('tour.from', 'from'); ?></span>
-          <span class="font-display text-xl font-semibold text-ink"><?php echo e(inr($t['price_inr'])); ?></span>
-          <span class="text-[11.5px] text-foreground/55"><?php echo t('tour.per_person_twin', '/ person · twin sharing'); ?></span>
-        </p>
-
-        <div class="mt-4 flex items-start gap-3 rounded-2xl bg-sea/60 p-4 text-[12.5px] leading-relaxed text-foreground/75">
-          <?php echo icon('file-check', 'mt-0.5 h-4 w-4 shrink-0 text-lagoon'); ?>
-          <p><strong class="font-semibold text-ink"><?php echo t('tour.entry_req', 'Entry requirement:'); ?></strong> <?php echo e($t['entry_req']); ?></p>
-        </div>
-
-        <div class="mt-7 flex items-center gap-3">
-          <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-foreground/45"><?php echo t('tour.daybyday', 'Day-by-day'); ?></p>
-          <span aria-hidden class="h-px flex-1 bg-foreground/12"></span>
-        </div>
-        <ol class="mt-5 flex flex-col">
-          <?php $nDays = count($days); foreach ($days as $di => $d): $isLast = $di === $nDays - 1; ?>
-          <li class="relative flex gap-4 pb-6 last:pb-0">
-            <?php if (!$isLast): ?><span aria-hidden class="absolute bottom-0 left-5 top-11 w-px bg-foreground/15"></span><?php endif; ?>
-            <span class="flex h-10 w-10 shrink-0 flex-col items-center justify-center rounded-xl bg-ink text-[13px] font-bold text-white"><?php echo e($d['day']); ?></span>
-            <div class="min-w-0 flex-1">
-              <span class="inline-flex rounded-full bg-butter/35 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-foreground/70"><?php echo e($d['timing']); ?></span>
-              <p class="mt-2 text-[13.5px] leading-relaxed text-foreground/80"><?php echo e($d['activity']); ?></p>
-              <div class="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-                <?php if (usable_field($d['route'] ?? '')): ?>
-                <p class="flex items-center gap-2 text-[11.5px] text-muted-foreground"><?php echo icon('route', 'h-3.5 w-3.5 shrink-0 text-lagoon'); ?><span class="min-w-0"><?php echo e($d['route']); ?></span></p>
-                <?php endif; ?>
-                <?php if (usable_field($d['transport'] ?? '')): ?>
-                <p class="flex items-center gap-2 text-[11.5px] text-muted-foreground"><?php echo icon('bus', 'h-3.5 w-3.5 shrink-0 text-lagoon'); ?><span class="min-w-0"><?php echo e($d['transport']); ?></span></p>
-                <?php endif; ?>
-                <?php if (usable_field($d['stay'] ?? '')): ?>
-                <p class="flex items-center gap-2 text-[11.5px] text-muted-foreground"><?php echo icon('bed-double', 'h-3.5 w-3.5 shrink-0 text-lagoon'); ?><span class="min-w-0"><span class="font-semibold text-foreground/60"><?php echo t('tour.stay', 'Stay:'); ?></span> <?php echo e($d['stay']); ?></span></p>
-                <?php endif; ?>
-                <?php if (usable_field($d['meals'] ?? '')): ?>
-                <p class="flex items-center gap-2 text-[11.5px] text-muted-foreground"><?php echo icon('utensils', 'h-3.5 w-3.5 shrink-0 text-lagoon'); ?><span class="min-w-0"><span class="font-semibold text-foreground/60"><?php echo t('tour.meals', 'Meals:'); ?></span> <?php echo e($d['meals']); ?></span></p>
-                <?php endif; ?>
-              </div>
-            </div>
-          </li>
-          <?php endforeach; ?>
-        </ol>
-
-        <div class="mt-7 rounded-2xl bg-sand/80 p-4 sm:p-5">
-          <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-foreground/50"><?php echo t('tour.ops_notes', 'Ground ops notes'); ?></p>
-          <ul class="mt-3 flex flex-col gap-2">
-            <?php foreach (lines_of($t['ops_notes']) as $note): ?>
-            <li class="flex items-start gap-2.5 text-[12px] leading-relaxed text-foreground/70">
-              <?php echo icon('alert', 'mt-0.5 h-3.5 w-3.5 shrink-0 text-terracotta'); ?>
-              <?php echo e($note); ?>
-            </li>
-            <?php endforeach; ?>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="shrink-0 border-t border-foreground/10 bg-card/95 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] backdrop-blur sm:px-7">
-      <a href="<?php echo e(wa_link('Hi! I\u2019m interested in the "' . $t['title'] . '" itinerary (' . $t['nights'] . ').')); ?>" target="_blank" rel="noopener noreferrer" class="flex h-[52px] w-full items-center justify-center gap-2.5 rounded-2xl bg-whatsapp text-[15px] font-semibold text-whatsapp-foreground shadow-lift transition-transform duration-300 active:scale-[0.98]" style="min-height:52px">
-        <?php echo icon('message-circle', 'h-5 w-5'); ?>
-        <?php echo t('tour.enquire_wa', 'Enquire about this itinerary on WhatsApp'); ?>
-      </a>
-    </div>
-  </div>
-<?php endforeach; ?>
+  <?php /* UX-49: full day-by-day bottom sheets removed from the homepage.
+           The cards now link to tour.php?slug=… where the complete ops sheet
+           lives — reducing homepage page weight and removing ~500 lines of
+           duplicate DOM that was hidden until a button was clicked. */ ?>
 
 <?php require ROOT_PATH . '/includes/footer.php'; ?>

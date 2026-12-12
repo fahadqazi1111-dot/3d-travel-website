@@ -131,7 +131,15 @@ $emailAddr   = setting('contact_email', 'hello@archipelagoandco.com');
         </div>
         <?php else: ?>
         <div class="stagger mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <?php foreach ($services as $c): ?>
+          <?php
+          /* UX-28: link each Travel Info Hub card to its long-form pillar guide. */
+          $guideMap = [
+              'passport' => 'guide-visa.php',
+              'plane'    => 'guide-flights.php',
+              'wallet'   => 'guide-costs.php',
+              'calendar' => 'guide-best-time.php',
+          ];
+          foreach ($services as $c): ?>
           <div class="rv-item h-full">
             <article class="flex h-full flex-col rounded-[1.75rem] border border-foreground/8 bg-card p-6 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift">
               <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-sea text-lagoon">
@@ -147,7 +155,14 @@ $emailAddr   = setting('contact_email', 'hello@archipelagoandco.com');
                 </li>
                 <?php endforeach; ?>
               </ul>
-              <div class="mt-auto pt-5">
+              <div class="mt-auto pt-5 flex flex-col gap-2">
+                <?php if (isset($guideMap[$c['icon']])): ?>
+                <a href="<?php echo e(url($guideMap[$c['icon']])); ?>" class="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-ink px-4 text-[13px] font-semibold text-white transition-all duration-300 hover:bg-terracotta active:scale-[0.98]">
+                  <?php echo icon('book-user', 'h-3.5 w-3.5'); ?>
+                  Read the full guide
+                  <?php echo icon('arrow-right', 'h-3.5 w-3.5'); ?>
+                </a>
+                <?php endif; ?>
                 <a href="<?php echo e(wa_link('Hi! I have a question about: ' . $c['title'] . '.')); ?>" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-terracotta transition-colors hover:text-terracotta/80 active:scale-[0.98]">
                   <?php echo t('tours.ask_wa', 'Ask on WhatsApp'); ?>
                   <?php echo icon('arrow-up-right', 'h-3.5 w-3.5'); ?>

@@ -29,10 +29,14 @@ $PLAN_LINKS = [
     ['label' => t('footer.plan_travelinfo', 'Travel Info Hub'),       'href' => go('travel-info')],
     ['label' => t('footer.plan_bulletin', 'Corridor bulletin'),     'href' => go('bulletin')],
     ['label' => t('footer.plan_faq', 'FAQs'),                  'href' => go('faq')],
-    ['label' => t('footer.plan_mice', 'Corporate & MICE'),      'href' => url('services.php') . '#corporate'],
+    ['label' => t('footer.plan_mice', 'Corporate & MICE'),      'href' => url('corporate.php')],
 ];
 $waNumber   = preg_replace('/\D+/', '', setting('wa_number', '919876543210'));
 $phoneDisp  = setting('phone_display', '+91 98765 43210');
+/* UX-54: Manila contact + PHP pricing (audience = Philippines) */
+$manilaPhone       = preg_replace('/\D+/', '', setting('manila_phone', '639178005599'));
+$manilaPhoneDisp   = setting('manila_phone_display', '+63 917 800 5599');
+$phpPaymentNote    = setting('php_payment_note', '');
 $emailAddr  = setting('contact_email', 'hello@archipelagoandco.com');
 $citiesTxt  = setting('cities', 'New Delhi · Manila');
 /* FULL SITE translation: settings-driven footer text (hi/tl) */
@@ -113,9 +117,14 @@ $footerTagline = tr_text('setting.brand_tagline', setting('brand_tagline', 'Indi
             <?php echo icon('message-circle', 'h-4 w-4 shrink-0 text-whatsapp'); ?>
             <?php echo t('footer.wa_fastest', 'WhatsApp — fastest reply'); ?>
           </a>
-          <a href="tel:+<?php echo e($waNumber); ?>" class="flex items-center gap-2.5 py-1.5 text-[13.5px] text-white/65 transition-colors hover:text-white">
+          <a href="tel:+<?php echo e($waNumber); ?>" class="audience-in-phone flex items-center gap-2.5 py-1.5 text-[13.5px] text-white/65 transition-colors hover:text-white">
             <?php echo icon('phone', 'h-4 w-4 shrink-0 text-lagoon'); ?>
             <?php echo e($phoneDisp); ?>
+          </a>
+          <?php /* UX-54: Manila phone shown only when audience=Philippines (CSS) */ ?>
+          <a href="tel:+<?php echo e($manilaPhone); ?>" class="audience-ph-phone flex items-center gap-2.5 py-1.5 text-[13.5px] text-white/65 transition-colors hover:text-white">
+            <?php echo icon('phone', 'h-4 w-4 shrink-0 text-lagoon'); ?>
+            <?php echo e($manilaPhoneDisp); ?> <span class="text-[10.5px] uppercase tracking-[0.12em] text-butter/80">Manila</span>
           </a>
           <a href="mailto:<?php echo e($emailAddr); ?>" class="flex items-center gap-2.5 py-1.5 text-[13.5px] text-white/65 transition-colors hover:text-white">
             <?php echo icon('mail', 'h-4 w-4 shrink-0 text-lagoon'); ?>
@@ -123,6 +132,9 @@ $footerTagline = tr_text('setting.brand_tagline', setting('brand_tagline', 'Indi
           </a>
           <a href="<?php echo e(go('enquire')); ?>" class="flex items-center gap-2.5 py-1.5 text-[13.5px] text-white/65 transition-colors hover:text-white">
             <?php echo t('footer.enquiry_form', 'Enquiry form'); ?>
+          </a>
+          <a href="<?php echo e(url('corporate.php')); ?>" class="flex items-center gap-2.5 py-1.5 text-[13.5px] text-white/65 transition-colors hover:text-white">
+            <?php echo t('footer.plan_mice', 'Corporate & MICE'); ?>
           </a>
         </div>
       </div>
@@ -154,7 +166,12 @@ $footerTagline = tr_text('setting.brand_tagline', setting('brand_tagline', 'Indi
       <?php echo icon('message-circle', 'h-4.5 w-4.5'); ?>
       <?php echo t('footer.bar_whatsapp', 'WhatsApp'); ?>
     </a>
-    <a href="tel:+<?php echo e($waNumber); ?>" aria-label="Call <?php echo e($phoneDisp); ?>" class="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-foreground/15 bg-card text-[14px] font-bold text-ink active:scale-[0.98]">
+    <a href="tel:+<?php echo e($waNumber); ?>" aria-label="Call <?php echo e($phoneDisp); ?>" class="audience-in-phone flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-foreground/15 bg-card text-[14px] font-bold text-ink active:scale-[0.98]">
+      <?php echo icon('phone', 'h-4.5 w-4.5'); ?>
+      <?php echo t('footer.bar_call', 'Call'); ?>
+    </a>
+    <?php /* UX-54: Manila call button (audience = Philippines) */ ?>
+    <a href="tel:+<?php echo e($manilaPhone); ?>" aria-label="Call <?php echo e($manilaPhoneDisp); ?> Manila" class="audience-ph-phone flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-foreground/15 bg-card text-[14px] font-bold text-ink active:scale-[0.98]">
       <?php echo icon('phone', 'h-4.5 w-4.5'); ?>
       <?php echo t('footer.bar_call', 'Call'); ?>
     </a>
@@ -181,7 +198,25 @@ window.ACO_I18N = {
 };
 </script>
 <script src="<?php echo e(url('assets/js/main.js') . '?v=' . asset_v('assets/js/main.js')); ?>" defer></script>
+<script src="<?php echo e(url('assets/js/analytics.js') . '?v=' . asset_v('assets/js/analytics.js')); ?>" defer></script>
+<script src="<?php echo e(url('assets/js/audience.js') . '?v=' . asset_v('assets/js/audience.js')); ?>"></script>
 <script src="<?php echo e(url('assets/js/cookie-consent.js') . '?v=' . asset_v('assets/js/cookie-consent.js')); ?>" defer></script>
+<script src="<?php echo e(url('assets/js/seo-tools.js') . '?v=' . asset_v('assets/js/seo-tools.js')); ?>" defer></script>
+<?php /* UX-33: inject Search Console + Clarity config from settings (loaded only after consent = 'all') */ ?>
+<script>window.ACO_SEO_TOOLS = {
+  searchConsoleVerification: <?php echo json_encode(setting('search_console_verification', '')); ?>,
+  clarityProjectId: <?php echo json_encode(setting('clarity_project_id', '')); ?>
+};</script>
+<?php /* UX-46: currency toggle — every page, low cost */ ?>
+<script src="<?php echo e(url('assets/js/currency-toggle.js') . '?v=' . asset_v('assets/js/currency-toggle.js')); ?>" defer></script>
+<?php /* UX-58: tour filter buttons (only on tours.php) */ ?>
+<?php if (($currentPage ?? '') === 'tours.php'): ?>
+<script src="<?php echo e(url('assets/js/tour-filters.js') . '?v=' . asset_v('assets/js/tour-filters.js')); ?>" defer></script>
+<?php endif; ?>
+<?php /* UX-59: cost estimator (only on tours.php) */ ?>
+<?php if (($currentPage ?? '') === 'tours.php'): ?>
+<script src="<?php echo e(url('assets/js/cost-estimator.js') . '?v=' . asset_v('assets/js/cost-estimator.js')); ?>" defer></script>
+<?php endif; ?>
 <?php if (!empty($isHome)): ?>
 <script src="<?php echo e(url('assets/js/home.js') . '?v=' . asset_v('assets/js/home.js')); ?>" defer></script>
 <?php endif; ?>

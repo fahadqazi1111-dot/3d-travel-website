@@ -1,8 +1,10 @@
 <?php
 /**
- * Floating pill header (#hd) — har nav link REAL alag page kholta hai
- * (Home, Tours, Destinations, Services, Gallery, News, Contact — sab
- * separate premium pages, koi home-anchor nahi).
+ * Floating pill header (#hd) — har nav link REAL alag page kholta hai.
+ * UX-13 restructure: Home, Tours, Destinations, Plan Your Trip,
+ * Corporate, About, Contact. News/Gallery/Services removed from main
+ * nav (Services becomes "Plan Your Trip"; News = "Corridor bulletin"
+ * and Gallery stay in the footer).
  * Vars: $currentPage (basename for active state)
  */
 $currentPage = $currentPage ?? basename($_SERVER['PHP_SELF']);
@@ -11,13 +13,18 @@ $navLinks = [
     ['label' => t('nav.home', 'Home'),            'href' => url('index.php'),      'key' => 'index.php'],
     ['label' => t('nav.tours', 'Tours'),          'href' => url('tours.php'),      'key' => 'tours.php'],
     ['label' => t('nav.destinations', 'Destinations'), 'href' => url('destinations.php'), 'key' => 'destinations.php'],
-    ['label' => t('nav.services', 'Services'),    'href' => url('services.php'),   'key' => 'services.php'],
-    ['label' => t('nav.gallery', 'Gallery'),      'href' => url('gallery.php'),    'key' => 'gallery.php'],
-    ['label' => t('nav.news', 'News'),            'href' => url('news.php'),       'key' => 'news.php'],
-    ['label' => t('nav.contact', 'Contact us'),   'href' => url('contact.php'),    'key' => 'contact.php'],
+    ['label' => t('nav.plan', 'Plan Your Trip'),  'href' => url('services.php'),   'key' => 'services.php'],
+    ['label' => t('nav.corporate', 'Corporate'),  'href' => url('corporate.php'),  'key' => 'corporate.php'],
+    ['label' => t('nav.about', 'About'),          'href' => url('about.php'),      'key' => 'about.php'],
+    ['label' => t('nav.contact', 'Contact'),      'href' => url('contact.php'),    'key' => 'contact.php'],
 ];
 
 $WA_BOOK = wa_link('Hi ' . brand() . '! I want to book a trip on the India ⇄ Philippines corridor — please share options and pricing.');
+/* UX-54: Manila phone (audience = Philippines) */
+$manilaPhone = preg_replace('/\D+/', '', setting('manila_phone', '639178005599'));
+$manilaPhoneDisp = setting('manila_phone_display', '+63 917 800 5599');
+$indiaPhone = preg_replace('/\D+/', '', setting('wa_number', '919876543210'));
+$indiaPhoneDisp = setting('phone_display', '+91 98765 43210');
 ?>
 <header id="hd">
   <div class="bar">
@@ -26,8 +33,10 @@ $WA_BOOK = wa_link('Hi ' . brand() . '! I want to book a trip on the India ⇄ P
       <?php echo e(brand()); ?>
     </a>
     <nav aria-label="Main">
-      <?php foreach ($navLinks as $link): ?>
-      <a href="<?php echo e($link['href']); ?>"<?php echo ($currentPage === $link['key']) ? ' aria-current="page"' : ''; ?>><?php echo e($link['label']); ?></a>
+      <?php foreach ($navLinks as $link):
+        $isActive = ($currentPage === $link['key']);
+      ?>
+      <a href="<?php echo e($link['href']); ?>"<?php echo $isActive ? ' aria-current="page"' : ''; ?>><?php echo e($link['label']); ?></a>
       <?php endforeach; ?>
       <!-- mobile language row (inside burger menu) -->
       <div class="hd-lang-row" role="group" aria-label="<?php echo e(t('lang.choose', 'Choose language')); ?>">
@@ -37,6 +46,16 @@ $WA_BOOK = wa_link('Hi ' . brand() . '! I want to book a trip on the India ⇄ P
       </div>
     </nav>
     <div class="hd-right">
+      <!-- UX-26: audience selector — Travelling from India | Philippines -->
+      <div class="audience-toggle" role="group" aria-label="Travelling from">
+        <button type="button" class="audience-pill" data-audience-set="in" aria-pressed="true">India</button>
+        <button type="button" class="audience-pill" data-audience-set="ph" aria-pressed="false">Philippines</button>
+      </div>
+      <!-- UX-46: INR ⇄ PHP currency toggle -->
+      <div class="currency-toggle" role="group" aria-label="Currency">
+        <button type="button" class="currency-pill" data-currency-set="inr" aria-pressed="true">INR</button>
+        <button type="button" class="currency-pill" data-currency-set="php" aria-pressed="false">PHP</button>
+      </div>
       <div class="lang">
         <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="<?php echo e(t('lang.change', 'Change language')); ?>">
           <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c2.8 2.6 4.2 6 4.2 10S14.8 19.4 12 22c-2.8-2.6-4.2-6-4.2-10S9.2 4.6 12 2Z"/></svg>
@@ -52,6 +71,13 @@ $WA_BOOK = wa_link('Hi ' . brand() . '! I want to book a trip on the India ⇄ P
           <?php endforeach; ?>
         </div>
       </div>
+      <!-- UX-54: India + Manila phone pills (audience-toggled via CSS) -->
+      <a href="tel:+<?php echo e($indiaPhone); ?>" class="hd-phone audience-in-phone" aria-label="Call <?php echo e($indiaPhoneDisp); ?>">
+        <?php echo icon('phone', 'h-4 w-4'); ?><span><?php echo e($indiaPhoneDisp); ?></span>
+      </a>
+      <a href="tel:+<?php echo e($manilaPhone); ?>" class="hd-phone audience-ph-phone" aria-label="Call <?php echo e($manilaPhoneDisp); ?> Manila">
+        <?php echo icon('phone', 'h-4 w-4'); ?><span><?php echo e($manilaPhoneDisp); ?></span>
+      </a>
       <a class="btn wa" href="<?php echo e($WA_BOOK); ?>" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us to book a trip">
         <svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
         <span class="btn-t"><?php echo t('nav.whatsapp', 'WhatsApp us'); ?></span>

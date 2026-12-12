@@ -198,5 +198,9 @@ function trip_type_options(): array
         'FAMILY'    => t('triptype.family', 'Family'),
         'WELLNESS'  => t('triptype.wellness', 'Wellness & Ayurveda'),
         'MICE'      => t('triptype.mice', 'Corporate / MICE'),
+        /* UX-36: dedicated RFP trip_type for the corporate.php form.
+           Same desk, different funnel — flagged distinctly on the
+           enquiries sheet so the B2B lead isn't lost in leisure. */
+        'CORPORATE' => t('triptype.corporate', 'Corporate RFP'),
     ];
 }

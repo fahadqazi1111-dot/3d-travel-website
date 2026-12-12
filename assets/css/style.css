@@ -2913,7 +2913,9 @@
   --secondary: oklch(0.949 0.016 88);
   --secondary-foreground: oklch(0.3 0.028 218);
   --muted: oklch(0.953 0.012 88);
-  --muted-foreground: oklch(0.48 0.02 218);
+  /* UX-51: muted-foreground darkened from 0.48 → 0.42 to ensure ≥4.5:1
+     WCAG-AA contrast against the cream background (oklch L=0.981). */
+  --muted-foreground: oklch(0.42 0.02 218);
   --accent: oklch(0.945 0.026 70);
   --accent-foreground: oklch(0.3 0.028 218);
   --destructive: oklch(0.577 0.245 27.325);
@@ -5007,3 +5009,326 @@
     .sheet { transform: translate(-50%, -50%) !important; }
   }
 }
+
+/* ============================================================
+ *  UX-23 / UX-29 — Accessibility: focus-visible + reduced motion
+ *  Global rules so keyboard users always get a visible focus
+ *  ring, and users with prefers-reduced-motion get a static page.
+ * ============================================================ */
+
+/* Visible focus state on every interactive element when navigated
+   by keyboard (mouse clicks do not trigger :focus-visible). Uses
+   the site's butter/terracotta family (#f0a45c) for high contrast
+   against both light and dark sections. */
+:focus-visible {
+  outline: 2px solid #f0a45c;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+/* Skip-link needs an even stronger outline for first-tab visibility. */
+.skip-link:focus-visible {
+  outline: 3px solid #f0a45c;
+  outline-offset: 4px;
+}
+/* Form inputs: keep the existing focus colour cue but ALSO add the
+   visible outline so keyboard users see focus clearly. */
+.enq-input:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #f0a45c;
+  outline-offset: 2px;
+}
+
+/* Global reduced-motion kill switch — disables every animation and
+   transition site-wide. Decorative motion (grain, aurora, plane
+   sprites, dash-flow, pulse rings) all freeze for users who prefer
+   reduced motion. Existing targeted blocks above stay too. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  /* Restore visibility on reveal-on-scroll targets that rely on
+     opacity/transform for their entrance. */
+  .rv, .rv-item, .stagger .rv-item,
+  .hl-mask .hl-slide, .in-view {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ============================================================
+ *  UX-26 — Audience selector ("Travelling from India | Philippines")
+ *  A pill toggle in the header + a sticky note banner that appears
+ *  below the header when "Philippines" is selected. Body carries
+ *  data-audience="in|ph" so CSS can adapt emphasis site-wide.
+ * ============================================================ */
+
+/* The toggle lives inside .hd-right next to the language dropdown.
+   Compact pill pair — hidden on very small screens (where header
+   already has the burger + WA button) but visible from sm up. */
+.audience-toggle {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+@media (min-width: 640px) {
+  .audience-toggle { display: inline-flex; }
+}
+.audience-pill {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.audience-pill:hover {
+  color: #fff;
+}
+.audience-pill.active {
+  background: #F2B84B;
+  color: #0E2F3A;
+}
+
+/* Body-level emphasis tweaks for the Philippines audience. We don't
+   hide whole sections — we soften India-only elements slightly. */
+body[data-audience="ph"] .audience-only-in { opacity: 0.7; }
+body[data-audience="in"] .audience-only-ph { display: none; }
+body[data-audience="ph"] .audience-only-in-note { display: none; }
+
+/* The note banner that surfaces when audience=ph. Shown via JS by
+   removing the .hidden class on the element with
+   data-audience-note="ph". */
+.audience-note {
+  position: fixed;
+  top: 88px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: calc(100% - 2rem);
+  max-width: 64rem;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(242, 184, 75, 0.95);
+  border: 1px solid rgba(14, 47, 58, 0.25);
+  color: #0E2F3A;
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: center;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.3);
+}
+.audience-note a {
+  color: #0E2F3A;
+}
+body[data-audience="ph"] .audience-note--ph {
+  display: block;
+}
+/* On very small screens, place the note above the mobile CTA bar
+   instead of overlapping the fixed header (which is more compact
+   on mobile). */
+@media (max-width: 639px) {
+  .audience-note {
+    top: auto;
+    bottom: calc(72px + env(safe-area-inset-bottom) + 8px);
+    width: calc(100% - 1rem);
+  }
+}
+
+/* ============================================================
+ *  UX-54 — Manila phone swap (audience = Philippines)
+ *  The header / footer / mobile bar each have an India phone
+ *  (.audience-in-phone) and a Manila phone (.audience-ph-phone).
+ *  Only the one matching the current audience is visible.
+ * ============================================================ */
+body[data-audience="in"]  .audience-ph-phone { display: none !important; }
+body[data-audience="ph"]  .audience-in-phone { display: none !important; }
+.hd-phone {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.hd-phone:hover {
+  background: rgba(242, 184, 75, 0.18);
+  color: #F2B84B;
+}
+@media (min-width: 768px) {
+  body[data-audience="in"]  .audience-in-phone.hd-phone { display: inline-flex; }
+  body[data-audience="ph"]  .audience-ph-phone.hd-phone { display: inline-flex; }
+}
+
+/* ============================================================
+ *  UX-46 — Currency toggle (INR ⇄ PHP)
+ *  A pill pair next to the language switcher. Body carries
+ *  data-currency="inr|php" so CSS can show/hide price notes.
+ * ============================================================ */
+.currency-toggle {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+@media (min-width: 640px) {
+  .currency-toggle { display: inline-flex; }
+}
+.currency-pill {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.currency-pill:hover { color: #fff; }
+.currency-pill.active {
+  background: #1B98A8;
+  color: #fff;
+}
+/* Indicative-PHP conversion note (small inline tag, only when body currency = php). */
+.currency-note {
+  display: none;
+  margin-left: 6px;
+  padding: 2px 6px;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  border-radius: 999px;
+  background: rgba(242, 184, 75, 0.18);
+  color: #B07A1F;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+body[data-currency="php"] .currency-note { display: inline-block; }
+/* When currency = php, dim the original INR labels a touch. */
+body[data-currency="php"] [data-price-inr] { color: inherit; }
+
+/* ============================================================
+ *  UX-58 — Tour filter buttons (tours.php)
+ *  A pill row that toggles which cards are visible. .active marks
+ *  the currently-selected filter.
+ * ============================================================ */
+.tour-filter-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid rgba(14, 47, 58, 0.15);
+  color: rgba(14, 47, 58, 0.7);
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+.tour-filter-btn:hover {
+  background: rgba(27, 152, 168, 0.08);
+  color: #0E2F3A;
+  border-color: rgba(27, 152, 168, 0.3);
+}
+.tour-filter-btn.active {
+  background: #0E2F3A;
+  color: #fff;
+  border-color: #0E2F3A;
+}
+/* On the dark B2B sections we invert. */
+body[data-audience="ph"] .tour-filter-btn,
+.bg-deep .tour-filter-btn {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.7);
+}
+.bg-deep .tour-filter-btn:hover {
+  background: rgba(242, 184, 75, 0.12);
+  color: #F2B84B;
+  border-color: rgba(242, 184, 75, 0.3);
+}
+.bg-deep .tour-filter-btn.active {
+  background: #F2B84B;
+  color: #0E2F3A;
+  border-color: #F2B84B;
+}
+
+/* ============================================================
+ *  UX-39 — Collapsible day-card details (tour.php)
+ *  Hide the default disclosure triangle; we render our own chevron.
+ * ============================================================ */
+.day-card > summary { list-style: none; }
+.day-card > summary::-webkit-details-marker { display: none; }
+.day-card[open] > summary { border-bottom: 0; }
+.day-card { transition: border-color 200ms ease, box-shadow 200ms ease; }
+.day-card[open] { box-shadow: 0 6px 24px -10px rgba(14, 47, 58, 0.18); }
+
+/* ============================================================
+ *  UX-37 — Print stylesheet (Download PDF via window.print())
+ *  Hides non-essential chrome so the printed itinerary is clean.
+ * ============================================================ */
+@media print {
+  /* Hide header, footer, mobile bar, share buttons, related, FAQ teaser. */
+  #hd,
+  .audience-note,
+  .audience-toggle,
+  .currency-toggle,
+  .lang,
+  .hd-phone,
+  .hd-right,
+  footer,
+  .fixed.inset-x-0.bottom-0,
+  #toastRoot,
+  .sheet,
+  .sheet-backdrop,
+  [data-share-native],
+  .cta-band,
+  .cc-banner,
+  .skip-link { display: none !important; }
+
+  /* Expand the page to full width, drop the dark band paddings. */
+  .page-shell { padding-bottom: 0 !important; }
+  .bg-deep { background: #fff !important; color: #0E2F3A !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  .bg-deep * { color: #0E2F3A !important; }
+  .aurora-dark, .grain { display: none !important; }
+
+  /* Force all details (day cards) open for print. */
+  details.day-card { break-inside: avoid; }
+  details.day-card > *:not(summary) { display: block !important; }
+  details.day-card[open] > summary { border-bottom: 1px solid #ccc !important; }
+
+  /* Links: show their URL in print. */
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 10px; color: #555; }
+
+  /* Images: avoid breaking inside. */
+  img { break-inside: avoid; }
+
+  /* Page margins. */
+  @page { margin: 1.5cm; }
+}
+

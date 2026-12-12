@@ -15,7 +15,6 @@ $navMode     = 'pages';
 $currentPage = 'faqs.php';
 $pageTitle   = t('p_faqs.doc_title', 'FAQs') . ' — ' . brand();
 $pageDesc    = 'Straight answers on visas, flights, costs, meals and support for the India ⇄ Philippines corridor — reverified against official DFA and MEA sources.';
-require_once ROOT_PATH . '/includes/head.php';
 
 try {
     $faqs = qall('SELECT * FROM faqs WHERE status = 1 ORDER BY sort_order ASC, id ASC');
@@ -27,6 +26,27 @@ try {
 /* split into two balanced columns (like the home sheet) */
 $half  = (int) ceil(count($faqs) / 2);
 $columns = $faqs ? [$half > 0 ? array_slice($faqs, 0, $half) : [], array_slice($faqs, $half)] : [];
+
+/* UX-47: FAQPage JSON-LD schema for rich results in search.
+   Built BEFORE head.php is required so head.php can emit it. */
+if ($faqs) {
+    $faqSchema = [
+        '@context'   => 'https://schema.org',
+        '@type'      => 'FAQPage',
+        'mainEntity' => array_map(function ($f) {
+            return [
+                '@type'          => 'Question',
+                'name'           => $f['question'],
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['answer']],
+            ];
+        }, $faqs),
+    ];
+    $schemaJsonLd = '<script type="application/ld+json">'
+        . json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+        . '</script>';
+}
+
+require_once ROOT_PATH . '/includes/head.php';
 
 /* quick-answer cards */
 $quick = [

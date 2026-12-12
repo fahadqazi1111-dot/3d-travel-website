@@ -53,13 +53,22 @@ $fail = function (string $field, string $msg) use (&$fieldErrors): void {
 
 $name         = trim((string) ($body['name'] ?? ''));
 $email        = trim((string) ($body['email'] ?? ''));
-$phone        = trim((string) ($body['phone'] ?? ''));
+$phoneRaw     = trim((string) ($body['phone'] ?? ''));
+/* UX-15: country-code dropdown + budget band + flexible dates */
+$phoneCC      = trim((string) ($body['phoneCountryCode'] ?? '+'));
+$budgetBand   = trim((string) ($body['budgetBand'] ?? ''));
+$flexible     = !empty($body['flexibleDates']);
+/* Normalize the country-code prefix so we don't double-up a "+" */
+if ($phoneCC === '') { $phoneCC = '+'; }
+if ($phoneCC !== '+' && !str_starts_with($phoneCC, '+')) { $phoneCC = '+' . ltrim($phoneCC, '+'); }
+$phone        = $phoneRaw;
+
 $originCity   = trim((string) ($body['originCity'] ?? ''));
 $destination  = trim((string) ($body['destination'] ?? ''));
 $travelMonth  = trim((string) ($body['travelMonth'] ?? ''));
 $travelersRaw = $body['travelers'] ?? null;
 $tripType     = strtoupper(trim((string) ($body['tripType'] ?? 'LEISURE')));
-$message      = trim((string) ($body['message'] ?? ''));
+$messageRaw   = trim((string) ($body['message'] ?? ''));
 
 /* name — required, 2..120 */
 if ($name === '' || mb_strlen($name) < 2 || mb_strlen($name) > 120) {
@@ -72,9 +81,25 @@ if ($email === '' || mb_strlen($email) > 200 || !preg_match($EMAIL_RE, $email)) 
     $fail('email', 'Please enter a valid email address');
 }
 
-/* phone — optional, 7..20 when given */
-if ($phone !== '' && (mb_strlen($phone) < 7 || mb_strlen($phone) > 20)) {
+/* UX-15: phone — REQUIRED now, 7..20 digits/plus/spaces, with country code */
+if ($phoneRaw === '') {
+    $fail('phone', 'Please share your WhatsApp number so we can reply');
+} elseif (mb_strlen($phoneRaw) < 6 || mb_strlen($phoneRaw) > 20) {
     $fail('phone', 'Please enter a valid WhatsApp number');
+} else {
+    /* Store full international form: +91 98765 43210 — only prepend the CC
+       when the user has not already typed it themselves. */
+    if (str_starts_with($phoneRaw, '+')) {
+        $phone = $phoneRaw;
+    } else {
+        $phone = $phoneCC . ' ' . $phoneRaw;
+    }
+}
+
+/* UX-15: budget band — must be one of the allowed keys (or empty). */
+$allowedBudgets = ['', 'under_1l', '1l_2l', '2l_3l', 'above_3l', 'not_sure'];
+if (!in_array($budgetBand, $allowedBudgets, true)) {
+    $fail('budgetBand', 'Please choose a valid budget band');
 }
 
 /* origin city / destination — optional, <=80 */
@@ -111,7 +136,26 @@ if (!array_key_exists($tripType, trip_type_options())) {
     $fail('tripType', 'Please choose a valid trip type');
 }
 
-/* message — optional, <=2000 */
+/* message — optional, <=2000. UX-15: append structured budget + flexibility
+   flags so the trip designer sees them in the same message field. */
+$budgetLabelMap = [
+    'under_1l' => 'Under ₹1L',
+    '1l_2l'    => '₹1L–₹2L',
+    '2l_3l'    => '₹2L–₹3L',
+    'above_3l' => 'Above ₹3L',
+    'not_sure' => 'Not sure yet',
+];
+$metaLine = '';
+if ($budgetBand !== '' && isset($budgetLabelMap[$budgetBand])) {
+    $metaLine .= '[Budget: ' . $budgetLabelMap[$budgetBand] . '/person]';
+}
+if ($flexible) {
+    $metaLine .= ($metaLine !== '' ? ' ' : '') . '[Dates: flexible]';
+}
+$message = $messageRaw;
+if ($metaLine !== '') {
+    $message = ($message !== '' ? $message . "\n\n" : '') . $metaLine;
+}
 if (mb_strlen($message) > 2000) {
     $fail('message', 'Message is too long — keep it under 2000 characters');
 }

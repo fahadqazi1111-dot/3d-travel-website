@@ -1,73 +1,89 @@
-# TRAVORA / ARCHIPELAGO & CO. — Apache/LiteSpeed (Hostinger) configuration
+# ============================================================
+#  ARCHIPELAGO & CO. — .htaccess (production / Apache + LiteSpeed)
+#  Mirrors the router.php rules for clean URLs and locale paths.
+# ============================================================
 
-# Default page
-DirectoryIndex index.php index.html
-
-# ---------- GZIP compression (fast loading) ----------
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript
-  AddOutputFilterByType DEFLATE application/javascript application/x-javascript
-  AddOutputFilterByType DEFLATE image/svg+xml
-</IfModule>
-
-# ---------- Browser caching for static assets ----------
-<IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresByType image/jpeg "access plus 1 month"
-  ExpiresByType image/png "access plus 1 month"
-  ExpiresByType image/webp "access plus 1 month"
-  ExpiresByType image/svg+xml "access plus 1 month"
-  ExpiresByType image/gif "access plus 1 month"
-  ExpiresByType text/css "access plus 1 week"
-  ExpiresByType application/javascript "access plus 1 week"
-  ExpiresByType audio/mpeg "access plus 1 month"
-</IfModule>
-
-# ---------- Correct MIME types ----------
-AddType text/css                .css
-AddType application/javascript  .js
-AddType image/svg+xml           .svg
-AddType image/webp              .webp
-AddType font/woff2              .woff2
-AddType font/woff               .woff
-
-# ---------- Protect config + database files ----------
-# NOTE: check.php jaan-boojh kar accessible hai (ye DB password kabhi
-# nahi dikhata, sirf OK/FAIL status) — deploy diagnosis ke liye. Deploy
-# sahi hone ke baad isse DELETE kar dein (README step 5).
-<FilesMatch "^(config\.php|config\.local\.php|schema\.sqlite\.sql|database\.sql)$">
-  <IfModule mod_authz_core.c>
-    Require all denied
-  </IfModule>
-  <IfModule !mod_authz_core.c>
-    Order allow,deny
-    Deny from all
-  </IfModule>
-</FilesMatch>
-
-# SQLite DB file (zero-config mode) — web access band
-<FilesMatch "\.(sqlite|sqlite3|db|sql)$">
-  <IfModule mod_authz_core.c>
-    Require all denied
-  </IfModule>
-  <IfModule !mod_authz_core.c>
-    Order allow,deny
-    Deny from all
-  </IfModule>
-</FilesMatch>
-
-# ---------- Protect includes folder ----------
 <IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteRule ^includes/ - [F,L]
+RewriteEngine On
+
+# ---- UX-53: path-based locale prefixes (/hi/, /tl/) ----
+# /hi/anything → /anything?lang=hi  (pass through)
+RewriteRule ^hi/(.*)$ /$1?lang=hi [QSA,L]
+RewriteRule ^tl/(.*)$ /$1?lang=tl [QSA,L]
+
+# ---- UX-44: clean URL rewrites ----
+# /tours/{slug} → /tour.php?slug={slug}
+RewriteRule ^tours/([^/]+)/?$ /tour.php?slug=$1 [QSA,L]
+
+# /destinations/{slug} → /destination.php?slug={slug}
+RewriteRule ^destinations/([^/]+)/?$ /destination.php?slug=$1 [QSA,L]
+
+# /guides/{key} → /guide-{key}.php
+RewriteRule ^guides/([a-z0-9_-]+)/?$ /guide-$1.php [QSA,L]
+# /guides/{key}/{slug} → /guide-{key}.php?slug={slug}
+RewriteRule ^guides/([a-z0-9_-]+)/([^/]+)/?$ /guide-$1.php?slug=$2 [QSA,L]
+
+# Short aliases for the main pages
+RewriteRule ^corporate/?$ /corporate.php [QSA,L]
+RewriteRule ^about/?$ /about.php [QSA,L]
+RewriteRule ^tours/?$ /tours.php [QSA,L]
+RewriteRule ^destinations/?$ /destinations.php [QSA,L]
+RewriteRule ^contact/?$ /contact.php [QSA,L]
+RewriteRule ^faqs/?$ /faqs.php [QSA,L]
+RewriteRule ^gallery/?$ /gallery.php [QSA,L]
+RewriteRule ^news/?$ /news.php [QSA,L]
+RewriteRule ^services/?$ /services.php [QSA,L]
+RewriteRule ^privacy/?$ /privacy.php [QSA,L]
+RewriteRule ^terms/?$ /terms.php [QSA,L]
+RewriteRule ^refund/?$ /refund.php [QSA,L]
+
+# Sitemap alias — /sitemap.xml → /sitemap.php
+RewriteRule ^sitemap\.xml$ /sitemap.php [L]
+RewriteRule ^sitemap/?$ /sitemap.php [L]
 </IfModule>
 
-# NOTE:
-# 1) `Options -Indexes` hata diya gaya — kuch hosts par ye 500 error deta
-#    hai. Directory listing includes/ + uploads/ ke .htaccess se pehle hi
-#    protected hain.
-# 2) X-Content-Type-Options header ab sirf PHP responses par hai
-#    (static CSS/JS par nosniff kuch setups mein stylesheet reject
-#    karwa deta tha). check.php usko handle karta hai.
-# 3) koi ErrorDocument 404 redirect NAHI — missing asset ka 404 hamesha
-#    seedha dikhe.
+# ---- Security: deny sensitive files (UX-44) ----
+<FilesMatch "(^config\.php$|^config\.local\.php$|^schema\.sqlite\.sql$|^database\.sql$|^local\.sqlite$|^check\.php$)">
+  Require all denied
+</FilesMatch>
+
+# ---- Block direct access to includes/ ----
+RedirectMatch 403 ^/includes(/|$)
+
+# ---- Block direct access to /api/ (only POST should reach it) ----
+# Allow POSTs (the enquiry form posts to /api/enquiries.php).
+# Block direct GETs (no listing / no browsing).
+<IfModule mod_rewrite.c>
+RewriteCond %{REQUEST_METHOD} GET
+RewriteRule ^api/ - [F]
+</IfModule>
+
+# ---- Long-cache static assets (cache-busted via ?v=) ----
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/gif "access plus 1 year"
+ExpiresByType image/svg+xml "access plus 1 year"
+ExpiresByType image/x-icon "access plus 1 year"
+ExpiresByType font/woff "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType video/mp4 "access plus 1 year"
+ExpiresByType audio/mpeg "access plus 1 year"
+ExpiresByType application/pdf "access plus 1 year"
+</IfModule>
+
+# ---- UTF-8 + security headers ----
+AddDefaultCharset UTF-8
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set X-Frame-Options "SAMEORIGIN"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# ---- Custom 404 (the site has a premium 404 page) ----
+ErrorDocument 404 /404.php

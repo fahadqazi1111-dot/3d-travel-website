@@ -7,6 +7,7 @@
  */
 if (!defined('ROOT_PATH')) { require_once __DIR__ . '/config.php'; }
 require_once ROOT_PATH . '/includes/functions.php';
+require_once ROOT_PATH . '/includes/verification-log.php';
 
 $navMode     = 'pages';
 $currentPage = 'about.php';
@@ -136,6 +137,32 @@ $waBook       = wa_link('Hi ' . brand() . '! I want to plan a trip on the India 
           <?php if (!$regEntity && !$gstin && !$addrIn && !$addrPh): ?>
             <p class="mt-3 text-[13px] italic text-muted-foreground/60">Company registration details, addresses and tax IDs will appear here once the admin fills them via Site Settings → Business & Legal Info.</p>
           <?php endif; ?>
+
+          <!-- UX-24: downloadable placeholder PDFs -->
+          <div class="mt-6 rounded-xl border border-foreground/10 bg-background/50 p-4">
+            <p class="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Sample documents</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <a href="<?php echo e(url('assets/downloads/sample-ops-sheet.pdf')); ?>" download class="inline-flex items-center gap-1.5 rounded-full border border-foreground/15 bg-card px-3.5 py-2 text-[12.5px] font-semibold text-ink hover:border-foreground/30">
+                <?php echo icon('file-check', 'h-4 w-4 text-lagoon'); ?>
+                Sample ops sheet (PDF)
+              </a>
+              <a href="<?php echo e(url('assets/downloads/philippines-visa-checklist.pdf')); ?>" download class="inline-flex items-center gap-1.5 rounded-full border border-foreground/15 bg-card px-3.5 py-2 text-[12.5px] font-semibold text-ink hover:border-foreground/30">
+                <?php echo icon('passport', 'h-4 w-4 text-lagoon'); ?>
+                Philippines visa checklist (PDF)
+              </a>
+            </div>
+            <p class="mt-2 text-[11px] leading-snug text-muted-foreground/70">Both are anonymised / placeholder documents — the real sheets are shared with confirmed clients.</p>
+          </div>
+        </section>
+
+        <?php /* ============================================================
+               UX-35: Verification log — "Last verified" table
+        ============================================================ */ ?>
+        <section id="verification-log">
+          <h2 class="font-display text-xl font-semibold text-foreground">Last verified — facts on this site</h2>
+          <p class="mt-3 text-[13.5px] leading-relaxed text-muted-foreground">Every fact on this site that we check against an official source — visa rules, flight schedules, festival dates, typhoon handling, payment methods — with the date we last reverified it. Reviewed monthly by the desk.</p>
+          <div class="mt-5"><?php echo verification_log_render_table(); ?></div>
+          <p class="mt-3 text-[11.5px] leading-relaxed text-muted-foreground/70">Source code for this table lives in <code>includes/verification-log.php</code>. Want a fact checked that isn't listed? <a href="<?php echo e($waBook); ?>" target="_blank" rel="noopener noreferrer" class="text-lagoon underline hover:text-lagoon/80">Ask on WhatsApp</a> — we will verify it and add it here.</p>
         </section>
 
         <!-- CTA -->

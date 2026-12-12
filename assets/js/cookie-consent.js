@@ -6,6 +6,9 @@ document.head.appendChild(s);
 var b=document.createElement('div');b.className='cc-banner';
 b.innerHTML='<span class="cc-text">We use cookies to improve your experience and analyse traffic. See our <a href="/privacy.php">Privacy Policy</a>.</span><button class="cc-essential">Essential only</button><button class="cc-accept">Accept</button>';
 document.body.appendChild(b);
-b.querySelector('.cc-accept').onclick=function(){localStorage.setItem('aco-cookie-consent','all');b.remove();};
-b.querySelector('.cc-essential').onclick=function(){localStorage.setItem('aco-cookie-consent','essential');b.remove();};
+function fireConsent(level){
+try{document.dispatchEvent(new CustomEvent('aco:cookie-consent:'+level));}catch(e){}
+}
+b.querySelector('.cc-accept').onclick=function(){localStorage.setItem('aco-cookie-consent','all');b.remove();fireConsent('all');};
+b.querySelector('.cc-essential').onclick=function(){localStorage.setItem('aco-cookie-consent','essential');b.remove();fireConsent('essential');};
 })();

@@ -16,6 +16,10 @@ $settingKeys = [
     'founder_2_name', 'founder_2_role', 'founder_2_bio',
     'flight_airline', 'flight_route', 'flight_frequency', 'flight_times',
     'payment_deposit_pct', 'payment_methods', 'payment_note',
+    // UX-33: Search Console verification + Microsoft Clarity (loaded post-consent)
+    'search_console_verification', 'clarity_project_id',
+    // UX-54: Manila contact line + Philippine-side pricing note (audience=PH)
+    'manila_phone', 'manila_phone_display', 'php_payment_note',
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -326,6 +330,43 @@ $loginName = $account['username'] ?? 'admin';
               <input class="a-input" type="email" id="notify_email" name="notify_email" value="<?php echo $V('notify_email'); ?>">
               <span class="hint">Nayi enquiry ki email notification yahan aayegi (khali = contact_email).</span>
             </div>
+          </div>
+          <div class="a-form-row">
+            <div class="a-group">
+              <label for="search_console_verification">Google Search Console Verification</label>
+              <input class="a-input" id="search_console_verification" name="search_console_verification" value="<?php echo $V('search_console_verification'); ?>" placeholder="e.g. google-site-verification=abcDEF123…">
+              <span class="hint">Empty = no verification meta tag. Loaded only after cookie consent = 'all' (UX-33).</span>
+            </div>
+            <div class="a-group">
+              <label for="clarity_project_id">Microsoft Clarity Project ID</label>
+              <input class="a-input" id="clarity_project_id" name="clarity_project_id" value="<?php echo $V('clarity_project_id', 'YOUR_CLARITY_PROJECT_ID'); ?>" placeholder="e.g. abc123def4">
+              <span class="hint">Placeholder ID — replace with your real Clarity project id. Loaded only after consent (UX-33).</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manila contact & PHP pricing (UX-54) -->
+      <div class="a-card">
+        <div class="a-card-head"><h2>Manila Contact &amp; PHP Pricing (audience = Philippines)</h2></div>
+        <div class="a-card-body a-form">
+          <p class="small muted">Shown to visitors who switch the audience toggle to <strong>Philippines</strong>. The Manila phone replaces the India number in the header/footer; the PHP payment note appears alongside the WhatsApp CTA.</p>
+          <div class="a-form-row">
+            <div class="a-group">
+              <label for="manila_phone">Manila Phone (digits only)</label>
+              <input class="a-input" id="manila_phone" name="manila_phone" value="<?php echo $V('manila_phone', '639178005599'); ?>" placeholder="e.g. 639178005599">
+              <span class="hint">Country code + number, digits only — used in <code>tel:+</code> links.</span>
+            </div>
+            <div class="a-group">
+              <label for="manila_phone_display">Manila Phone (display)</label>
+              <input class="a-input" id="manila_phone_display" name="manila_phone_display" value="<?php echo $V('manila_phone_display', '+63 917 800 5599'); ?>" placeholder="e.g. +63 917 800 5599">
+              <span class="hint">As it appears in the header / footer / mobile CTA bar.</span>
+            </div>
+          </div>
+          <div class="a-group">
+            <label for="php_payment_note">PHP Pricing / Payment Note</label>
+            <textarea class="a-textarea" id="php_payment_note" name="php_payment_note" rows="2"><?php echo $V('php_payment_note', 'Prices shown in INR are indicative — PHP quotes available on request. GCash and local bank transfer accepted on the Philippine side.'); ?></textarea>
+            <span class="hint">Inline note shown in the audience banner when audience = Philippines.</span>
           </div>
         </div>
       </div>

@@ -1,6 +1,8 @@
 <?php
 /**
  * PHP built-in server router (mirrors .htaccess security rules).
+ * - UX-44: clean URL rewrites (/tours/{slug} → tour.php?slug={slug} etc.)
+ * - UX-53: path-based locales (/hi/… and /tl/…) → set ?lang=xx and pass through.
  * - Blocks sensitive files (config, schema, sql, sqlite db).
  * - Blocks direct access to includes/.
  * - Serves ALL static assets through PHP with long-cache headers + byte-range
@@ -26,6 +28,84 @@ if (preg_match('#^/includes(/|$)#i', $uri)) {
     header('Content-Type: text/plain');
     echo '403 Forbidden';
     return true;
+}
+
+/* ============================================================
+ *  UX-44: Clean URL rewrites.
+ *  Pattern                           → Target
+ *  /tours/{slug}                     → tour.php?slug={slug}
+ *  /destinations/{slug}              → destination.php?slug={slug}
+ *  /guides/{key}                     → guide-{key}.php
+ *  /guides/{key}/{slug}              → guide-{key}.php?slug={slug}
+ *  /corporate                        → corporate.php
+ *  /about                            → about.php
+ *  /tours                            → tours.php
+ *  /destinations                     → destinations.php
+ *  /contact                          → contact.php
+ *  /faqs                             → faqs.php
+ *  /gallery                          → gallery.php
+ *  /news                             → news.php
+ *  /services                         → services.php
+ *  /privacy                          → privacy.php
+ *  /terms                            → terms.php
+ *  /refund                           → refund.php
+ *  /sitemap.xml                      → sitemap.php
+ *  /sitemap                          → sitemap.php
+ * ============================================================ */
+$cleanMap = [
+    '/corporate'      => '/corporate.php',
+    '/about'          => '/about.php',
+    '/tours'          => '/tours.php',
+    '/destinations'   => '/destinations.php',
+    '/contact'        => '/contact.php',
+    '/faqs'           => '/faqs.php',
+    '/gallery'        => '/gallery.php',
+    '/news'           => '/news.php',
+    '/services'       => '/services.php',
+    '/privacy'        => '/privacy.php',
+    '/terms'          => '/terms.php',
+    '/refund'         => '/refund.php',
+    '/sitemap'        => '/sitemap.php',
+    '/sitemap.xml'    => '/sitemap.php',
+];
+
+/* UX-53: path-based locale prefix — /hi/… and /tl/… (fil).
+   Strip the prefix, set ?lang=xx and let the normal pipeline run. */
+$localePrefix = '';
+$localeLang = '';
+if (preg_match('#^/(hi|tl)/(.*)$#', $uri, $lm)) {
+    $localeLang = $lm[1];
+    $localePrefix = '/' . $lm[1];
+    $uri = '/' . $lm[2];
+    $_GET['lang'] = $localeLang;
+    $_REQUEST['lang'] = $localeLang;
+}
+
+/* /tours/{slug} → tour.php?slug={slug} */
+if (preg_match('#^/tours/([^/]+)/?$#', $uri, $m)) {
+    $_GET['slug'] = urldecode($m[1]);
+    $_REQUEST['slug'] = urldecode($m[1]);
+    $uri = '/tour.php';
+} elseif (preg_match('#^/destinations/([^/]+)/?$#', $uri, $m)) {
+    $_GET['slug'] = urldecode($m[1]);
+    $_REQUEST['slug'] = urldecode($m[1]);
+    $uri = '/destination.php';
+} elseif (preg_match('#^/guides/([a-z0-9_-]+)(?:/([^/]+))?/?$#i', $uri, $m)) {
+    /* /guides/visa or /guides/visa/manila — guide-{key}.php (optional slug) */
+    $guideKey = preg_replace('/[^a-z0-9_-]/', '', strtolower($m[1]));
+    $guideFile = '/guide-' . $guideKey . '.php';
+    if (is_file(__DIR__ . $guideFile)) {
+        if (isset($m[2]) && $m[2] !== '') {
+            $_GET['slug'] = urldecode($m[2]);
+            $_REQUEST['slug'] = urldecode($m[2]);
+        }
+        $uri = $guideFile;
+    } else {
+        /* Unknown guide — fall back to the travel-info hub. */
+        $uri = '/services.php';
+    }
+} elseif (isset($cleanMap[$uri])) {
+    $uri = $cleanMap[$uri];
 }
 
 /* ---- Serve static assets through PHP with cache headers + byte-range ----
@@ -94,5 +174,20 @@ if (isset($mimeTypes[$ext])) {
     }
 }
 
+/* If the URI maps to an existing PHP file, let the built-in server handle it
+   (with the $_GET we just set for clean URLs / locale prefixes). */
+$phpFile = __DIR__ . $uri;
+if ($uri !== '/' && preg_match('/\.php$/', $uri) && is_file($phpFile)) {
+    /* Tell the built-in server which file to execute (so /tours/manila-boracay
+       actually runs tour.php). The built-in server uses SCRIPT_FILENAME. */
+    $_SERVER['SCRIPT_NAME'] = $uri;
+    $_SERVER['SCRIPT_FILENAME'] = $phpFile;
+    $_SERVER['PHP_SELF'] = $uri;
+    /* Reset REQUEST_URI so PHP_SELF detection in our code matches. */
+    $_SERVER['REQUEST_URI'] = $uri . ($_SERVER['QUERY_STRING'] ?? '' ? '?' . $_SERVER['QUERY_STRING'] : '');
+    return false; /* let the built-in server run the .php file */
+}
+
 // Let the built-in server handle everything else (PHP pages, etc.)
 return false;
+

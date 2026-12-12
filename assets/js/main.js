@@ -224,6 +224,9 @@
         name: form.name.value.trim(),
         email: form.email.value.trim(),
         phone: form.phone.value.trim(),
+        phoneCountryCode: form.phoneCountryCode ? form.phoneCountryCode.value : '+',
+        budgetBand: form.budgetBand ? form.budgetBand.value : '',
+        flexibleDates: form.flexibleDates ? (form.flexibleDates.checked ? 1 : 0) : 0,
         originCity: form.originCity.value.trim(),
         destination: form.destination.value.trim(),
         travelMonth: form.travelMonth.value.trim(),
@@ -236,6 +239,8 @@
       var errors = {};
       if (data.name.length < 2) errors.name = t('js.err_name', 'Please share your full name');
       if (!EMAIL_RE.test(data.email)) errors.email = t('js.err_email', 'Please enter a valid email address');
+      /* UX-15: phone is now required */
+      if (data.phone.length < 6) errors.phone = t('js.err_phone', 'Please share your WhatsApp number so we can reply');
       setErrors(errors);
       if (Object.keys(errors).length > 0) return;
 
@@ -254,9 +259,12 @@
             form.reset();
             setErrors({});
             showToast(t('js.ok_title', 'Enquiry received'), t('js.ok_text', 'We usually reply within working hours — check WhatsApp for a hello.'));
+            /* UX-22: analytics hook — let analytics.js fire form_submit_success. */
+            try { document.dispatchEvent(new CustomEvent('aco:enquiry:success')); } catch (e) {}
           } else {
             setErrors(out && out.fieldErrors ? out.fieldErrors : {});
             showToast(t('js.err_title', 'Please check the form'), out && out.error ? out.error : t('js.err_text', 'A couple of fields need a second look.'), 'error');
+            try { document.dispatchEvent(new CustomEvent('aco:enquiry:error', { detail: { error: out && out.error ? out.error : '' } })); } catch (e) {}
           }
         })
         .catch(function () {

@@ -19,24 +19,88 @@ require_once ROOT_PATH . '/includes/head.php';
 
 $panels = corridor_panels();
 
-/* every non-thumb webp in assets/img — path => alt text */
+/* every non-thumb webp in assets/img — path => alt text + caption + itinerary/destination link (UX-57) */
 $shots = [
-    'assets/img/hero-el-nido.webp'       => 'El Nido bay at sunset — the signature corridor view',
-    'assets/img/dest-manila.webp'        => 'Intramuros walls at golden hour in Manila, Philippines',
-    'assets/img/dest-boracay.webp'       => 'White Beach arc in Boracay, Philippines',
-    'assets/img/dest-palawan.webp'       => 'Big Lagoon limestone karsts in El Nido, Palawan',
-    'assets/img/dest-cebu-bohol.webp'    => 'Kawasan Falls canyoneering rapids in Cebu, Philippines',
-    'assets/img/dest-siargao.webp'       => 'Cloud 9 surf break on Siargao island, Philippines',
-    'assets/img/dest-kerala.webp'        => 'Houseboat gliding through the Kerala backwaters, India',
-    'assets/img/dest-golden-triangle.webp' => 'Amber Fort ramparts on the Golden Triangle circuit, India',
-    'assets/img/dest-rishikesh.webp'     => 'Evening aarti on the Ganga ghats in Rishikesh, India',
-    'assets/img/dest-faith.webp'         => 'Velankanni basilica on the faith circuit, India',
-    'assets/img/itin-manila-boracay.webp' => 'Manila skyline the night before the island hop to Boracay',
-    'assets/img/itin-cebu-bohol.webp'    => 'Chocolate Hills viewpoint in Bohol, Philippines',
-    'assets/img/itin-palawan.webp'       => 'Coron lagoon entry by banca boat, Palawan',
-    'assets/img/itin-honeymoon.webp'     => 'Candlelit beach dinner setup for a Palawan honeymoon',
-    'assets/img/itin-kerala.webp'        => 'Morning mist over the Munnar tea hills, Kerala',
-    'assets/img/mice-corporate.webp'     => 'Corporate offsite strategy session in Manila',
+    'assets/img/hero-el-nido.webp' => [
+        'alt' => 'El Nido bay at sunset — limestone karsts silhouetted against an orange sky, the signature corridor view',
+        'cap' => 'El Nido bay at golden hour — Palawan, Philippines',
+        'href' => 'tour.php?slug=palawan-el-nido-coron',
+    ],
+    'assets/img/dest-manila.webp' => [
+        'alt' => 'Intramuros stone walls lit by warm golden-hour light in Manila, Philippines',
+        'cap' => 'Intramuros walls — Manila, Philippines',
+        'href' => 'destination.php?slug=manila',
+    ],
+    'assets/img/dest-boracay.webp' => [
+        'alt' => 'White Beach arc curving along the western shore of Boracay, Philippines',
+        'cap' => 'White Beach arc — Boracay, Philippines',
+        'href' => 'destination.php?slug=boracay',
+    ],
+    'assets/img/dest-palawan.webp' => [
+        'alt' => 'Big Lagoon limestone karsts rising from emerald water in El Nido, Palawan',
+        'cap' => 'Big Lagoon — El Nido, Palawan',
+        'href' => 'destination.php?slug=palawan',
+    ],
+    'assets/img/dest-cebu-bohol.webp' => [
+        'alt' => 'Kawasan Falls canyoneering rapids — turquoise water cascading through a jungle canyon in Cebu',
+        'cap' => 'Kawasan Falls canyoneering — Cebu, Philippines',
+        'href' => 'destination.php?slug=cebu-bohol',
+    ],
+    'assets/img/dest-siargao.webp' => [
+        'alt' => 'Cloud 9 surf break viewed from the boardwalk at sunrise on Siargao island',
+        'cap' => 'Cloud 9 surf break — Siargao island',
+        'href' => 'destination.php?slug=siargao',
+    ],
+    'assets/img/dest-kerala.webp' => [
+        'alt' => 'Kerala houseboat gliding through palm-lined backwaters at dawn, India',
+        'cap' => 'Kerala houseboat on the backwaters — India',
+        'href' => 'destination.php?slug=kerala',
+    ],
+    'assets/img/dest-golden-triangle.webp' => [
+        'alt' => 'Amber Fort ramparts rising above Maota Lake on the Golden Triangle circuit, Jaipur, India',
+        'cap' => 'Amber Fort — Golden Triangle, India',
+        'href' => 'destination.php?slug=golden-triangle',
+    ],
+    'assets/img/dest-rishikesh.webp' => [
+        'alt' => 'Evening aarti ceremony with floating lamps on the Ganga ghats in Rishikesh, India',
+        'cap' => 'Ganga aarti — Rishikesh, India',
+        'href' => 'destination.php?slug=rishikesh',
+    ],
+    'assets/img/dest-faith.webp' => [
+        'alt' => 'Velankanni basilica façade glowing under soft evening light on the faith circuit, India',
+        'cap' => 'Velankanni basilica — faith circuit, India',
+        'href' => 'destination.php?slug=faith-circuits',
+    ],
+    'assets/img/itin-manila-boracay.webp' => [
+        'alt' => 'Manila skyline at night — the eve before the island-hop to Boracay',
+        'cap' => 'Manila skyline — eve of the Boracay island hop',
+        'href' => 'tour.php?slug=manila-boracay',
+    ],
+    'assets/img/itin-cebu-bohol.webp' => [
+        'alt' => 'Chocolate Hills viewpoint — rolling symmetrical mounds turning brown in dry season, Bohol',
+        'cap' => 'Chocolate Hills — Bohol, Philippines',
+        'href' => 'tour.php?slug=cebu-bohol',
+    ],
+    'assets/img/itin-palawan.webp' => [
+        'alt' => 'Coron lagoon entry — a banca boat nose aimed at limestone cliffs across turquoise water',
+        'cap' => 'Coron lagoon entry by banca boat — Palawan',
+        'href' => 'tour.php?slug=palawan-el-nido-coron',
+    ],
+    'assets/img/itin-honeymoon.webp' => [
+        'alt' => 'Candlelit beach dinner setup — woven lanterns, woven placemats and palm fronds on a Palawan honeymoon',
+        'cap' => 'Candlelit beach dinner — Palawan honeymoon',
+        'href' => 'tour.php?slug=honeymoon-palawan',
+    ],
+    'assets/img/itin-kerala.webp' => [
+        'alt' => 'Morning mist drifting over Munnar tea hills — terraced green rows catching the first light',
+        'cap' => 'Morning mist over Munnar tea hills — Kerala',
+        'href' => 'tour.php?slug=kerala-wellness',
+    ],
+    'assets/img/mice-corporate.webp' => [
+        'alt' => 'Corporate offsite strategy session in a Manila boardroom — attendees around a long table with slides on screen',
+        'cap' => 'Corporate offsite strategy session — Manila',
+        'href' => 'corporate.php',
+    ],
 ];
 ?>
 <div class="page-shell flex min-h-screen flex-col overflow-x-clip pb-[calc(72px+env(safe-area-inset-bottom))] md:pb-0">
@@ -87,9 +151,15 @@ $shots = [
           <span aria-hidden class="h-px flex-1 bg-foreground/12"></span>
         </div>
         <div class="mt-8 columns-2 gap-4 lg:columns-3">
-          <?php foreach ($shots as $src => $alt): ?>
-          <a href="<?php echo e(img_url($src)); ?>" data-lightbox class="group mb-4 block w-full break-inside-avoid overflow-hidden rounded-[1.35rem] border border-foreground/10 bg-card shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lift">
-            <img src="<?php echo e(img_url($src)); ?>" alt="<?php echo e($alt); ?>" loading="lazy" class="w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]">
+          <?php foreach ($shots as $src => $meta): ?>
+          <a href="<?php echo e(url($meta['href'])); ?>" class="group mb-4 block w-full break-inside-avoid overflow-hidden rounded-[1.35rem] border border-foreground/10 bg-card shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lift" aria-label="<?php echo e($meta['cap']); ?> — open the related itinerary">
+            <figure class="relative">
+              <img src="<?php echo e(img_url($src)); ?>" alt="<?php echo e($meta['alt']); ?>" loading="lazy" class="w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]">
+              <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 via-ink/35 to-transparent px-3 py-2 text-[11.5px] font-semibold text-white">
+                <?php echo e($meta['cap']); ?>
+                <span class="mt-0.5 block text-[10px] font-medium text-white/65">View related itinerary →</span>
+              </figcaption>
+            </figure>
           </a>
           <?php endforeach; ?>
         </div>

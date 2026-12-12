@@ -176,7 +176,7 @@ function acolink_seed_data(): array
     $services = [
         ['icon' => 'passport', 'title' => 'Visa & Entry Requirements', 'sort_order' => 1,
          'body' => 'Living pillar guidance for both directions — not a blog post with a forgotten publish date.',
-         'points' => "eTravel QR for the Philippines, registered ≤72 hrs before arrival\nVisa-free vs e-visa rules for Indian and Filipino passports, reverified each month\nOnward tickets, hotel vouchers and travel insurance checks at immigration"],
+         'points' => "Indian passport holders with valid visas/residence permits for US, UK, Canada, Australia, Japan, Schengen or Singapore enter the Philippines visa-free for up to 14 days (DFA MC 2025-003)\nIndian travellers without one of those qualifying visas use the Philippines e-Visa process — we reverify both routes each month\nMandatory eTravel QR for the Philippines, registered ≤72 hrs before arrival; onward tickets, hotel vouchers and insurance checks at immigration"],
         ['icon' => 'plane', 'title' => 'Flights & Connectivity', 'sort_order' => 2,
          'body' => 'How the corridor actually flies — from the non-stop flagship leg to the island hops.',
          'points' => "Non-stop Delhi ⇄ Manila; Mumbai and southern cities via Asian hubs into CEB\nDomestic hops: MNL → Caticlan/Kalibo (Boracay), Lio (El Nido), USU (Coron)\nFerry sequencing Cebu → Bohol with peak-season seat blocks (Dec–Feb, Apr–May)"],
@@ -191,7 +191,7 @@ function acolink_seed_data(): array
     /* ---------------- FAQs ---------------- */
     $faqs = [
         ['question' => 'Is the Philippines really visa-free for Indian passport holders?',
-         'answer' => 'Yes. Indian passport holders get 14-day visa-free entry to the Philippines under DFA MC 2025-003, with mandatory eTravel registration within 72 hours of arrival. Longer stays route through the e-visa process. We reverify this against the Philippine DFA before every booking.'],
+         'answer' => 'Yes — but with a qualifying condition. Under DFA Memorandum Circular 2025-003, Indian passport holders who hold a valid visa or residence permit for the United States, the United Kingdom, Canada, Australia, Japan, any Schengen state or Singapore can enter the Philippines visa-free for up to 14 days, with mandatory eTravel registration within 72 hours of arrival. Indian travellers without one of those qualifying visas use the Philippines e-Visa process. We reverify the live rule against the Philippine DFA before every booking. See the official DFA advisory at https://dfa.gov.ph/ for the current circular.'],
         ['question' => 'Is there a direct flight from India to the Philippines?',
          'answer' => 'Yes. Air India launched the first-ever non-stop Delhi–Manila service in October 2025. One-stop routings via Singapore, Bangkok or Kuala Lumpur remain useful for southern entries like Cebu. Our flights guide sequences the domestic hops (Caticlan, Lio, Busuanga) around your international leg.'],
         ['question' => 'Do Filipinos need a visa for India?',

@@ -24,6 +24,49 @@ $desksLine = setting('desks_line', 'Desks in ' . $citiesTxt . ' · Mon–Sat, 9:
 $desksLine = tr_text('setting.desks_line', $desksLine); // FULL SITE translation (hi/tl)
 $citiesTxt = tr_text('setting.cities', $citiesTxt);
 $tripTypes = trip_type_options();
+
+/* UX-15: new contact-form option lists — country code + budget band */
+$countryCodes = [
+    '+91'  => 'India (+91)',
+    '+63'  => 'Philippines (+63)',
+    '+'    => 'Other (include country code)',
+];
+$budgetBands = [
+    ''              => '— Select budget band —',
+    'under_1l'      => 'Under ₹1,00,000 per person',
+    '1l_2l'         => '₹1,00,000 – ₹2,00,000 per person',
+    '2l_3l'         => '₹2,00,000 – ₹3,00,000 per person',
+    'above_3l'      => 'Above ₹3,00,000 per person',
+    'not_sure'      => 'Not sure yet — please advise',
+];
+
+/* UX-38: prefill the form from URL params — tour.php / cost estimator
+   can deep-link with ?destination=X&trip_type=Y&origin=Z. */
+$prefDestination = trim((string) ($_GET['destination'] ?? ''));
+$prefTripType    = strtoupper(trim((string) ($_GET['trip_type'] ?? '')));
+$prefOrigin      = trim((string) ($_GET['origin'] ?? ''));
+$prefNights      = trim((string) ($_GET['nights'] ?? ''));
+$prefTravelers   = trim((string) ($_GET['travelers'] ?? ''));
+$prefBudgetBand  = trim((string) ($_GET['budget_band'] ?? ''));
+/* Validate trip_type against the published list. */
+if (!array_key_exists($prefTripType, $tripTypes)) {
+    $prefTripType = 'LEISURE';
+}
+if (!array_key_exists($prefBudgetBand, $budgetBands)) {
+    $prefBudgetBand = '';
+}
+/* If a tour title was passed as destination, also seed the message. */
+$prefilledMessage = '';
+if ($prefDestination !== '') {
+    $prefilledMessage = 'I am interested in: ' . $prefDestination . '.';
+    if ($prefNights !== '') {
+        $prefilledMessage .= ' Approx. ' . $prefNights . ' nights.';
+    }
+    if ($prefTravelers !== '') {
+        $prefilledMessage .= ' ' . $prefTravelers . ' traveller(s).';
+    }
+    $prefilledMessage .= ' Please share the day-by-day ops sheet and from-pricing for my dates.';
+}
 ?>
 <div class="page-shell flex min-h-screen flex-col overflow-x-clip pb-[calc(72px+env(safe-area-inset-bottom))] md:pb-0">
 
@@ -124,53 +167,90 @@ $tripTypes = trip_type_options();
                   </div>
 
                   <div class="flex flex-col gap-1.5">
-                    <label for="enq-phone" class="text-[12px] font-semibold text-foreground/70"><?php echo t('enq.phone', 'WhatsApp number'); ?></label>
-                    <input id="enq-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 …" class="enq-input h-11 rounded-xl border border-foreground/15 bg-background px-3 text-[14px] outline-none transition-colors focus:border-lagoon">
+                    <label for="enq-phone" class="text-[12px] font-semibold text-foreground/70"><?php echo t('enq.phone', 'WhatsApp number'); ?> <span aria-hidden class="text-terracotta">*</span></label>
+                    <div class="flex gap-2">
+                      <select id="enq-country-code" name="phoneCountryCode" autocomplete="tel-country-code" class="enq-input h-11 w-[148px] shrink-0 rounded-xl border border-foreground/15 bg-background px-2 text-[13.5px] outline-none transition-colors focus:border-lagoon">
+                        <?php foreach ($countryCodes as $code => $label): ?>
+                        <option value="<?php echo e($code); ?>"<?php echo $code === '+91' ? ' selected' : ''; ?>><?php echo e($label); ?></option>
+                        <?php endforeach; ?>
+                      </select>
+                      <input id="enq-phone" name="phone" type="tel" autocomplete="tel" required placeholder="98765 43210" class="enq-input h-11 flex-1 rounded-xl border border-foreground/15 bg-background px-3 text-[14px] outline-none transition-colors focus:border-lagoon">
+                    </div>
                     <p class="field-error mt-1 hidden text-[11.5px] font-medium text-destructive" data-error-for="phone"></p>
                   </div>
 
                   <div class="flex flex-col gap-1.5">
+                    <label for="enq-budget" class="text-[12px] font-semibold text-foreground/70">Budget band <span aria-hidden class="text-foreground/40">(per person)</span></label>
+                    <select id="enq-budget" name="budgetBand" class="enq-input h-11 rounded-xl border border-foreground/15 bg-background px-3 text-[14px] outline-none transition-colors focus:border-lagoon">
+                      <?php foreach ($budgetBands as $val => $label): ?>
+                      <option value="<?php echo e($val); ?>"<?php echo $val === '' ? ' selected' : ''; ?>><?php echo e($label); ?></option>
+                      <?php endforeach; ?>
+                    </select>
+                    <p class="field-error mt-1 hidden text-[11.5px] font-medium text-destructive" data-error-for="budgetBand"></p>
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
                     <label for="enq-origin" class="text-[12px] font-semibold text-foreground/70"><?php echo t('enq.origin', 'Origin city'); ?></label>
-                    <input id="enq-origin" name="originCity" autocomplete="address-level2" placeholder="Delhi, Mumbai, Manila …" class="enq-input h-11 rounded-xl border border-foreground/15 bg-background px-3 text-[14px] outline-none transition-colors focus:border-lagoon">
+                    <input id="enq-origin" name="originCity" autocomplete="address-level2" placeholder="Delhi, Mumbai, Manila …" value="<?php echo e($prefOrigin); ?>" class="enq-input h-11 rounded-xl border border-foreground/15 bg-background px-3 text-[14px] outline-none transition-colors focus:border-lagoon">
                     <p class="field-error mt-1 hidden text-[11.5px] font-medium text-destructive" data-error-for="originCity"></p>
                   </div>
 
                   <div class="flex flex-col gap-1.5">
                     <label for="enq-destination" class="text-[12px] font-semibold text-foreground/70"><?php echo t('enq.destination', 'Destination'); ?></label>
-                    <input id="enq-destination" name="destination" placeholder="Palawan, Kerala …" class="enq-input h-11 rounded-xl border border-foreground/15 bg-background px-3 text-[14px] outline-none transition-colors focus:border-lagoon">
+                    <input id="enq-destination" name="destination" placeholder="Palawan, Kerala …" value="<?php echo e($prefDestination); ?>" class="enq-input h-11 rounded-xl border border-foreground/15 bg-background px-3 text-[14px] outline-none transition-colors focus:border-lagoon">
                     <p class="field-error mt-1 hidden text-[11.5px] font-medium text-destructive" data-error-for="destination"></p>
                   </div>
 
                   <div class="flex flex-col gap-1.5">
                     <label for="enq-month" class="text-[12px] font-semibold text-foreground/70"><?php echo t('enq.month', 'Travel month'); ?></label>
-                    <input id="enq-month" name="travelMonth" maxlength="20" placeholder="e.g. March 2027" class="enq-input h-11 rounded-xl border border-foreground/15 bg-background px-3 text-[14px] outline-none transition-colors focus:border-lagoon">
+                    <input id="enq-month" name="travelMonth" maxlength="20" placeholder="e.g. March 2027" value="<?php echo e($prefNights); ?>" class="enq-input h-11 rounded-xl border border-foreground/15 bg-background px-3 text-[14px] outline-none transition-colors focus:border-lagoon">
                     <p class="field-error mt-1 hidden text-[11.5px] font-medium text-destructive" data-error-for="travelMonth"></p>
                   </div>
 
                   <div class="flex flex-col gap-1.5">
                     <label for="enq-travelers" class="text-[12px] font-semibold text-foreground/70"><?php echo t('enq.travelers', 'Travelers'); ?></label>
-                    <input id="enq-travelers" name="travelers" type="number" min="1" max="200" step="1" inputmode="numeric" placeholder="2" class="enq-input h-11 rounded-xl border border-foreground/15 bg-background px-3 text-[14px] outline-none transition-colors focus:border-lagoon">
+                    <input id="enq-travelers" name="travelers" type="number" min="1" max="200" step="1" inputmode="numeric" placeholder="2" value="<?php echo e($prefTravelers); ?>" class="enq-input h-11 rounded-xl border border-foreground/15 bg-background px-3 text-[14px] outline-none transition-colors focus:border-lagoon">
                     <p class="field-error mt-1 hidden text-[11.5px] font-medium text-destructive" data-error-for="travelers"></p>
                   </div>
 
                   <div class="flex flex-col gap-1.5">
                     <label for="enq-trip-type" class="text-[12px] font-semibold text-foreground/70"><?php echo t('enq.trip_type', 'Trip type'); ?></label>
                     <select id="enq-trip-type" name="tripType" class="enq-input h-11 rounded-xl border border-foreground/15 bg-background px-3 text-[14px] outline-none transition-colors focus:border-lagoon">
-                      <?php foreach ($tripTypes as $val => $label): ?>
-                      <option value="<?php echo e($val); ?>"<?php echo $val === 'LEISURE' ? ' selected' : ''; ?>><?php echo e($label); ?></option>
+                      <?php foreach ($tripTypes as $val => $label):
+                        /* UX-36: skip CORPORATE on the consumer contact form — it
+                           has its own page (corporate.php). */
+                        if ($val === 'CORPORATE') continue;
+                      ?>
+                      <option value="<?php echo e($val); ?>"<?php echo $val === $prefTripType ? ' selected' : ''; ?>><?php echo e($label); ?></option>
                       <?php endforeach; ?>
                     </select>
                     <p class="field-error mt-1 hidden text-[11.5px] font-medium text-destructive" data-error-for="tripType"></p>
                   </div>
 
+                  <div class="flex flex-col gap-1.5">
+                    <label for="enq-budget" class="text-[12px] font-semibold text-foreground/70">Budget band <span aria-hidden class="text-foreground/40">(per person)</span></label>
+                    <select id="enq-budget" name="budgetBand" class="enq-input h-11 rounded-xl border border-foreground/15 bg-background px-3 text-[14px] outline-none transition-colors focus:border-lagoon">
+                      <?php foreach ($budgetBands as $val => $label): ?>
+                      <option value="<?php echo e($val); ?>"<?php echo $val === $prefBudgetBand ? ' selected' : ''; ?><?php echo $val === '' ? ' disabled' : ''; ?>><?php echo e($label); ?></option>
+                      <?php endforeach; ?>
+                    </select>
+                    <p class="field-error mt-1 hidden text-[11.5px] font-medium text-destructive" data-error-for="budgetBand"></p>
+                  </div>
+
                   <div class="flex flex-col gap-1.5 sm:col-span-2">
                     <label for="enq-message" class="text-[12px] font-semibold text-foreground/70"><?php echo t('enq.message', 'Message'); ?></label>
-                    <textarea id="enq-message" name="message" rows="4" maxlength="2000" placeholder="Rough dates, trip style, anything we should know — veg/Jain meals, kids, celebrations …" class="enq-input rounded-xl border border-foreground/15 bg-background px-3 py-2 text-[14px] outline-none transition-colors focus:border-lagoon"></textarea>
+                    <textarea id="enq-message" name="message" rows="4" maxlength="2000" placeholder="Rough dates, trip style, anything we should know — veg/Jain meals, kids, celebrations …" class="enq-input rounded-xl border border-foreground/15 bg-background px-3 py-2 text-[14px] outline-none transition-colors focus:border-lagoon"><?php echo e($prefilledMessage); ?></textarea>
                     <p class="field-error mt-1 hidden text-[11.5px] font-medium text-destructive" data-error-for="message"></p>
                   </div>
                 </div>
 
                 <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
+
+                <!-- UX-15: flexible dates checkbox (toggle beside the consent row) -->
+                <label class="mt-2 flex items-start gap-2.5 rounded-xl border border-foreground/10 bg-background/50 px-3 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
+                  <input type="checkbox" name="flexibleDates" value="1" class="mt-0.5 h-4 w-4 shrink-0 rounded border-foreground/30 accent-lagoon">
+                  <span>My travel dates are flexible — I am open to alternative windows if pricing or weather is better.</span>
+                </label>
 
                 <!-- UX-07: consent checkbox (DPDP Act aligned) -->
                 <label class="mt-2 flex items-start gap-2.5 rounded-xl border border-foreground/10 bg-background/50 px-3 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground">

@@ -88,7 +88,7 @@ $countryDot = function ($country) {
 
         <div class="stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <?php foreach ($destinations as $i => $d): ?>
-          <a href="<?php echo e(go('itineraries')); ?>" aria-label="See itineraries including <?php echo e($d['name']); ?>" class="group relative block h-[48svh] min-h-[340px] w-full overflow-hidden rounded-[1.75rem] shadow-lift transition-transform duration-500 hover:-translate-y-1.5">
+          <a href="<?php echo e(url('destination.php') . '?slug=' . rawurlencode($d['slug'])); ?>" aria-label="See itineraries including <?php echo e($d['name']); ?>" class="group relative block h-[48svh] min-h-[340px] w-full overflow-hidden rounded-[1.75rem] shadow-lift transition-transform duration-500 hover:-translate-y-1.5">
             <img src="<?php echo e(img_url($d['image'])); ?>" alt="<?php echo e($d['name']); ?>, <?php echo e($countryLabel($d['country'])); ?> — signature destination" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]" loading="lazy">
             <div aria-hidden class="absolute inset-0 bg-gradient-to-t from-deep/85 via-deep/20 to-transparent"></div>
             <div aria-hidden class="grain absolute inset-0 opacity-[0.06] mix-blend-overlay"></div>

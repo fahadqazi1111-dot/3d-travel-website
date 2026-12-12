@@ -75,6 +75,19 @@ try {
     <section id="itineraries" class="relative scroll-mt-24 overflow-clip py-20 sm:py-24 lg:py-28">
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
 
+        <?php /* UX-58: tour filter buttons */ ?>
+        <?php if ($tours): ?>
+        <div class="mb-8 flex flex-wrap items-center gap-2 rounded-2xl border border-foreground/10 bg-card p-3" role="group" aria-label="Filter itineraries">
+          <span class="px-2 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground/45">Filter:</span>
+          <button type="button" class="tour-filter-btn active" data-tour-filter="all">All</button>
+          <button type="button" class="tour-filter-btn" data-tour-filter="in-ph">India → Philippines</button>
+          <button type="button" class="tour-filter-btn" data-tour-filter="ph-in">Philippines → India</button>
+          <button type="button" class="tour-filter-btn" data-tour-filter="leisure">Leisure</button>
+          <button type="button" class="tour-filter-btn" data-tour-filter="honeymoon">Honeymoon</button>
+          <button type="button" class="tour-filter-btn" data-tour-filter="wellness">Wellness</button>
+        </div>
+        <?php endif; ?>
+
         <?php if (!$tours): ?>
         <!-- friendly empty state -->
         <div class="flex flex-col items-center gap-4 rounded-[1.75rem] border border-dashed border-foreground/15 bg-card/60 px-6 py-14 text-center">
@@ -88,17 +101,29 @@ try {
         </div>
         <?php else: ?>
 
-        <div class="stagger flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-2 lg:overflow-visible lg:px-0 xl:grid-cols-3 lg:pb-0">
-          <?php $nTours = count($tours); foreach ($tours as $idx => $t): $tourUrl = url('tour.php?slug=' . urlencode($t['slug'])); ?>
-          <div class="rv-item min-w-[86%] snap-center sm:min-w-[380px] lg:min-w-0<?php echo $idx === $nTours - 1 ? ' lg:col-span-2 xl:col-span-1' : ''; ?>">
+        <div id="tourGrid" class="stagger flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-2 lg:overflow-visible lg:px-0 xl:grid-cols-3 lg:pb-0">
+          <?php $nTours = count($tours); foreach ($tours as $idx => $t):
+            $tourUrl = url('tour.php?slug=' . urlencode($t['slug']));
+            /* UX-58: derive filter data attributes from the tour row. */
+            $filterCats = ['all'];
+            $filterCats[] = ($t['direction'] === 'Philippines → India') ? 'ph-in' : 'in-ph';
+            $highlightsLower = strtolower((string) $t['highlights'] . ' ' . $t['segment'] . ' ' . $t['best_for']);
+            if (str_contains($highlightsLower, 'honeymoon') || str_contains($highlightsLower, 'romance')) $filterCats[] = 'honeymoon';
+            if (str_contains($highlightsLower, 'wellness') || str_contains($highlightsLower, 'ayurveda')) $filterCats[] = 'wellness';
+            if (str_contains($highlightsLower, 'leisure') || str_contains($highlightsLower, 'island') || str_contains($highlightsLower, 'beach')) $filterCats[] = 'leisure';
+            /* Default: every tour is at least 'leisure' if no other category matches. */
+            if (count($filterCats) === 2) $filterCats[] = 'leisure';
+            $filterAttrs = implode(' ', array_unique($filterCats));
+          ?>
+          <div class="rv-item min-w-[86%] snap-center sm:min-w-[380px] lg:min-w-0<?php echo $idx === $nTours - 1 ? ' lg:col-span-2 xl:col-span-1' : ''; ?>" data-tour-card="<?php echo e($filterAttrs); ?>">
             <article class="flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-foreground/8 bg-card shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift">
               <a href="<?php echo e($tourUrl); ?>" aria-label="Open the day-by-day plan for <?php echo e($t['title']); ?>" class="group relative block aspect-[16/10] w-full overflow-hidden">
-                <img src="<?php echo e(img_url($t['image'])); ?>" alt="<?php echo e($t['title']); ?>" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]" loading="lazy">
+                <img src="<?php echo e(img_url($t['image'])); ?>" alt="<?php echo e($t['title']); ?> — <?php echo e($t['direction'] === 'Philippines → India' ? 'Philippines to India' : 'India to Philippines'); ?> itinerary cover showing a signature scene from this route" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.06]" loading="lazy">
                 <div class="absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
                   <span class="rounded-full glass-dark px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white"><?php echo e($t['direction'] === 'Philippines → India' ? 'PH → India' : 'India → PH'); ?></span>
                   <span class="rounded-full glass-dark px-3 py-1.5 text-[10px] font-bold tracking-[0.12em] text-butter"><?php echo e($t['nights']); ?></span>
                 </div>
-                <div class="absolute bottom-3 left-3 rounded-full glass-light px-3.5 py-1.5 text-[12px] font-bold text-ink"><?php echo t('tour.from', 'from'); ?> <?php echo e(inr($t['price_inr'])); ?> <?php echo t('tour.per_person', '/ person · land package'); ?></div>
+                <div class="absolute bottom-3 left-3 rounded-full glass-light px-3.5 py-1.5 text-[12px] font-bold text-ink" data-price-inr="<?php echo e((int) $t['price_inr']); ?>"><?php echo t('tour.from', 'from'); ?> <?php echo e(inr($t['price_inr'])); ?> <?php echo t('tour.per_person', '/ person · land package'); ?></div>
               </a>
 
               <div class="flex flex-1 flex-col p-5 sm:p-6">
@@ -126,6 +151,61 @@ try {
 
         <p class="mt-8 text-center text-[12.5px] leading-relaxed text-muted-foreground"><?php echo t('sec6.footnote', 'All ground packages include stays, private transfers, guided days and listed meals &middot; international flights at actuals &middot; the full day-by-day ops sheet is shared before departure.'); ?></p>
         <?php endif; ?>
+
+        <?php /* ============================================================
+               UX-59: Cost estimator widget
+        ============================================================ */ ?>
+        <div class="mt-16 rounded-[1.75rem] border border-foreground/10 bg-card p-6 shadow-soft sm:p-8">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div class="max-w-xl">
+              <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-foreground/45">Cost estimator</p>
+              <h2 class="mt-2 font-display text-xl font-semibold text-ink">Get an indicative total <span class="text-terracotta">in 10 seconds.</span></h2>
+              <p class="mt-2 text-[13px] leading-relaxed text-muted-foreground">Pick your origin, nights, travellers and hotel tier. The number shown is indicative — your exact quote (with flights, dates and tweaks) comes from a trip designer on WhatsApp.</p>
+            </div>
+            <div class="rounded-2xl bg-mint/40 px-4 py-3 text-right">
+              <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-foreground/55">Indicative total</p>
+              <p id="costEstTotal" class="font-display text-2xl font-semibold text-ink" data-price-inr="120000">₹1,20,000</p>
+              <p class="text-[10.5px] text-muted-foreground">land package · per group</p>
+            </div>
+          </div>
+
+          <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="ce-origin" class="text-[12px] font-semibold text-foreground/70">Origin city</label>
+              <select id="ce-origin" class="enq-input h-11 rounded-xl border border-foreground/15 bg-background px-3 text-[14px] outline-none transition-colors focus:border-lagoon">
+                <option value="delhi" data-base="12000">Delhi (DEL)</option>
+                <option value="mumbai" data-base="13500">Mumbai (BOM)</option>
+                <option value="bengaluru" data-base="14000">Bengaluru (BLR)</option>
+                <option value="chennai" data-base="11000">Chennai (MAA)</option>
+                <option value="hyderabad" data-base="13000">Hyderabad (HYD)</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="ce-nights" class="text-[12px] font-semibold text-foreground/70">Nights <span id="ce-nights-val" class="text-muted-foreground">7</span></label>
+              <input id="ce-nights" type="range" min="5" max="14" step="1" value="7" class="w-full accent-lagoon">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="ce-travellers" class="text-[12px] font-semibold text-foreground/70">Travellers <span id="ce-travellers-val" class="text-muted-foreground">2</span></label>
+              <input id="ce-travellers" type="range" min="1" max="6" step="1" value="2" class="w-full accent-lagoon">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="ce-tier" class="text-[12px] font-semibold text-foreground/70">Hotel tier</label>
+              <select id="ce-tier" class="enq-input h-11 rounded-xl border border-foreground/15 bg-background px-3 text-[14px] outline-none transition-colors focus:border-lagoon">
+                <option value="3" data-mult="1.00">3-star</option>
+                <option value="4" data-mult="1.45" selected>4-star</option>
+                <option value="5" data-mult="2.10">5-star</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-[11.5px] leading-relaxed text-muted-foreground"><strong class="text-foreground/70">How this is calculated:</strong> base per-person-per-night (your origin) × nights × travellers × hotel-tier multiplier. Flights billed at actuals. Indicative only — confirmed at booking.</p>
+            <a id="costEstWa" href="<?php echo e(wa_link('Hi! I used the cost estimator on your tours page. Please share an exact quote for my dates.')); ?>" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-12 items-center gap-2 rounded-full bg-whatsapp px-5 text-[14px] font-bold text-whatsapp-foreground transition-transform hover:-translate-y-0.5 active:scale-[0.98]">
+              <?php echo icon('message-circle', 'h-4 w-4'); ?>
+              Get my exact quote
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 

@@ -127,7 +127,7 @@ $days = tour_days_tr($t['days'], $tid);
           <div class="mt-3 flex flex-wrap items-center gap-1.5">
             <span class="rounded-full glass-dark px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white"><?php echo e($directionChip); ?></span>
             <span class="rounded-full glass-dark px-3 py-1.5 text-[10px] font-bold tracking-[0.12em] text-butter"><?php echo e($t['nights']); ?></span>
-            <span class="rounded-full glass-light px-3.5 py-1.5 text-[12px] font-bold text-ink"><?php echo t('tour.from', 'from'); ?> <?php echo e(inr($t['price_inr'])); ?> <?php echo t('tour.per_person', '/ person'); ?></span>
+            <span class="rounded-full glass-light px-3.5 py-1.5 text-[12px] font-bold text-ink"><?php echo t('tour.from', 'from'); ?> <?php echo e(inr($t['price_inr'])); ?> <?php echo t('tour.per_person', '/ person · land package'); ?></span>
           </div>
         </div>
       </div>

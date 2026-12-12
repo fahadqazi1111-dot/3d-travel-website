@@ -74,7 +74,7 @@ $tripTypes = trip_type_options();
             <a href="<?php echo e(wa_link()); ?>" target="_blank" rel="noopener noreferrer" class="flex min-h-[76px] items-center gap-4 rounded-[1.75rem] bg-whatsapp p-5 text-whatsapp-foreground shadow-lift transition-all duration-300 hover:-translate-y-1 active:scale-[0.98]">
               <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/20"><?php echo icon('message-circle', 'h-6 w-6'); ?></span>
               <span class="flex flex-col">
-                <span class="text-[15.5px] font-bold"><?php echo t('enq.chat_designer', 'Chat with a trip designer'); ?></span>
+                <span class="text-[15.5px] font-bold"><?php echo t('enq.chat_designer', 'Chat on WhatsApp'); ?></span>
                 <span class="text-[12.5px] text-whatsapp-foreground/85"><?php echo t('enq.chat_sub', 'Typical reply within working hours, same thread throughout'); ?></span>
               </span>
             </a>
@@ -171,6 +171,12 @@ $tripTypes = trip_type_options();
                 </div>
 
                 <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
+
+                <!-- UX-07: consent checkbox (DPDP Act aligned) -->
+                <label class="mt-2 flex items-start gap-2.5 rounded-xl border border-foreground/10 bg-background/50 px-3 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
+                  <input type="checkbox" name="consent" value="1" required class="mt-0.5 h-4 w-4 shrink-0 rounded border-foreground/30 accent-lagoon">
+                  <span>I agree to be contacted about my enquiry and have read the <a href="<?php echo e(url('privacy.php')); ?>" class="text-lagoon underline hover:text-lagoon/80">Privacy Policy</a>. My data is used only to plan my trip.</span>
+                </label>
 
                 <button type="submit" id="enqSubmit" class="mt-2 flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-2xl bg-ink text-[15px] font-semibold text-white shadow-lift transition-all duration-300 hover:-translate-y-0.5 hover:bg-terracotta active:scale-[0.98] disabled:opacity-60">
                   <?php echo icon('send', 'h-4 w-4'); ?>

@@ -168,7 +168,7 @@ function acolink_seed_data(): array
          'source' => 'Air India route announcements', 'verified' => 'November 2026'],
         ['kicker' => 'Policy check · Philippines → India', 'title' => 'Philippines → India visa: pilot closed, e-Visa applies',
          'status_label' => 'Pilot closed — reverify', 'status_tone' => 'info', 'sort_order' => 3,
-         'facts' => "The free 30-day double-entry e-Tourist pilot ran Aug 2025 – Jul 2026\nThat pilot window has now closed; standard Indian e-Visa processing applies\nWe reverify visa rules against official MEA sources before every booking",
+         'facts' => "The free 30-day double-entry e-Tourist pilot ran Aug 2025 – Jul 2026\nThat pilot window has now closed; standard Indian e-Visa processing applies\nWe reverify visa rules against official MEA sources before every booking. This information is general — always confirm current requirements with the Embassy of India Manila / MEA before travel. Last verified: December 2026.",
          'source' => 'Indian MEA e-Visa program', 'verified' => 'November 2026'],
     ];
 
@@ -204,6 +204,18 @@ function acolink_seed_data(): array
          'answer' => 'December to April is the dry season across the islands. The El Nido–Coron boat leg gets rough from November to February, so we recommend the flight option that season. Boracay works year-round with weather buffers built into transfers.'],
         ['question' => 'How do enquiries and support actually work?',
          'answer' => 'WhatsApp-first. You get replies inside working hours in the same thread from planning through your flight home, with a 24/7 ground line while travelling. Payments settle in INR (India-side) or PHP (Philippines-side).'],
+        ['question' => 'What is your cancellation and refund policy?',
+         'answer' => 'A planning and facilitation fee is non-refundable once work begins. For the ground package, the refund depends on supplier cancellation windows — typically high recovery 45+ days before departure, minimal under 15 days. See our Cancellation & Refund Policy page for the full schedule.'],
+        ['question' => 'How do payments work?',
+         'answer' => 'A deposit confirms your booking; the balance is due before departure. We accept UPI, bank transfer and cards (India-side) and can arrange GCash or local bank transfer for Philippine travellers. GST invoices are provided. This website does not process card payments directly.'],
+        ['question' => 'Do I need travel insurance?',
+         'answer' => 'Yes — we strongly recommend comprehensive travel insurance covering cancellation, medical and disruption. Insurance can recover costs that are non-refundable under supplier terms. We can suggest suitable providers.'],
+        ['question' => 'Can I use my Indian cards and forex in the Philippines?',
+         'answer' => 'International cards work at hotels and malls in major cities. For smaller places and islands, carry PHP cash. Forex cards and some INR-to-PHP exchange desks are available at Indian airports. GCash is widely used locally.'],
+        ['question' => 'Should I get a Philippine eSIM?',
+         'answer' => 'A local eSIM or SIM (Globe or Smart) is recommended for data outside hotel Wi-Fi. eTravel registration requires an internet connection on arrival, so have roaming or airport Wi-Fi ready.'],
+        ['question' => 'What about typhoon season?',
+         'answer' => 'The wet season runs roughly June to October, overlapping Indian peak holiday months. We build weather buffers into transfers, recommend travel insurance, and have rebooking contingency plans. December to April is the safest dry-season window.'],
         ['question' => 'Do you handle corporate and MICE travel?',
          'answer' => 'Yes — through a dedicated B2B funnel for IT/ITES companies with Manila–Clark operations: offsites and incentive trips, flight and hotel blocks, group eTravel and visa documentation, and a named account manager with response SLAs.'],
     ];

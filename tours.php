@@ -98,7 +98,7 @@ try {
                   <span class="rounded-full glass-dark px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white"><?php echo e($t['direction'] === 'Philippines → India' ? 'PH → India' : 'India → PH'); ?></span>
                   <span class="rounded-full glass-dark px-3 py-1.5 text-[10px] font-bold tracking-[0.12em] text-butter"><?php echo e($t['nights']); ?></span>
                 </div>
-                <div class="absolute bottom-3 left-3 rounded-full glass-light px-3.5 py-1.5 text-[12px] font-bold text-ink"><?php echo t('tour.from', 'from'); ?> <?php echo e(inr($t['price_inr'])); ?> <?php echo t('tour.per_person', '/ person'); ?></div>
+                <div class="absolute bottom-3 left-3 rounded-full glass-light px-3.5 py-1.5 text-[12px] font-bold text-ink"><?php echo t('tour.from', 'from'); ?> <?php echo e(inr($t['price_inr'])); ?> <?php echo t('tour.per_person', '/ person · land package'); ?></div>
               </a>
 
               <div class="flex flex-1 flex-col p-5 sm:p-6">

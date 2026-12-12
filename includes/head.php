@@ -35,7 +35,7 @@ $preloadHero = $preloadHero ?? false;
 <meta property="og:title" content="<?php echo e($pageTitle); ?>">
 <meta property="og:description" content="<?php echo e($pageDesc); ?>">
 <meta property="og:type" content="website">
-<meta property="og:image" content="<?php echo e(img_url('assets/img/hero-el-nido.webp')); ?>">
+<meta property="og:image" content="<?php echo e((isset($_SERVER['HTTPS'])?'https://':'http://').$_SERVER['HTTP_HOST'].url('assets/img/hero-el-nido.webp')); ?>">
 <!-- Favicon = site logo (plane on terracotta) — v2 cache-busted -->
 <link rel="icon" type="image/svg+xml" href="<?php echo e(url('assets/img/favicon.svg')); ?>?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="<?php echo e(url('assets/img/favicon-32.png')); ?>?v=2">

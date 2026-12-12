@@ -118,17 +118,17 @@ $footerTagline = tr_text('setting.brand_tagline', setting('brand_tagline', 'Indi
     </div>
 
     <!-- Bottom bar -->
-    <div class="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
-        <p class="text-[12px] text-white/45">
-          © <?php echo e($year); ?> <?php echo e(brand()); ?> — <?php echo t('footer.made_for', 'made for the India ⇄ Philippines corridor.'); ?>
-        </p>
-        <nav class="flex flex-wrap gap-x-4 gap-y-1 text-[12px]" aria-label="Legal">
-          <a class="text-white/55 underline-offset-2 hover:text-white hover:underline" href="<?php echo e(url('privacy.php')); ?>">Privacy Policy</a>
-          <a class="text-white/55 underline-offset-2 hover:text-white hover:underline" href="<?php echo e(url('terms.php')); ?>">Terms of Service</a>
-          <a class="text-white/55 underline-offset-2 hover:text-white hover:underline" href="<?php echo e(url('refund.php')); ?>">Cancellation &amp; Refund</a>
-        </nav>
-      </div>
+    <div class="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-[12px] text-white/45">
+        © <?php echo e($year); ?> <?php echo e(brand()); ?> — <?php echo t('footer.made_for', 'made for the India ⇄ Philippines corridor.'); ?>
+      </p>
+      <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] font-medium" aria-label="Legal" style="display:flex;flex-wrap:wrap;align-items:center;column-gap:1.25rem;row-gap:0.5rem">
+        <a class="text-white/55 transition-colors hover:text-white hover:underline underline-offset-2" href="<?php echo e(url('privacy.php')); ?>">Privacy Policy</a>
+        <span aria-hidden="true" style="color:rgba(255,255,255,0.2)">·</span>
+        <a class="text-white/55 transition-colors hover:text-white hover:underline underline-offset-2" href="<?php echo e(url('terms.php')); ?>">Terms of Service</a>
+        <span aria-hidden="true" style="color:rgba(255,255,255,0.2)">·</span>
+        <a class="text-white/55 transition-colors hover:text-white hover:underline underline-offset-2" href="<?php echo e(url('refund.php')); ?>">Cancellation &amp; Refund</a>
+      </nav>
       <p class="text-[11px] text-white/35">
         <?php echo e($footerCredit); ?>
       </p>
@@ -170,6 +170,7 @@ window.ACO_I18N = {
 };
 </script>
 <script src="<?php echo e(url('assets/js/main.js') . '?v=' . asset_v('assets/js/main.js')); ?>" defer></script>
+<script src="<?php echo e(url('assets/js/cookie-consent.js') . '?v=' . asset_v('assets/js/cookie-consent.js')); ?>" defer></script>
 <?php if (!empty($isHome)): ?>
 <script src="<?php echo e(url('assets/js/home.js') . '?v=' . asset_v('assets/js/home.js')); ?>" defer></script>
 <?php endif; ?>

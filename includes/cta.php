@@ -20,7 +20,7 @@ $ctaText    = $ctaText ?? t('cta.text', 'Tell us your dates — a named trip des
 $ctaNote    = $ctaNote ?? t('cta.note', 'No call centres. No forced enquiries. Just one designer and one honest plan.');
 
 $ctaPrimary = $ctaPrimary ?? [
-    'label'   => t('cta.primary_wa', 'WhatsApp the desk'),
+    'label'   => t('cta.primary_wa', 'Chat on WhatsApp'),
     'href'    => wa_link(),
     'icon'    => 'message-circle',
     'external'=> true,

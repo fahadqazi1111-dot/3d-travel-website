@@ -40,7 +40,7 @@ $waNumber  = preg_replace('/\D+/', '', setting('wa_number', '919876543210'));
 $phoneDisp = setting('phone_display', '+91 98765 43210');
 $emailAddr = setting('contact_email', 'hello@archipelagoandco.com');
 $citiesTxt = setting('cities', 'New Delhi · Manila');
-$desksLine = setting('desks_line', 'Desks in ' . $citiesTxt . ' · Mon–Sat, 9:30–19:00 IST · WhatsApp replies until 21:00 IST');
+$desksLine = setting('desks_line', 'Mon–Sat, 9:30–21:00 IST · We reply within 4 working hours · 24/7 support for travellers on an active trip');
 /* settings line bhi translate (hi/tl) — admin English likhta hai */
 $desksLine = tr_text('setting.desks_line', $desksLine);
 
@@ -238,7 +238,7 @@ else:
       <div class="rv rv-d3 shrink-0">
         <a href="<?php echo e(wa_link()); ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 rounded-full bg-whatsapp px-5.5 py-3.5 text-[14px] font-bold text-whatsapp-foreground shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift active:scale-[0.98]">
           <?php echo icon('message-circle', 'h-4.5 w-4.5'); ?>
-          <?php echo t('sec1.cta', 'Plan on WhatsApp'); ?>
+          <?php echo t('sec1.cta', 'Chat on WhatsApp'); ?>
         </a>
       </div>
     </div>
@@ -300,7 +300,7 @@ else:
       <div class="max-w-2xl">
         <div class="rv">
           <p class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-terracotta">
-            <span class="font-display text-sm font-semibold tracking-normal text-foreground/45">03</span>
+            <span class="font-display text-sm font-semibold tracking-normal text-foreground/45">02</span>
             <span aria-hidden class="h-px w-8 bg-foreground/25"></span>
             <?php echo t('sec3.eyebrow', 'Corridor bulletin'); ?>
           </p>
@@ -378,7 +378,7 @@ else:
           <div class="max-w-2xl">
             <div class="rv">
               <p class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-terracotta">
-                <span class="font-display text-sm font-semibold tracking-normal text-foreground/45">04</span>
+                <span class="font-display text-sm font-semibold tracking-normal text-foreground/45">03</span>
                 <span aria-hidden class="h-px w-8 bg-foreground/25"></span>
                 <?php echo t('sec4.eyebrow', 'Destinations — the reel'); ?>
               </p>
@@ -609,7 +609,7 @@ else:
       <div class="max-w-2xl">
         <div class="rv">
           <p class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-terracotta">
-            <span class="font-display text-sm font-semibold tracking-normal text-foreground/45">06</span>
+            <span class="font-display text-sm font-semibold tracking-normal text-foreground/45">05</span>
             <span aria-hidden class="h-px w-8 bg-foreground/25"></span>
             <?php echo t('sec6.eyebrow', 'Signature itineraries'); ?>
           </p>
@@ -639,7 +639,7 @@ else:
               <span class="rounded-full glass-dark px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white"><?php echo e($t['direction'] === 'Philippines → India' ? 'PH → India' : 'India → PH'); ?></span>
               <span class="rounded-full glass-dark px-3 py-1.5 text-[10px] font-bold tracking-[0.12em] text-butter"><?php echo e($t['nights']); ?></span>
             </div>
-            <div class="absolute bottom-3 left-3 rounded-full glass-light px-3.5 py-1.5 text-[12px] font-bold text-ink"><?php echo t('tour.from', 'from'); ?> <?php echo e(inr($t['price_inr'])); ?> <?php echo t('tour.per_person', '/ person'); ?></div>
+            <div class="absolute bottom-3 left-3 rounded-full glass-light px-3.5 py-1.5 text-[12px] font-bold text-ink"><?php echo t('tour.from', 'from'); ?> <?php echo e(inr($t['price_inr'])); ?> <?php echo t('tour.per_person', '/ person · land package'); ?></div>
           </div>
 
           <div class="flex flex-1 flex-col p-5 sm:p-6">
@@ -684,7 +684,7 @@ else:
       <div class="max-w-2xl">
         <div class="rv">
           <p class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-terracotta">
-            <span class="font-display text-sm font-semibold tracking-normal text-foreground/45">07</span>
+            <span class="font-display text-sm font-semibold tracking-normal text-foreground/45">06</span>
             <span aria-hidden class="h-px w-8 bg-foreground/25"></span>
             <?php echo t('sec7.eyebrow', 'Travel Info Hub'); ?>
           </p>
@@ -739,7 +739,7 @@ else:
       <div class="max-w-2xl">
         <div class="rv">
           <p class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-terracotta">
-            <span class="font-display text-sm font-semibold tracking-normal text-foreground/45">08</span>
+            <span class="font-display text-sm font-semibold tracking-normal text-foreground/45">07</span>
             <span aria-hidden class="h-px w-8 bg-foreground/25"></span>
             <?php echo t('sec8.eyebrow', 'Why a specialist'); ?>
           </p>
@@ -891,7 +891,7 @@ else:
       <div class="max-w-2xl">
         <div class="rv">
           <p class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-terracotta">
-            <span class="font-display text-sm font-semibold tracking-normal text-foreground/45">10</span>
+            <span class="font-display text-sm font-semibold tracking-normal text-foreground/45">08</span>
             <span aria-hidden class="h-px w-8 bg-foreground/25"></span>
             <?php echo t('sec10.eyebrow', 'FAQs'); ?>
           </p>
@@ -947,7 +947,7 @@ else:
       <div class="max-w-2xl">
         <div class="rv">
           <p class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-terracotta">
-            <span class="font-display text-sm font-semibold tracking-normal text-foreground/45">11</span>
+            <span class="font-display text-sm font-semibold tracking-normal text-foreground/45">09</span>
             <span aria-hidden class="h-px w-8 bg-foreground/25"></span>
             <?php echo t('sec11.eyebrow', 'Start planning'); ?>
           </p>
@@ -967,7 +967,7 @@ else:
         <a href="<?php echo e(wa_link()); ?>" target="_blank" rel="noopener noreferrer" class="flex min-h-[76px] items-center gap-4 rounded-[1.75rem] bg-whatsapp p-5 text-whatsapp-foreground shadow-lift transition-all duration-300 hover:-translate-y-1 active:scale-[0.98]">
           <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/20"><?php echo icon('message-circle', 'h-6 w-6'); ?></span>
           <span class="flex flex-col">
-            <span class="text-[15.5px] font-bold"><?php echo t('enq.chat_designer', 'Chat with a trip designer'); ?></span>
+            <span class="text-[15.5px] font-bold"><?php echo t('enq.chat_designer', 'Chat on WhatsApp'); ?></span>
             <span class="text-[12.5px] text-whatsapp-foreground/85"><?php echo t('enq.chat_sub', 'Typical reply within working hours, same thread throughout'); ?></span>
           </span>
         </a>

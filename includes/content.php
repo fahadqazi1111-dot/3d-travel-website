@@ -14,11 +14,12 @@ function hero_stages(): array
         [
             'eb'      => trim(t('hero.s1.eb', 'Welcome to') . ' ' . brand()),
             'title'   => t('hero.s1.title', 'Two island worlds, <em>one corridor</em>'),
-            'text'    => t('hero.s1.text', 'Handpicked journeys between India and the Philippines — flights, stays and day-by-day plans crafted by travel specialists so you can just look out of the window.'),
+            'text'    => t('hero.s1.text', 'Visa-free Philippines packages from India with non-stop Delhi–Manila flights. INR pricing, WhatsApp support, day-by-day plans crafted by travel specialists.'),
             'buttons' => [
                 ['label' => t('cta.explore_tours', 'Explore tours'), 'href' => 'tours.php', 'class' => 'btn'],
-                ['label' => t('cta.plan_my_trip', 'Plan my trip'), 'href' => 'contact.php', 'class' => 'btn wa'],
+                ['label' => t('cta.plan_my_trip', 'Chat on WhatsApp'), 'href' => 'contact.php', 'class' => 'btn wa'],
             ],
+            'chips'   => ['14-day visa-free', 'Non-stop Delhi–Manila', 'INR pricing', 'WhatsApp support'],
         ],
         [
             'eb'      => t('hero.s2.eb', 'Chase the sunset'),
@@ -31,8 +32,8 @@ function hero_stages(): array
             'title'   => t('hero.s3.title', 'Your next destination is <em>waiting</em>'),
             'text'    => t('hero.s3.text', 'Flight and hotel booking, custom packages, visa guidance and travel insurance — all in one place.'),
             'buttons' => [
-                ['label' => t('cta.book_a_trip', 'Book a trip'), 'href' => 'contact.php', 'class' => 'btn wa'],
-                ['label' => t('cta.build_itinerary', 'Build my itinerary'), 'href' => 'contact.php', 'class' => 'btn ghost'],
+                ['label' => t('cta.book_a_trip', 'Chat on WhatsApp'), 'href' => 'contact.php', 'class' => 'btn wa'],
+                ['label' => t('cta.build_itinerary', 'Explore tours'), 'href' => 'contact.php', 'class' => 'btn ghost'],
             ],
         ],
     ];

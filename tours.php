@@ -75,19 +75,6 @@ try {
     <section id="itineraries" class="relative scroll-mt-24 overflow-clip py-20 sm:py-24 lg:py-28">
       <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
 
-        <?php /* UX-58: tour filter buttons */ ?>
-        <?php if ($tours): ?>
-        <div class="mb-8 flex flex-wrap items-center gap-2 rounded-2xl border border-foreground/10 bg-card p-3" role="group" aria-label="Filter itineraries">
-          <span class="px-2 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground/45">Filter:</span>
-          <button type="button" class="tour-filter-btn active" data-tour-filter="all">All</button>
-          <button type="button" class="tour-filter-btn" data-tour-filter="in-ph">India → Philippines</button>
-          <button type="button" class="tour-filter-btn" data-tour-filter="ph-in">Philippines → India</button>
-          <button type="button" class="tour-filter-btn" data-tour-filter="leisure">Leisure</button>
-          <button type="button" class="tour-filter-btn" data-tour-filter="honeymoon">Honeymoon</button>
-          <button type="button" class="tour-filter-btn" data-tour-filter="wellness">Wellness</button>
-        </div>
-        <?php endif; ?>
-
         <?php if (!$tours): ?>
         <!-- friendly empty state -->
         <div class="flex flex-col items-center gap-4 rounded-[1.75rem] border border-dashed border-foreground/15 bg-card/60 px-6 py-14 text-center">

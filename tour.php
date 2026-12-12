@@ -403,17 +403,12 @@ $days = $daysForSchema;
           Named properties and hotel photos are shared at booking confirmation. The day-by-day stay categories shown above are guaranteed minimums — upgrades and specific named properties are confirmed once dates are locked.
         </div>
 
-        <?php /* UX-37: Share + Download buttons (after the day-by-day content) */ ?>
-        <div class="mt-8 flex flex-wrap items-center gap-3 rounded-2xl border border-foreground/10 bg-card p-4">
-          <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-foreground/45 mr-2">Share &amp; save</p>
-          <a href="<?php echo e($tourShareWaHref); ?>" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-10 items-center gap-2 rounded-full bg-whatsapp px-4 text-[12.5px] font-semibold text-whatsapp-foreground transition-all hover:-translate-y-0.5 active:scale-[0.98]">
+        <?php /* UX-37: Share on WhatsApp */ ?>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="<?php echo e($tourShareWaHref); ?>" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-10 items-center gap-2 rounded-full bg-whatsapp px-5 text-[13px] font-semibold text-whatsapp-foreground transition-all hover:-translate-y-0.5 active:scale-[0.98]">
             <?php echo icon('message-circle', 'h-4 w-4'); ?>
             Share on WhatsApp
           </a>
-          <button type="button" onclick="window.print()" class="inline-flex min-h-10 items-center gap-2 rounded-full border border-foreground/15 bg-background px-4 text-[12.5px] font-semibold text-ink transition-colors hover:bg-sand/60 active:scale-[0.98]">
-            <?php echo icon('file-check', 'h-4 w-4 text-lagoon'); ?>
-            Download PDF (print)
-          </button>
           <?php /* Web Share API for mobile / native share sheet */ ?>
           <button type="button" data-share-native="<?php echo e($tourShareUrl); ?>" data-share-title="<?php echo e($t['title']); ?>" data-share-text="<?php echo e($tourShareText); ?>" class="inline-flex min-h-10 items-center gap-2 rounded-full border border-foreground/15 bg-background px-4 text-[12.5px] font-semibold text-ink transition-colors hover:bg-sand/60 active:scale-[0.98]">
             <?php echo icon('send', 'h-4 w-4 text-lagoon'); ?>

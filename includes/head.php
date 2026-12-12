@@ -150,32 +150,8 @@ if ($verifiedDate !== '') {
 ?>
 <script type="application/ld+json"><?php echo json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE); ?></script>
 </head>
-<body class="bg-background font-sans text-foreground antialiased" data-hero-audio="<?php echo e(setting('hero_audio_default', 'on')); ?>" data-audience="in">
+<body class="bg-background font-sans text-foreground antialiased" data-hero-audio="<?php echo e(setting('hero_audio_default', 'on')); ?>">
 <a class="skip-link" href="#main">Skip to content</a>
-
-<!-- UX-26: tiny inline script — read saved audience choice BEFORE the
-     note banner renders, to avoid a flash of the wrong audience state.
-     The full toggle + handler logic is in assets/js/audience.js. -->
-<script>
-(function () {
-  try {
-    var v = localStorage.getItem('aco_audience');
-    if (v === 'ph' || v === 'in') {
-      document.body.setAttribute('data-audience', v);
-    }
-  } catch (e) {}
-})();
-</script>
-
-<!-- UX-26: audience note banner — visible only when data-audience="ph" -->
-<div class="audience-note audience-note--ph hidden" data-audience-note="ph" role="status">
-  <?php
-    /* UX-54: Philippines-audience banner — uses the php_payment_note
-       setting (admin-editable). Falls back to the original copy. */
-    $phpNote = setting('php_payment_note', 'Prices shown in INR — PHP quotes available on request. GCash and local bank transfer accepted on the Philippine side.');
-    echo e($phpNote);
-  ?> <a href="<?php echo e(wa_link('Hi! I am travelling from the Philippines. Please share PHP pricing for your packages.')); ?>" target="_blank" rel="noopener noreferrer" class="font-semibold underline underline-offset-2 hover:text-terracotta">Ask for PHP pricing on WhatsApp →</a>
-</div>
 
 <?php $flash = flash_get(); if ($flash): ?>
 <div class="toast-wrap" role="alert">

@@ -198,25 +198,7 @@ window.ACO_I18N = {
 };
 </script>
 <script src="<?php echo e(url('assets/js/main.js') . '?v=' . asset_v('assets/js/main.js')); ?>" defer></script>
-<script src="<?php echo e(url('assets/js/analytics.js') . '?v=' . asset_v('assets/js/analytics.js')); ?>" defer></script>
-<script src="<?php echo e(url('assets/js/audience.js') . '?v=' . asset_v('assets/js/audience.js')); ?>"></script>
 <script src="<?php echo e(url('assets/js/cookie-consent.js') . '?v=' . asset_v('assets/js/cookie-consent.js')); ?>" defer></script>
-<script src="<?php echo e(url('assets/js/seo-tools.js') . '?v=' . asset_v('assets/js/seo-tools.js')); ?>" defer></script>
-<?php /* UX-33: inject Search Console + Clarity config from settings (loaded only after consent = 'all') */ ?>
-<script>window.ACO_SEO_TOOLS = {
-  searchConsoleVerification: <?php echo json_encode(setting('search_console_verification', '')); ?>,
-  clarityProjectId: <?php echo json_encode(setting('clarity_project_id', '')); ?>
-};</script>
-<?php /* UX-46: currency toggle — every page, low cost */ ?>
-<script src="<?php echo e(url('assets/js/currency-toggle.js') . '?v=' . asset_v('assets/js/currency-toggle.js')); ?>" defer></script>
-<?php /* UX-58: tour filter buttons (only on tours.php) */ ?>
-<?php if (($currentPage ?? '') === 'tours.php'): ?>
-<script src="<?php echo e(url('assets/js/tour-filters.js') . '?v=' . asset_v('assets/js/tour-filters.js')); ?>" defer></script>
-<?php endif; ?>
-<?php /* UX-59: cost estimator (only on tours.php) */ ?>
-<?php if (($currentPage ?? '') === 'tours.php'): ?>
-<script src="<?php echo e(url('assets/js/cost-estimator.js') . '?v=' . asset_v('assets/js/cost-estimator.js')); ?>" defer></script>
-<?php endif; ?>
 <?php if (!empty($isHome)): ?>
 <script src="<?php echo e(url('assets/js/home.js') . '?v=' . asset_v('assets/js/home.js')); ?>" defer></script>
 <?php endif; ?>

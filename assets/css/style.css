@@ -5179,137 +5179,256 @@ textarea:focus-visible {
 .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
 
 /* ============================================================
- *  UI r11 — Header controls restored (client-phase features)
- *  .hd-seg  = premium compact segmented control (audience/currency)
- *  .hd-call = premium call pill (tel:)
+ *  UI r12 — Header rebuild (uncluttered):
+ *  · one preferences dropdown = Language + Travelling-from + Currency
+ *  · call button is icon-only, audience-aware (UX-54)
+ *  · mobile burger sheet is scrollable and holds the toggles
+ *  Replaces the r11 header-control block in full.
  * ============================================================ */
 .travora .hd-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
-/* — segmented control (glass capsule, butter active) — */
+/* — call: icon-only round pill, audience-aware — */
+.travora .bar .hd-call {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.travora .bar .hd-call:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+.travora .bar .hd-call .hd-call-ic {
+  width: 17px;
+  height: 17px;
+}
+
+/* — audience visibility (header pill + mobile rows + footer rows) — */
+.audience-ph-phone { display: none !important; }
+body[data-audience="ph"] .audience-in-phone { display: none !important; }
+body[data-audience="ph"] .audience-ph-phone { display: flex !important; }
+body[data-audience="ph"] .travora .bar .hd-call.audience-ph-phone { justify-content: center; }
+
+/* — preferences dropdown (extends the .lang glass menu) — */
+.prefs .lang-menu {
+  min-width: 236px;
+  max-height: min(72vh, 470px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.prefs-label {
+  padding: 10px 14px 4px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  text-align: left;
+}
+.prefs-sep {
+  height: 1px;
+  margin: 8px 14px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.prefs-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: calc(100% - 12px);
+  margin: 0 6px;
+  padding: 9px 10px;
+  border: 0;
+  background: transparent;
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.prefs-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.prefs-item .prefs-check {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  opacity: 0;
+  color: var(--a, #ffb347);
+  transition: opacity 0.15s;
+}
+.prefs-item.active {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.prefs-item.active .prefs-check { opacity: 1; }
+
+/* — segmented control (used inside the mobile menu sheet) — */
 .hd-seg {
   display: inline-flex;
   align-items: center;
   gap: 2px;
   padding: 3px;
   border-radius: 999px;
-  border: 1px solid rgb(255 255 255 / 0.14);
-  background: rgb(255 255 255 / 0.06);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07);
 }
 .hd-seg-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 6px 11px;
-  border-radius: 999px;
+  gap: 6px;
   border: 0;
   background: transparent;
-  color: rgb(255 255 255 / 0.62);
-  font-family: inherit;
-  font-size: 0.76rem;
-  font-weight: 700;
+  color: rgba(255, 255, 255, 0.75);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.02em;
+  line-height: 1;
+  padding: 8px 12px;
+  border-radius: 999px;
   cursor: pointer;
-  transition: background 0.18s, color 0.18s, box-shadow 0.18s;
-  white-space: nowrap;
+  transition: background 0.18s, color 0.18s;
 }
-.hd-seg-btn:hover {
-  color: rgb(255 255 255 / 0.9);
-}
+.hd-seg-btn:hover { color: #fff; }
 .hd-seg-btn.active,
 .hd-seg-btn[aria-pressed="true"] {
-  background: var(--butter);
-  color: var(--ink);
-  box-shadow: 0 1px 4px rgb(2 10 24 / 0.35);
-}
-.hd-seg-ic {
-  width: 13px;
-  height: 13px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  background: var(--a, #ffb347);
+  color: #1a1208;
 }
 
-/* — call pill — */
-.hd-call {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid rgb(255 255 255 / 0.14);
-  background: rgb(255 255 255 / 0.06);
-  color: rgb(255 255 255 / 0.82);
-  text-decoration: none;
-  font-size: 0.8rem;
-  font-weight: 700;
-  white-space: nowrap;
-  transition: border-color 0.18s, background 0.18s, color 0.18s;
-}
-.hd-call:hover {
-  border-color: rgb(255 255 255 / 0.3);
-  background: rgb(255 255 255 / 0.12);
-  color: #fff;
-}
-.hd-call-ic {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+/* — desktop: right cluster sits at the end, nav never bleeds — */
+@media (min-width: 941px) {
+  .travora .bar > .hd-right { justify-self: end; }
+  .travora .bar nav { min-width: 0; overflow: hidden; }
+  .hd-menu-extra { display: none; }
 }
 
-/* — audience-driven visibility (UX-54) — */
-body[data-audience="ph"] .audience-in-phone { display: none !important; }
-body:not([data-audience="ph"]) .audience-ph-phone { display: none !important; }
+/* — mobile burger sheet: scrollable glass panel + extras — */
+@media (max-width: 940px) {
+  /* sheet itself scrolls — every link reachable on short screens */
+  .travora nav {
+    max-height: calc(100dvh - 118px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    padding-bottom: 18px;
+  }
+  /* bar shows only logo · WhatsApp (icon) · burger —
+     prefs chip + call icon move into the burger sheet (!important
+     beats the audience-visibility rules, which also use !important) */
+  .travora .bar > .hd-right .lang.prefs,
+  .travora .bar > .hd-right .hd-call { display: none !important; }
+  .travora .bar > .hd-right { margin-left: auto; }
+  .travora .bar > .hd-right .btn.wa {
+    padding: 0;
+    width: 42px;
+    height: 42px;
+    justify-content: center;
+  }
+  .travora .bar > .hd-right .btn.wa .btn-t { display: none; }
+  .travora .bar > .hd-right .btn.wa .wa-ic { margin: 0; }
 
-/* — currency conversion note (UX-46) — */
-.currency-note {
-  display: inline-block;
-  margin-left: 6px;
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: color-mix(in oklab, var(--muted-foreground) 80%, transparent);
+  .hd-menu-extra {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 8px 4px 4px;
+    padding: 14px 4px 2px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .hd-menu-label {
+    padding: 8px 12px 0;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+  }
+  .hd-lang-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px 10px 2px;
+  }
+  .hd-lang-pill {
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  .hd-lang-pill:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+  .hd-lang-pill.active {
+    background: var(--a, #ffb347);
+    border-color: transparent;
+    color: #1a1208;
+  }
+  .hd-menu-extra .hd-seg {
+    align-self: flex-start;
+    margin: 0 10px;
+  }
+  .hd-call-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0 10px 4px;
+  }
+  .hd-call-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    text-decoration: none;
+  }
+  .hd-call-row .hd-call-ic {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    opacity: 0.8;
+  }
+  .hd-call-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .hd-call-meta b {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .hd-call-meta i {
+    font-style: normal;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.65);
+  }
 }
-
-/* — responsive tiers: reveal progressively (no overlap) —
-   The pill bar caps at 1240px, so each control yields as the
-   viewport narrows; wider screens widen the bar to fit more. */
-@media (max-width: 1460px) {
-  .hd-call .hd-call-t { display: none; }
-  .hd-call { padding: 8px 10px; }
-}
-@media (max-width: 1150px) {
-  .hd-currency { display: none; }
-}
-@media (max-width: 1000px) {
-  .hd-call { display: none; }
-}
-@media (min-width: 1580px) {
-  .travora .bar { width: min(1400px, 100%); }
-  .hd-call .hd-call-t { display: inline; }
-  .hd-call { padding: 8px 14px; }
-}
-.hd-audience { display: none; }  /* default: hidden until >=1680px */
-@media (min-width: 1680px) {
-  .travora .bar { width: min(1560px, 100%); }
-  .hd-audience { display: inline-flex; }
-  /* audience toggle takes the wide-screen slot — call stays icon-only */
-  .hd-call .hd-call-t { display: none; }
-  .hd-call { padding: 8px 10px; }
-}
-/* nav must never bleed under the logo/hd-right */
-.travora .bar nav { min-width: 0; overflow: hidden; }
-
 /* ============================================================
  *  UI r11 — Mobile premium glass dock (Home · Tours · Call · WhatsApp)
  * ============================================================ */
@@ -5395,4 +5514,49 @@ body:not([data-audience="ph"]) .audience-ph-phone { display: none !important; }
 }
 @media (min-width: 768px) {
   .dock-wrap { display: none; }
+}
+
+/* ============================================================
+ *  UI r12 — forms never overflow on mobile + proper print
+ * ============================================================ */
+/* enquiry inputs: selects size to their widest option by default,
+   which pushed the "Get a custom itinerary" card past the viewport
+   on small phones — pin them to the column instead. */
+.enq-input {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.enq-cc-select {
+  width: 118px;
+  flex: none;
+}
+@media (min-width: 640px) {
+  .enq-cc-select { width: 148px; }
+}
+
+/* proper print for every regular page (Ctrl/Cmd+P): hide app chrome,
+   reflow black-on-white, keep blocks intact across page breaks */
+@media print {
+  .travora#hd,
+  .dock-wrap,
+  .cc-banner,
+  #toastRoot,
+  .sheet,
+  .sheet-backdrop,
+  .lightbox,
+  .cookie-layer { display: none !important; }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .page-shell { padding: 0 !important; }
+  .rv, .stagger .rv-item, .hl-mask {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  a { color: inherit !important; text-decoration: none; }
+  section, article, .day-card, details { break-inside: avoid; }
+  .aurora-dark, .grain { display: none !important; }
 }

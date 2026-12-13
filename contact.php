@@ -169,12 +169,12 @@ if ($prefDestination !== '') {
                   <div class="flex flex-col gap-1.5">
                     <label for="enq-phone" class="text-[12px] font-semibold text-foreground/70"><?php echo t('enq.phone', 'WhatsApp number'); ?> <span aria-hidden class="text-terracotta">*</span></label>
                     <div class="flex gap-2">
-                      <select id="enq-country-code" name="phoneCountryCode" autocomplete="tel-country-code" class="enq-input h-11 w-[148px] shrink-0 rounded-xl border border-foreground/15 bg-background px-2 text-[13.5px] outline-none transition-colors focus:border-lagoon">
+                      <select id="enq-country-code" name="phoneCountryCode" autocomplete="tel-country-code" class="enq-input h-11 enq-cc-select rounded-xl border border-foreground/15 bg-background px-2 text-[13.5px] outline-none transition-colors focus:border-lagoon">
                         <?php foreach ($countryCodes as $code => $label): ?>
                         <option value="<?php echo e($code); ?>"<?php echo $code === '+91' ? ' selected' : ''; ?>><?php echo e($label); ?></option>
                         <?php endforeach; ?>
                       </select>
-                      <input id="enq-phone" name="phone" type="tel" autocomplete="tel" required placeholder="98765 43210" class="enq-input h-11 flex-1 rounded-xl border border-foreground/15 bg-background px-3 text-[14px] outline-none transition-colors focus:border-lagoon">
+                      <input id="enq-phone" name="phone" type="tel" autocomplete="tel" required placeholder="98765 43210" class="enq-input h-11 w-full flex-1 min-w-0 rounded-xl border border-foreground/15 bg-background px-3 text-[14px] outline-none transition-colors focus:border-lagoon">
                     </div>
                     <p class="field-error mt-1 hidden text-[11.5px] font-medium text-destructive" data-error-for="phone"></p>
                   </div>

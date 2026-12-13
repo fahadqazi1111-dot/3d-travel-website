@@ -15,22 +15,37 @@
     return (d[key] && d[key] !== '') ? d[key] : fallback;
   }
 
-  /* ---------------- burger menu ---------------- */
+  /* ---------------- burger menu ----------------
+     Binds on ALL pages (home included). travora-world.js also toggles
+     #hd.open when its 3D world is active — the state-sync below keeps a
+     double handler from cancelling itself: if another handler already
+     flipped the class this tap, we only sync aria instead of toggling
+     again (handler order = script order, travora-world binds first). */
   var hd = document.getElementById('hd');
   var burger = hd ? hd.querySelector('.burger') : null;
-  /* Home par travora-world.js khud burger handle karta hai — double-toggle avoid */
-  var isHome = !!document.getElementById('hero');
-  if (hd && burger && !isHome) {
-    burger.addEventListener('click', function () {
-      var open = hd.classList.toggle('open');
+  if (hd && burger) {
+    var setMenu = function (open) {
+      hd.classList.toggle('open', open);
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
       burger.setAttribute('aria-label', open ? t('js.menu_close', 'Close menu') : t('js.menu_open', 'Open menu'));
+      /* lock page scroll while the sheet is open */
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    burger.addEventListener('click', function () {
+      var isOpen = hd.classList.contains('open');
+      var ariaSays = burger.getAttribute('aria-expanded') === 'true';
+      setMenu(isOpen === ariaSays ? !isOpen : isOpen);
     });
-    hd.querySelectorAll('nav a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        hd.classList.remove('open');
-        burger.setAttribute('aria-expanded', 'false');
-      });
+    /* navigating from the sheet closes it */
+    hd.querySelectorAll('nav a[href]').forEach(function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
+    });
+    /* tap outside closes */
+    document.addEventListener('click', function (ev) {
+      if (hd.classList.contains('open') && !hd.contains(ev.target)) setMenu(false);
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && hd.classList.contains('open')) setMenu(false);
     });
   }
 

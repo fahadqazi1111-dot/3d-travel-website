@@ -409,6 +409,12 @@ $days = $daysForSchema;
             <?php echo icon('message-circle', 'h-4 w-4'); ?>
             Share on WhatsApp
           </a>
+          <?php /* Proper print sheet — opens a beautifully typeset A4
+                   document (print-tour.php) ready to print or save as PDF. */ ?>
+          <a href="<?php echo e(url('print-tour.php') . '?slug=' . rawurlencode($slug)); ?>" target="_blank" rel="noopener" class="inline-flex min-h-10 items-center gap-2 rounded-full border border-foreground/15 bg-background px-4 text-[12.5px] font-semibold text-ink transition-colors hover:bg-sand/60 active:scale-[0.98]">
+            <?php echo icon('file-check-2', 'h-4 w-4 text-lagoon'); ?>
+            <?php echo t('tour.save_pdf', 'Save as PDF'); ?>
+          </a>
           <?php /* Web Share API for mobile / native share sheet */ ?>
           <button type="button" data-share-native="<?php echo e($tourShareUrl); ?>" data-share-title="<?php echo e($t['title']); ?>" data-share-text="<?php echo e($tourShareText); ?>" class="inline-flex min-h-10 items-center gap-2 rounded-full border border-foreground/15 bg-background px-4 text-[12.5px] font-semibold text-ink transition-colors hover:bg-sand/60 active:scale-[0.98]">
             <?php echo icon('send', 'h-4 w-4 text-lagoon'); ?>

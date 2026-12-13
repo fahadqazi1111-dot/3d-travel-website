@@ -56,47 +56,61 @@ $verified = 'November 2026';
       </nav>
 
       <!-- Body -->
-      <div class="space-y-8 text-[15px] leading-relaxed text-foreground/85">
+      <div class="grid gap-8 text-[15px] leading-relaxed text-foreground/85">
 
-        <section id="visa-free">
-          <h2 class="font-display text-2xl font-semibold text-ink">1. Visa-free entry under DFA MC 2025-003</h2>
+        <section id="visa-free" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">1</span>Visa-free entry under DFA MC 2025-003</h2>
           <p class="mt-3">Indian passport holders who hold a <strong>valid visa or residence permit</strong> for the United States, the United Kingdom, Canada, Australia, Japan, any Schengen state or Singapore can enter the Philippines visa-free for up to <strong>14 days</strong>, under Philippine Department of Foreign Affairs Memorandum Circular 2025-003. The 14-day window is counted from arrival date and is non-extendable in-country — longer stays must use the e-Visa route.</p>
-          <p class="mt-3">The qualifying visa does not have to be a single-entry tourist visa — valid multiple-entry visas and residence permits for the listed countries work too. The DFA may verify validity at the counter, so carry the original (or a clear photocopy) in your cabin baggage, separate from the passport itself.</p>
+          <p class="mt-3">The qualifying visa does not have to be a single-entry tourist visa — valid multiple-entry visas and residence permits for the listed countries work too.</p>
+          <div class="mt-5 flex gap-3.5 rounded-2xl border border-whatsapp/30 bg-mint/25 p-4">
+            <?php echo icon('info', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?>
+            <p class="text-[13.5px] leading-relaxed text-foreground/85"><strong class="text-foreground">Desk tip.</strong> The DFA may verify validity at the counter, so carry the original (or a clear photocopy) in your cabin baggage, separate from the passport itself.</p>
+          </div>
           <p class="mt-3">A few practical notes the official circular does not spell out:</p>
-          <ul class="mt-3 list-disc space-y-1.5 pl-6 text-[14px] text-foreground/80">
-            <li>Your passport must be valid for at least 6 months beyond your return date.</li>
-            <li>You must hold a confirmed return or onward ticket within 14 days of arrival. Airlines verify this at check-in.</li>
-            <li>Hotel vouchers or a letter of invitation are required — immigration may ask for proof of accommodation.</li>
-            <li>The 14-day visa-free stay cannot be extended from inside the Philippines. If you need 15+ days, apply for the e-Visa before you fly.</li>
+          <ul class="mt-5 grid gap-2.5 sm:grid-cols-2">
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85">Your passport must be valid for at least 6 months beyond your return date.</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85">You must hold a confirmed return or onward ticket within 14 days of arrival. Airlines verify this at check-in.</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85">Hotel vouchers or a letter of invitation are required — immigration may ask for proof of accommodation.</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85">The 14-day visa-free stay cannot be extended from inside the Philippines. If you need 15+ days, apply for the e-Visa before you fly.</span></li>
           </ul>
         </section>
 
-        <section id="evisa">
-          <h2 class="font-display text-2xl font-semibold text-ink">2. The Philippines e-Visa route</h2>
+        <section id="evisa" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">2</span>The Philippines e-Visa route</h2>
           <p class="mt-3">Indian travellers who do <strong>not</strong> hold one of the qualifying visas above use the Philippines e-Visa process. The e-Visa is issued by the Philippine Department of Foreign Affairs through its online portal and supports tourism and short business visits.</p>
           <p class="mt-3">Allow at least three weeks of processing time before your departure date. The application requires a scanned passport bio page, a recent photograph, confirmed flight itinerary, hotel bookings and proof of funds. The visa is single or multiple entry depending on category, with stays typically granted up to 30 days.</p>
-          <p class="mt-3">Our desk handles e-Visa paperwork on request — we sequence the application window around your international flight booking so there is no risk of buying a non-refundable ticket before the visa is granted.</p>
+          <div class="mt-5 flex gap-3.5 rounded-2xl border border-whatsapp/30 bg-mint/25 p-4">
+            <?php echo icon('info', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?>
+            <p class="text-[13.5px] leading-relaxed text-foreground/85"><strong class="text-foreground">Desk tip.</strong> Our desk handles e-Visa paperwork on request — we sequence the application window around your international flight booking so there is no risk of buying a non-refundable ticket before the visa is granted.</p>
+          </div>
         </section>
 
-        <section id="etravel">
-          <h2 class="font-display text-2xl font-semibold text-ink">3. eTravel registration (mandatory, both routes)</h2>
+        <section id="etravel" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">3</span>eTravel registration (mandatory, both routes)</h2>
           <p class="mt-3">Regardless of whether you enter visa-free or on an e-Visa, every arriving passenger must register on the Philippine eTravel portal (<a href="https://etravel.gov.ph" target="_blank" rel="noopener noreferrer" class="text-lagoon underline">etravel.gov.ph</a>) within <strong>72 hours before arrival</strong>. The system generates a QR code that you present at immigration — carry a printed copy and a screenshot on your phone.</p>
-          <p class="mt-3">eTravel replaces the old paper arrival card. The form is straightforward: personal details, flight information, accommodation address and a health declaration. Registration is free — beware of unofficial sites that charge for it. The official URL ends in <code>gov.ph</code>.</p>
-          <p class="mt-3">An internet connection is required to complete the form. Hotel Wi-Fi at Manila Ninoy Aquino International Airport (MNL) is patchy at immigration — we recommend completing registration before you land, or activating roaming / airport Wi-Fi immediately on arrival.</p>
+          <p class="mt-3">eTravel replaces the old paper arrival card. The form is straightforward: personal details, flight information, accommodation address and a health declaration.</p>
+          <div class="mt-5 flex gap-3.5 rounded-2xl border border-foreground/20 bg-peach/75 p-4">
+            <?php echo icon('alert', 'mt-0.5 h-5 w-5 shrink-0 text-terracotta'); ?>
+            <p class="text-[13.5px] leading-relaxed text-foreground/85"><strong class="text-foreground">Watch out.</strong> Registration is free — beware of unofficial sites that charge for it. The official URL ends in <code>gov.ph</code>.</p>
+          </div>
+          <div class="mt-5 flex gap-3.5 rounded-2xl border border-whatsapp/30 bg-mint/25 p-4">
+            <?php echo icon('info', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?>
+            <p class="text-[13.5px] leading-relaxed text-foreground/85"><strong class="text-foreground">Desk tip.</strong> An internet connection is required to complete the form. Hotel Wi-Fi at Manila Ninoy Aquino International Airport (MNL) is patchy at immigration — we recommend completing registration before you land, or activating roaming / airport Wi-Fi immediately on arrival.</p>
+          </div>
         </section>
 
-        <section id="documents">
-          <h2 class="font-display text-2xl font-semibold text-ink">4. Documents checklist (printable)</h2>
+        <section id="documents" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">4</span>Documents checklist (printable)</h2>
           <p class="mt-3">Carry the following in a single document wallet in your cabin baggage, separate from your checked luggage:</p>
-          <ul class="mt-3 list-disc space-y-1.5 pl-6 text-[14px] text-foreground/80">
-            <li>Passport valid 6+ months beyond return date, with 2+ blank pages.</li>
-            <li>Printed eTravel QR (registered ≤72 hours before arrival).</li>
-            <li>Confirmed return / onward flight ticket within 14 days (visa-free) or as per e-Visa grant.</li>
-            <li>Hotel vouchers for every night of the stay, or a letter of invitation.</li>
-            <li>For the visa-free route: original + photocopy of the qualifying US / UK / Canada / Australia / Japan / Schengen / Singapore visa.</li>
-            <li>For the e-Visa route: printed e-Visa grant notice + reference number.</li>
-            <li>Travel insurance certificate covering medical, cancellation and disruption (strongly recommended).</li>
-            <li>Proof of funds — international card and PHP cash for islands where cards are not accepted.</li>
+          <ul class="mt-5 grid gap-2.5 sm:grid-cols-2">
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85">Passport valid 6+ months beyond return date, with 2+ blank pages.</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85">Printed eTravel QR (registered ≤72 hours before arrival).</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85">Confirmed return / onward flight ticket within 14 days (visa-free) or as per e-Visa grant.</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85">Hotel vouchers for every night of the stay, or a letter of invitation.</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85">For the visa-free route: original + photocopy of the qualifying US / UK / Canada / Australia / Japan / Schengen / Singapore visa.</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85">For the e-Visa route: printed e-Visa grant notice + reference number.</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85">Travel insurance certificate covering medical, cancellation and disruption (strongly recommended).</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85">Proof of funds — international card and PHP cash for islands where cards are not accepted.</span></li>
           </ul>
           <p class="mt-4">
             <a href="<?php echo e(url('assets/downloads/philippines-visa-checklist.pdf')); ?>" download class="inline-flex items-center gap-2 rounded-full bg-butter px-5 py-3 text-[13.5px] font-bold text-ink hover:brightness-110">
@@ -106,8 +120,8 @@ $verified = 'November 2026';
           </p>
         </section>
 
-        <section id="faq">
-          <h2 class="font-display text-2xl font-semibold text-ink">5. Frequently asked questions</h2>
+        <section id="faq" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">5</span>Frequently asked questions</h2>
 
           <div class="faq-acc mt-5 w-full" data-acc>
             <div class="acc-item border-b border-foreground/8" data-acc-item>

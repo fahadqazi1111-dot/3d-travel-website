@@ -55,60 +55,121 @@ $verified = 'November 2026';
         </ol>
       </nav>
 
-      <div class="space-y-8 text-[15px] leading-relaxed text-foreground/85">
+      <div class="grid gap-8 text-[15px] leading-relaxed text-foreground/85">
 
-        <section id="ground">
-          <h2 class="font-display text-2xl font-semibold text-ink">1. Ground package pricing</h2>
+        <section id="ground" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">1</span>Ground package pricing</h2>
           <p class="mt-3">Our published ground packages cover accommodation, private transfers, guided sightseeing, listed meals and on-trip support — everything except international flights. Pricing is per person on twin-sharing, in Indian rupees, with honest starting-from ranges rather than artificial lows.</p>
-          <ul class="mt-3 list-disc space-y-1.5 pl-6 text-[14px] text-foreground/80">
-            <li><strong>5N / 6D Manila + Boracay:</strong> from ₹78,000 per person (twin sharing, 4-star city hotel + beachfront resort).</li>
-            <li><strong>6N / 7D Cebu + Bohol:</strong> from ₹82,000 per person (Cebu City + Bohol resort, Kawasan canyoneering included).</li>
-            <li><strong>6N / 7D Palawan — El Nido + Coron:</strong> from ₹95,000 per person (lagoon tours, island hopping, transfers).</li>
-            <li><strong>7N / 8D Manila + Palawan Honeymoon:</strong> from ₹1,35,000 per person (premium category, private charters, candlelit dinner).</li>
-            <li><strong>4N / 5D Siargao slow-travel add-on:</strong> from ₹45,000 per person (best as an extension).</li>
-          </ul>
-          <p class="mt-3">Peak season (Dec–Feb) carries a 15–20% surcharge on accommodations; Sinulog festival week (third Sunday of January) and Christmas / New Year weeks carry higher surcharges. We publish the all-in figure per date window — no per-component surprises.</p>
+          <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('bed-double', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">5N / 6D Manila + Boracay</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">from ₹78,000 per person (twin sharing, 4-star city hotel + beachfront resort).</p>
+            </div>
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('route', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">6N / 7D Cebu + Bohol</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">from ₹82,000 per person (Cebu City + Bohol resort, Kawasan canyoneering included).</p>
+            </div>
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('map-pin', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">6N / 7D Palawan — El Nido + Coron</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">from ₹95,000 per person (lagoon tours, island hopping, transfers).</p>
+            </div>
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('badge', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">7N / 8D Manila + Palawan Honeymoon</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">from ₹1,35,000 per person (premium category, private charters, candlelit dinner).</p>
+            </div>
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('plane', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">4N / 5D Siargao slow-travel add-on</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">from ₹45,000 per person (best as an extension).</p>
+            </div>
+          </div>
+          <div class="mt-5 flex gap-3.5 rounded-2xl border border-foreground/20 bg-peach/75 p-4">
+            <?php echo icon('alert', 'mt-0.5 h-5 w-5 shrink-0 text-terracotta'); ?>
+            <p class="text-[13.5px] leading-relaxed text-foreground/85"><strong class="text-foreground">Watch out.</strong> Peak season (Dec–Feb) carries a 15–20% surcharge on accommodations; Sinulog festival week (third Sunday of January) and Christmas / New Year weeks carry higher surcharges. We publish the all-in figure per date window — no per-component surprises.</p>
+          </div>
         </section>
 
-        <section id="flights">
-          <h2 class="font-display text-2xl font-semibold text-ink">2. International flights</h2>
+        <section id="flights" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">2</span>International flights</h2>
           <p class="mt-3">International flights are <strong>billed separately at actuals</strong> — we do not bundle them into the ground package price. This keeps the ground number honest (it is the same regardless of which airline you fly) and lets us ticket the cheapest available fare on your dates.</p>
           <p class="mt-3">Typical round-trip India ⇄ Philippines fares (Delhi ⇄ Manila, economy, per person):</p>
-          <ul class="mt-3 list-disc space-y-1.5 pl-6 text-[14px] text-foreground/80">
-            <li><strong>Low season (Mar–May, Sep–Oct):</strong> ₹38,000–₹52,000 round-trip.</li>
-            <li><strong>Shoulder (Nov, late Feb):</strong> ₹48,000–₹65,000 round-trip.</li>
-            <li><strong>Peak (Dec–Feb, festival weeks):</strong> ₹65,000–₹95,000 round-trip.</li>
-            <li><strong>Premium economy / business:</strong> add ₹25,000–₹80,000 depending on carrier.</li>
-          </ul>
-          <p class="mt-3">One-stop routings into Cebu (via Singapore, Kuala Lumpur, Bangkok) from Mumbai or southern India are typically ₹5,000–₹10,000 more than the Delhi non-stop, but save a same-day domestic flight — often a net win.</p>
+          <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('plane', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Low season (Mar–May, Sep–Oct)</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">₹38,000–₹52,000 round-trip.</p>
+            </div>
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('calendar', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Shoulder (Nov, late Feb)</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">₹48,000–₹65,000 round-trip.</p>
+            </div>
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('indian-rupee', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Peak (Dec–Feb, festival weeks)</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">₹65,000–₹95,000 round-trip.</p>
+            </div>
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('badge', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Premium economy / business</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">add ₹25,000–₹80,000 depending on carrier.</p>
+            </div>
+          </div>
+          <div class="mt-5 flex gap-3.5 rounded-2xl border border-whatsapp/30 bg-mint/25 p-4">
+            <?php echo icon('info', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?>
+            <p class="text-[13.5px] leading-relaxed text-foreground/85"><strong class="text-foreground">Desk tip.</strong> One-stop routings into Cebu (via Singapore, Kuala Lumpur, Bangkok) from Mumbai or southern India are typically ₹5,000–₹10,000 more than the Delhi non-stop, but save a same-day domestic flight — often a net win.</p>
+          </div>
         </section>
 
-        <section id="visa-insurance">
-          <h2 class="font-display text-2xl font-semibold text-ink">3. Visa, insurance and eTravel</h2>
+        <section id="visa-insurance" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">3</span>Visa, insurance and eTravel</h2>
           <p class="mt-3">These are small line items but they add up:</p>
-          <ul class="mt-3 list-disc space-y-1.5 pl-6 text-[14px] text-foreground/80">
-            <li><strong>eTravel registration:</strong> free (done on the official etravel.gov.ph portal within 72 hours before arrival).</li>
-            <li><strong>Philippines e-Visa (if required):</strong> ~₹3,000–₹4,500 in processing and consular fees, plus our facilitation fee if you want us to handle paperwork.</li>
-            <li><strong>Visa-free route (DFA MC 2025-003):</strong> no visa fee — the qualifying US / UK / Schengen / etc. visa you already hold is the entry key.</li>
-            <li><strong>Travel insurance:</strong> ₹1,200–₹3,500 per person for a 6–8 day trip, depending on cover level. We can suggest providers — this is mandatory on our packages.</li>
-          </ul>
+          <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('file-check', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">eTravel registration</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">free (done on the official etravel.gov.ph portal within 72 hours before arrival).</p>
+            </div>
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('passport', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Philippines e-Visa (if required)</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">~₹3,000–₹4,500 in processing and consular fees, plus our facilitation fee if you want us to handle paperwork.</p>
+            </div>
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('stamp', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Visa-free route (DFA MC 2025-003)</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">no visa fee — the qualifying US / UK / Schengen / etc. visa you already hold is the entry key.</p>
+            </div>
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('shield', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Travel insurance</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">₹1,200–₹3,500 per person for a 6–8 day trip, depending on cover level. We can suggest providers — this is mandatory on our packages.</p>
+            </div>
+          </div>
         </section>
 
-        <section id="spend">
-          <h2 class="font-display text-2xl font-semibold text-ink">4. On-the-ground spend</h2>
+        <section id="spend" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">4</span>On-the-ground spend</h2>
           <p class="mt-3">Most meals, transfers and activities are included in the ground package. What is <em>not</em> included — and you should budget for:</p>
-          <ul class="mt-3 list-disc space-y-1.5 pl-6 text-[14px] text-foreground/80">
-            <li><strong>Optional activities:</strong> parasailing, helmet diving, scuba introductions, special dinners — typically ₹2,000–₹6,000 per activity.</li>
-            <li><strong>Drinks and mini-bar:</strong> Philippine beer is inexpensive (₹150–₹300 per bottle at resorts); imported wine and spirits are taxed higher.</li>
-            <li><strong>Tips:</strong> ~₹500–₹1,000 per guide per day, ~₹200–₹400 per driver per transfer — at your discretion.</li>
-            <li><strong>Laundry and personal items:</strong> resorts charge premium laundry rates; carry enough clothes for the trip length if you want to skip this.</li>
-            <li><strong>Souvenirs and shopping:</strong> Greenbelt / SM Mall of Asia in Manila, Boracay’s D’Mall, Palawan’s El Nido shops — budget at your discretion.</li>
+          <ul class="mt-5 grid gap-2.5 sm:grid-cols-2">
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85"><strong>Optional activities:</strong> parasailing, helmet diving, scuba introductions, special dinners — typically ₹2,000–₹6,000 per activity.</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85"><strong>Drinks and mini-bar:</strong> Philippine beer is inexpensive (₹150–₹300 per bottle at resorts); imported wine and spirits are taxed higher.</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85"><strong>Tips:</strong> ~₹500–₹1,000 per guide per day, ~₹200–₹400 per driver per transfer — at your discretion.</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85"><strong>Laundry and personal items:</strong> resorts charge premium laundry rates; carry enough clothes for the trip length if you want to skip this.</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85"><strong>Souvenirs and shopping:</strong> Greenbelt / SM Mall of Asia in Manila, Boracay’s D’Mall, Palawan’s El Nido shops — budget at your discretion.</span></li>
           </ul>
-          <p class="mt-3">A reasonable on-the-ground spend budget is <strong>₹8,000–₹15,000 per person</strong> for a 6N / 7D trip, excluding optional activities and shopping.</p>
+          <div class="mt-5 flex gap-3.5 rounded-2xl border border-whatsapp/30 bg-mint/25 p-4">
+            <?php echo icon('info', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?>
+            <p class="text-[13.5px] leading-relaxed text-foreground/85"><strong class="text-foreground">Desk tip.</strong> A reasonable on-the-ground spend budget is <strong>₹8,000–₹15,000 per person</strong> for a 6N / 7D trip, excluding optional activities and shopping.</p>
+          </div>
         </section>
 
-        <section id="payment">
-          <h2 class="font-display text-2xl font-semibold text-ink">5. Payment schedule and currencies</h2>
+        <section id="payment" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">5</span>Payment schedule and currencies</h2>
           <p class="mt-3">A deposit of <strong>25%</strong> confirms the booking and locks the hotel block and flight seats. The balance is due <strong>14 days before departure</strong> — supplier cutoffs vary by destination. We accept UPI, bank transfer and cards (India-side) and GCash or local bank transfer for Philippine travellers. GST invoices are provided. This website does not process card payments directly.</p>
           <p class="mt-3">All published prices are in Indian rupees. Philippine travellers can request PHP quotes — we dual-quote on request so there are no FX surprises mid-trip.</p>
           <p class="mt-4">
@@ -119,8 +180,8 @@ $verified = 'November 2026';
           </p>
         </section>
 
-        <section id="faq">
-          <h2 class="font-display text-2xl font-semibold text-ink">6. Frequently asked questions</h2>
+        <section id="faq" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">6</span>Frequently asked questions</h2>
 
           <div class="faq-acc mt-5 w-full" data-acc>
             <div class="acc-item border-b border-foreground/8" data-acc-item>

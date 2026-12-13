@@ -49,7 +49,7 @@ if (!$d) {
       <div class="mt-10 max-w-3xl">
         <p class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.22em] text-butter"><?php echo t('sec4.eyebrow', 'Destinations — the reel'); ?></p>
         <h1 class="mt-4 font-display text-[clamp(1.9rem,4.4vw,3.15rem)] font-medium leading-[1.08] text-white"><?php echo t('dest.404_title', 'Destination'); ?> <span class="text-gradient-sun italic"><?php echo t('dest.404_title_em', 'not found.'); ?></span></h1>
-        <p class="mt-4 text-[15px] leading-relaxed text-white/70 sm:text-base">This stop is not on the current corridor reel. Browse the nine signature destinations — or message us and we will build a custom plan around <?php echo e($slug); ?>.</p>
+        <p class="mt-4 text-[15px] leading-relaxed text-white/70 sm:text-base"><?php echo $slug !== '' ? 'This stop is not on the current corridor reel. Browse the nine signature destinations — or message us and we will build a custom plan around ' . e($slug) . '.' : 'This stop is not on the current corridor reel. Browse the nine signature destinations — or message us and we will build a custom plan around it.'; ?></p>
       </div>
     </div>
   </div>

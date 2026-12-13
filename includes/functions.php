@@ -227,6 +227,20 @@ function setting(string $key, string $default = ''): string
     return (isset($all[$key]) && $all[$key] !== '') ? $all[$key] : $default;
 }
 
+/** Convert plain text with newlines into <p> paragraphs (escapes first). */
+function nl2p(string $text): string
+{
+    $parts = preg_split('/\n{2,}/', trim($text)) ?: [];
+    $html = '';
+    foreach ($parts as $part) {
+        $part = trim($part);
+        if ($part === '') continue;
+        // Single newlines inside a block become <br>
+        $html .= '<p>' . nl2br(e($part)) . '</p>';
+    }
+    return $html;
+}
+
 /** Save (insert or update) a setting */
 function save_setting(string $key, string $value): void
 {

@@ -54,49 +54,79 @@ $verified = 'November 2026';
         </ol>
       </nav>
 
-      <div class="space-y-8 text-[15px] leading-relaxed text-foreground/85">
+      <div class="grid gap-8 text-[15px] leading-relaxed text-foreground/85">
 
-        <section id="nonstop">
-          <h2 class="font-display text-2xl font-semibold text-ink">1. The non-stop Delhi–Manila flight</h2>
+        <section id="nonstop" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">1</span>The non-stop Delhi–Manila flight</h2>
           <p class="mt-3">Air India launched the first-ever non-stop India–Philippines service in October 2025, flying Delhi (DEL) to Manila (MNL) directly. The flight removes the usual Singapore / Bangkok / Kuala Lumpur hub stop that every previous India–Philippines routing required, cutting travel time to roughly <strong>7 hours</strong> from gate to gate.</p>
-          <p class="mt-3">The non-stop runs daily and is the routing we use for most India-side packages where Delhi or a northern origin is the departure city. Fares vary seasonally — Dec–Feb peak (dry season in the Philippines and Indian holiday window) commands a premium; the shoulder months of March and late October tend to be cheapest.</p>
+          <p class="mt-3">The non-stop runs daily and is the routing we use for most India-side packages where Delhi or a northern origin is the departure city.</p>
+          <div class="mt-5 flex gap-3.5 rounded-2xl border border-whatsapp/30 bg-mint/25 p-4">
+            <?php echo icon('info', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?>
+            <p class="text-[13.5px] leading-relaxed text-foreground/85"><strong class="text-foreground">Desk tip.</strong> Fares vary seasonally — Dec–Feb peak (dry season in the Philippines and Indian holiday window) commands a premium; the shoulder months of March and late October tend to be cheapest.</p>
+          </div>
           <p class="mt-3">From Mumbai, Chennai, Bengaluru and other southern Indian cities, the non-stop requires a connection through Delhi. For these travellers, a one-stop routing into Cebu (see below) often makes more sense — it skips the backtrack north and lands you closer to the island circuits.</p>
         </section>
 
-        <section id="onestop">
-          <h2 class="font-display text-2xl font-semibold text-ink">2. One-stop routings into Cebu (CEB)</h2>
+        <section id="onestop" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">2</span>One-stop routings into Cebu (CEB)</h2>
           <p class="mt-3">Cebu–Mactan International Airport (CEB) is the Philippines’ second international gateway and the smart entry point for travellers heading straight to the Visayas — Cebu, Bohol, Boracay (via Caticlan) or the southern islands. One-stop routings into CEB connect through Singapore (SIN), Kuala Lumpur (KUL) or Bangkok (BKK), with carriers including Singapore Airlines, Malaysia Airlines and Thai Airways.</p>
-          <p class="mt-3">For Mumbai and southern Indian departures, the SIN / KUL one-stop typically beats a back-track through Delhi. Cebu entry also lets you avoid a same-day domestic flight out of Manila, which is the main delay risk on the corridor (Manila domestic ops are notoriously congestion-prone).</p>
+          <div class="mt-5 flex gap-3.5 rounded-2xl border border-whatsapp/30 bg-mint/25 p-4">
+            <?php echo icon('info', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?>
+            <p class="text-[13.5px] leading-relaxed text-foreground/85"><strong class="text-foreground">Desk tip.</strong> For Mumbai and southern Indian departures, the SIN / KUL one-stop typically beats a back-track through Delhi. Cebu entry also lets you avoid a same-day domestic flight out of Manila, which is the main delay risk on the corridor (Manila domestic ops are notoriously congestion-prone).</p>
+          </div>
           <p class="mt-3">If you are flying non-stop Delhi–Manila, you can still get to Cebu via a domestic flight (PR / 5J / DG) from MNL to CEB — about 90 minutes, with hourly frequency across multiple carriers. We book the earliest reasonable slot and build a 3-hour buffer for domestic connections.</p>
         </section>
 
-        <section id="domestic">
-          <h2 class="font-display text-2xl font-semibold text-ink">3. Domestic island hops</h2>
+        <section id="domestic" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">3</span>Domestic island hops</h2>
           <p class="mt-3">The islands you came to see are mostly one short domestic flight from Manila or Cebu. The routings we use most often:</p>
-          <ul class="mt-3 list-disc space-y-1.5 pl-6 text-[14px] text-foreground/80">
-            <li><strong>Manila → Boracay:</strong> fly into Caticlan (MPH) — 1h10m — then a 15–20 minute boat transfer to the island. Kalibo (KLO) is the longer alternate (1h15m flight + 90 minute van + boat), used when Caticlan is weathered out.</li>
-            <li><strong>Manila → El Nido:</strong> Air Swift flies direct into El Nido’s Lio airport (ENI), 1h15m. The Puerto Princesa (PPS) alternate is a 5-hour van ride and is not recommended for short stays.</li>
-            <li><strong>Manila → Coron:</strong> fly into Busuanga / Francisco B. Reyes (USU), 1h, then a 30 minute van to Coron town. Limited daily frequency — book well ahead.</li>
-            <li><strong>Cebu → Bohol:</strong> a 2-hour fastcraft ferry (OceanJet) is the standard routing — no flight needed.</li>
-            <li><strong>Cebu → Siargao:</strong> direct flight into Sayak (IAO), about 1h, on Cebu Pacific or Philippine Airlines.</li>
-          </ul>
-          <p class="mt-3">Domestic flight frequencies are highest in the morning and drop sharply after 4 PM — island weather closes airports earlier than mainland hubs. We never book the last departure of the day, and we always carry an extra change of clothes in cabin baggage in case a checked bag is delayed on the inter-island leg.</p>
+          <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('plane', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Manila → Boracay</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">fly into Caticlan (MPH) — 1h10m — then a 15–20 minute boat transfer to the island. Kalibo (KLO) is the longer alternate (1h15m flight + 90 minute van + boat), used when Caticlan is weathered out.</p>
+            </div>
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('plane', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Manila → El Nido</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">Air Swift flies direct into El Nido’s Lio airport (ENI), 1h15m. The Puerto Princesa (PPS) alternate is a 5-hour van ride and is not recommended for short stays.</p>
+            </div>
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('plane', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Manila → Coron</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">fly into Busuanga / Francisco B. Reyes (USU), 1h, then a 30 minute van to Coron town. Limited daily frequency — book well ahead.</p>
+            </div>
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('route', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Cebu → Bohol</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">a 2-hour fastcraft ferry (OceanJet) is the standard routing — no flight needed.</p>
+            </div>
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('plane', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Cebu → Siargao</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">direct flight into Sayak (IAO), about 1h, on Cebu Pacific or Philippine Airlines.</p>
+            </div>
+          </div>
+          <div class="mt-5 flex gap-3.5 rounded-2xl border border-foreground/20 bg-peach/75 p-4">
+            <?php echo icon('alert', 'mt-0.5 h-5 w-5 shrink-0 text-terracotta'); ?>
+            <p class="text-[13.5px] leading-relaxed text-foreground/85"><strong class="text-foreground">Watch out.</strong> Domestic flight frequencies are highest in the morning and drop sharply after 4 PM — island weather closes airports earlier than mainland hubs. We never book the last departure of the day, and we always carry an extra change of clothes in cabin baggage in case a checked bag is delayed on the inter-island leg.</p>
+          </div>
         </section>
 
-        <section id="timing">
-          <h2 class="font-display text-2xl font-semibold text-ink">4. Sequencing and timing buffers</h2>
+        <section id="timing" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">4</span>Sequencing and timing buffers</h2>
           <p class="mt-3">A few rules our desk writes into every booking sheet:</p>
-          <ul class="mt-3 list-disc space-y-1.5 pl-6 text-[14px] text-foreground/80">
-            <li><strong>3 hours minimum between international arrival and domestic departure</strong> — Manila immigration and baggage reclaim can take 60–90 minutes during peak arrivals, plus terminal transfer.</li>
-            <li><strong>Same-day Boracay boat connection</strong> requires landing in Caticlan before 4 PM — after that, boats run on reduced frequency and rough-sea risk rises.</li>
-            <li><strong>El Nido ↔ Coron inter-island boat</strong> takes 4–5 hours and is weather-dependent Nov–Feb — switch to the flight option that window.</li>
-            <li><strong>3 hours before international check-in</strong> on the return — Manila’s international terminal processes passengers slowly.</li>
-            <li>Always carry printed eTravel QR, hotel voucher and return ticket — airlines verify at check-in on the India-bound leg too.</li>
+          <ul class="mt-5 grid gap-2.5 sm:grid-cols-2">
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85"><strong>3 hours minimum between international arrival and domestic departure</strong> — Manila immigration and baggage reclaim can take 60–90 minutes during peak arrivals, plus terminal transfer.</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85"><strong>Same-day Boracay boat connection</strong> requires landing in Caticlan before 4 PM — after that, boats run on reduced frequency and rough-sea risk rises.</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85"><strong>El Nido ↔ Coron inter-island boat</strong> takes 4–5 hours and is weather-dependent Nov–Feb — switch to the flight option that window.</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85"><strong>3 hours before international check-in</strong> on the return — Manila’s international terminal processes passengers slowly.</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85">Always carry printed eTravel QR, hotel voucher and return ticket — airlines verify at check-in on the India-bound leg too.</span></li>
           </ul>
         </section>
 
-        <section id="faq">
-          <h2 class="font-display text-2xl font-semibold text-ink">5. Frequently asked questions</h2>
+        <section id="faq" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">5</span>Frequently asked questions</h2>
 
           <div class="faq-acc mt-5 w-full" data-acc>
             <div class="acc-item border-b border-foreground/8" data-acc-item>

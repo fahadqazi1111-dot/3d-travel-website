@@ -55,79 +55,117 @@ $verified = 'November 2026';
         </ol>
       </nav>
 
-      <div class="space-y-8 text-[15px] leading-relaxed text-foreground/85">
+      <div class="grid gap-8 text-[15px] leading-relaxed text-foreground/85">
 
-        <section id="seasons">
-          <h2 class="font-display text-2xl font-semibold text-ink">1. The two-season framework</h2>
+        <section id="seasons" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">1</span>The two-season framework</h2>
           <p class="mt-3">The Philippines has two broad seasons, driven by the monsoon system rather than temperature (it is tropical year-round, with daytime temperatures 28–34°C and humidity always high):</p>
-          <ul class="mt-3 list-disc space-y-1.5 pl-6 text-[14px] text-foreground/80">
-            <li><strong>Dry season (December–April):</strong> the Amihan (NE monsoon) brings cooler, drier air from the north. This is peak travel season — calm seas on the western side of the islands (Boracay’s White Beach, Palawan’s lagoons), sunny skies, comfortable evenings.</li>
-            <li><strong>Wet season (June–October):</strong> the Habagat (SW monsoon) brings rain, higher humidity and rougher seas on the western side. This overlaps with typhoon season (peak Aug–Oct) which can disrupt flights and boat transfers.</li>
-          </ul>
-          <p class="mt-3">May and November are shoulder months — variable weather, lower prices, fewer crowds. Some of the best value windows on the corridor fall in these months.</p>
+          <div class="mt-5 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('calendar', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Dry season (December–April)</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">the Amihan (NE monsoon) brings cooler, drier air from the north. This is peak travel season — calm seas on the western side of the islands (Boracay’s White Beach, Palawan’s lagoons), sunny skies, comfortable evenings.</p>
+            </div>
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('alert', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Wet season (June–October)</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">the Habagat (SW monsoon) brings rain, higher humidity and rougher seas on the western side. This overlaps with typhoon season (peak Aug–Oct) which can disrupt flights and boat transfers.</p>
+            </div>
+          </div>
+          <div class="mt-5 flex gap-3.5 rounded-2xl border border-whatsapp/30 bg-mint/25 p-4">
+            <?php echo icon('info', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?>
+            <p class="text-[13.5px] leading-relaxed text-foreground/85"><strong class="text-foreground">Desk tip.</strong> May and November are shoulder months — variable weather, lower prices, fewer crowds. Some of the best value windows on the corridor fall in these months.</p>
+          </div>
         </section>
 
-        <section id="month-by-month">
-          <h2 class="font-display text-2xl font-semibold text-ink">2. Month-by-month</h2>
+        <section id="month-by-month" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">2</span>Month-by-month</h2>
 
           <div class="mt-3 grid gap-3 sm:grid-cols-2">
-            <div class="rounded-xl border border-mint/40 bg-mint/30 p-4 text-[13px]">
+            <div class="rounded-xl border border-whatsapp/30 bg-mint/25 p-4 text-[13px]">
               <p class="font-bold text-ink">December–February</p>
               <p class="mt-1 text-muted-foreground">Peak dry season. Cool evenings, calm western seas, festival weeks (Sinulog third Sunday of January, Ati-Atihan mid-January). Highest hotel rates — book 4–6 months ahead.</p>
             </div>
-            <div class="rounded-xl border border-mint/40 bg-mint/30 p-4 text-[13px]">
+            <div class="rounded-xl border border-whatsapp/30 bg-mint/25 p-4 text-[13px]">
               <p class="font-bold text-ink">March–April</p>
               <p class="mt-1 text-muted-foreground">Late dry season. Hotter days (32–35°C), still calm seas. Holy Week (March or April) is local peak — Boracay gets very busy. Best for beach-focused trips.</p>
             </div>
-            <div class="rounded-xl border border-butter/40 bg-butter/15 p-4 text-[13px]">
+            <div class="rounded-xl border border-butter/60 bg-butter/15 p-4 text-[13px]">
               <p class="font-bold text-ink">May</p>
               <p class="mt-1 text-muted-foreground">Shoulder. Hot and humid, occasional late-month thunderstorms. Lower rates — good value window before wet season kicks in.</p>
             </div>
-            <div class="rounded-xl border border-terracotta/30 bg-peach/15 p-4 text-[13px]">
+            <div class="rounded-xl border border-foreground/20 bg-peach/75 p-4 text-[13px]">
               <p class="font-bold text-ink">June–August</p>
               <p class="mt-1 text-muted-foreground">Wet season begins. Frequent afternoon showers, rough western seas, typhoon risk rises. East-coast destinations (Siargao) start their surf season.</p>
             </div>
-            <div class="rounded-xl border border-terracotta/30 bg-peach/15 p-4 text-[13px]">
+            <div class="rounded-xl border border-foreground/20 bg-peach/75 p-4 text-[13px]">
               <p class="font-bold text-ink">September–October</p>
               <p class="mt-1 text-muted-foreground">Peak typhoon season. Highest flight and boat disruption risk. Travel insurance mandatory. Lowest rates — but plan flexibly.</p>
             </div>
-            <div class="rounded-xl border border-butter/40 bg-butter/15 p-4 text-[13px]">
+            <div class="rounded-xl border border-butter/60 bg-butter/15 p-4 text-[13px]">
               <p class="font-bold text-ink">November</p>
               <p class="mt-1 text-muted-foreground">Shoulder returning to dry. Weather stabilises through the month. Good value, lighter crowds, decent seas on most routes.</p>
             </div>
           </div>
         </section>
 
-        <section id="per-destination">
-          <h2 class="font-display text-2xl font-semibold text-ink">3. Per-destination seasonality</h2>
+        <section id="per-destination" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">3</span>Per-destination seasonality</h2>
           <p class="mt-3">The two-season framework is a starting point — but each destination has its own micro-season that changes the itinerary:</p>
-          <ul class="mt-3 list-disc space-y-1.5 pl-6 text-[14px] text-foreground/80">
-            <li><strong>Boracay:</strong> year-round viable. Dec–Apr is the calm-side White Beach season. Jun–Sep brings rougher seas — the windward side opens up for kite-surfing. Weathers out reasonably well.</li>
-            <li><strong>Palawan — El Nido + Coron:</strong> best Nov–May. The El Nido → Coron inter-island boat gets rough Nov–Feb mornings — we switch to the flight option that window. Kayangan Lake climb is steep in any season.</li>
-            <li><strong>Cebu + Bohol:</strong> dry Dec–May for the cleanest whale-shark and canyoneering conditions. Bohol’s Chocolate Hills are browner in dry season (more photogenic) and greener in wet.</li>
-            <li><strong>Siargao:</strong> surf season peaks Sep–Nov (Cloud 9 swell). The International Surfing Cup is late September. Off-season Mar–May is calmer — best for island-hopping and non-surf travellers.</li>
-            <li><strong>Manila:</strong> year-round gateway. City touring works in any weather; avoid Jul–Sep typhoon-week risk for your international flight connection.</li>
-          </ul>
+          <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('map-pin', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Boracay</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">year-round viable. Dec–Apr is the calm-side White Beach season. Jun–Sep brings rougher seas — the windward side opens up for kite-surfing. Weathers out reasonably well.</p>
+            </div>
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('route', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Palawan — El Nido + Coron</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">best Nov–May. The El Nido → Coron inter-island boat gets rough Nov–Feb mornings — we switch to the flight option that window. Kayangan Lake climb is steep in any season.</p>
+            </div>
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('bus', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Cebu + Bohol</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">dry Dec–May for the cleanest whale-shark and canyoneering conditions. Bohol’s Chocolate Hills are browner in dry season (more photogenic) and greener in wet.</p>
+            </div>
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('plane', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Siargao</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">surf season peaks Sep–Nov (Cloud 9 swell). The International Surfing Cup is late September. Off-season Mar–May is calmer — best for island-hopping and non-surf travellers.</p>
+            </div>
+            <div class="rounded-2xl border border-foreground/10 bg-card p-5 shadow-soft">
+              <?php echo icon('badge', 'h-5 w-5 text-terracotta'); ?>
+              <p class="mt-3 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Manila</p>
+              <p class="mt-2 text-[14px] leading-relaxed text-foreground/85">year-round gateway. City touring works in any weather; avoid Jul–Sep typhoon-week risk for your international flight connection.</p>
+            </div>
+          </div>
         </section>
 
-        <section id="typhoon">
-          <h2 class="font-display text-2xl font-semibold text-ink">4. Typhoon season — how we handle it</h2>
-          <p class="mt-3">Typhoons are real and they disrupt travel — but they are also forecastable. PAGASA (the Philippine weather service) issues 3–5 day track forecasts that are accurate enough to reroute around. Our desk:</p>
-          <ul class="mt-3 list-disc space-y-1.5 pl-6 text-[14px] text-foreground/80">
-            <li>Monitors PAGASA and JTWC (Joint Typhoon Warning Center) bulletins 7 days before each departure.</li>
-            <li>Holds buffer capacity on alternate domestic flights and a backup hotel night in Manila.</li>
-            <li>Reroutes island-hopping around typhoon tracks — switching a Palawan day to a Cebu day, for example.</li>
-            <li>Requires comprehensive travel insurance covering disruption and cancellation on every Jun–Oct booking.</li>
-            <li>Builds an extra buffer day before international departure so a one-day delay does not miss the flight home.</li>
+        <section id="typhoon" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">4</span>Typhoon season — how we handle it</h2>
+          <div class="mt-5 flex gap-3.5 rounded-2xl border border-foreground/20 bg-peach/75 p-4">
+            <?php echo icon('alert', 'mt-0.5 h-5 w-5 shrink-0 text-terracotta'); ?>
+            <p class="text-[13.5px] leading-relaxed text-foreground/85"><strong class="text-foreground">Watch out.</strong> Typhoons are real and they disrupt travel — but they are also forecastable. PAGASA (the Philippine weather service) issues 3–5 day track forecasts that are accurate enough to reroute around.</p>
+          </div>
+          <p class="mt-3">Our desk:</p>
+          <ul class="mt-5 grid gap-2.5 sm:grid-cols-2">
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85">Monitors PAGASA and JTWC (Joint Typhoon Warning Center) bulletins 7 days before each departure.</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85">Holds buffer capacity on alternate domestic flights and a backup hotel night in Manila.</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85">Reroutes island-hopping around typhoon tracks — switching a Palawan day to a Cebu day, for example.</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85">Requires comprehensive travel insurance covering disruption and cancellation on every Jun–Oct booking.</span></li>
+            <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85">Builds an extra buffer day before international departure so a one-day delay does not miss the flight home.</span></li>
           </ul>
-          <p class="mt-3">For most travellers, the simplest answer is: travel Dec–Apr if you can. If you must travel Jun–Oct, we can — but plan for some flexibility, carry insurance, and trust the desk to reroute around weather.</p>
+          <div class="mt-5 flex gap-3.5 rounded-2xl border border-whatsapp/30 bg-mint/25 p-4">
+            <?php echo icon('info', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?>
+            <p class="text-[13.5px] leading-relaxed text-foreground/85"><strong class="text-foreground">Desk tip.</strong> For most travellers, the simplest answer is: travel Dec–Apr if you can. If you must travel Jun–Oct, we can — but plan for some flexibility, carry insurance, and trust the desk to reroute around weather.</p>
+          </div>
         </section>
 
         <?php /* ============================================================
                UX-34: Seasonal risk traffic-light table
         ============================================================ */ ?>
-        <section id="seasonal-risk-table">
-          <h2 class="font-display text-2xl font-semibold text-ink">5. Seasonal risk — month-by-month traffic-light table</h2>
+        <section id="seasonal-risk-table" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">5</span>Seasonal risk — month-by-month traffic-light table</h2>
           <p class="mt-3">A quick scan of which months are safe to plan against, which need buffer days, and which we book only with contingency. Use this as the "go / no-go" filter before picking your dates.</p>
 
           <div class="mt-5 overflow-x-auto rounded-2xl border border-foreground/10 bg-card">
@@ -181,15 +219,15 @@ $verified = 'November 2026';
           </div>
 
           <div class="mt-5 grid gap-3 sm:grid-cols-3">
-            <div class="rounded-xl border border-whatsapp/30 bg-mint/30 p-4 text-[12.5px] leading-relaxed">
+            <div class="rounded-xl border border-whatsapp/30 bg-mint/25 p-4 text-[12.5px] leading-relaxed">
               <p class="flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.1em] text-whatsapp"><span aria-hidden class="h-1.5 w-1.5 rounded-full bg-whatsapp"></span> Green — Dec to Apr</p>
               <p class="mt-2 text-muted-foreground">Dry season. Plan freely. Peak rates in Dec–Feb; value windows in March–April.</p>
             </div>
-            <div class="rounded-xl border border-butter/40 bg-butter/15 p-4 text-[12.5px] leading-relaxed">
+            <div class="rounded-xl border border-butter/60 bg-butter/15 p-4 text-[12.5px] leading-relaxed">
               <p class="flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.1em] text-foreground/70"><span aria-hidden class="h-1.5 w-1.5 rounded-full bg-butter"></span> Yellow — May &amp; Nov</p>
               <p class="mt-2 text-muted-foreground">Shoulder months. Variable weather, lower rates, fewer crowds. Confirm island transfers 48 hrs ahead.</p>
             </div>
-            <div class="rounded-xl border border-terracotta/30 bg-peach/15 p-4 text-[12.5px] leading-relaxed">
+            <div class="rounded-xl border border-foreground/20 bg-peach/75 p-4 text-[12.5px] leading-relaxed">
               <p class="flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.1em] text-terracotta"><span aria-hidden class="h-1.5 w-1.5 rounded-full bg-terracotta"></span> Red — Jun to Oct</p>
               <p class="mt-2 text-muted-foreground">Wet / typhoon season. Comprehensive insurance mandatory. Buffer days + flex plan required.</p>
             </div>
@@ -198,12 +236,12 @@ $verified = 'November 2026';
           <?php /* Contingency plan + rebooking terms + insurance recommendation */ ?>
           <div class="mt-6 rounded-2xl border border-foreground/10 bg-sand/60 p-5">
             <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-foreground/50">Contingency plan &amp; rebooking terms</p>
-            <ul class="mt-3 list-disc space-y-1.5 pl-6 text-[13px] text-foreground/80">
-              <li><strong>7-day monitoring:</strong> PAGASA + JTWC bulletins tracked weekly before each Jun–Oct departure; reroutes proposed 5–7 days ahead.</li>
-              <li><strong>Alternate routing:</strong> island-hopping days are swapped to destinations outside the typhoon track (e.g. Palawan → Cebu or Bohol).</li>
-              <li><strong>Buffer capacity:</strong> a backup hotel night in Manila and seats on alternate domestic flights are held for the departure week.</li>
-              <li><strong>Rebooking terms:</strong> if the desk initiates a reroute due to a PAGASA storm warning, rebooking fees are waived — only supplier-passed costs (hotel cancellation windows, non-refundable domestic airfare) are charged at actuals.</li>
-              <li><strong>Force-majeure cancellation:</strong> if a typhoon forces a full cancellation initiated by us, the deposit is held as credit for a future departure within 12 months (no penalty); supplier costs already paid at the time of cancellation are non-refundable from suppliers and pass through at actuals.</li>
+            <ul class="mt-5 grid gap-2.5 sm:grid-cols-2">
+              <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85"><strong>7-day monitoring:</strong> PAGASA + JTWC bulletins tracked weekly before each Jun–Oct departure; reroutes proposed 5–7 days ahead.</span></li>
+              <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85"><strong>Alternate routing:</strong> island-hopping days are swapped to destinations outside the typhoon track (e.g. Palawan → Cebu or Bohol).</span></li>
+              <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85"><strong>Buffer capacity:</strong> a backup hotel night in Manila and seats on alternate domestic flights are held for the departure week.</span></li>
+              <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85"><strong>Rebooking terms:</strong> if the desk initiates a reroute due to a PAGASA storm warning, rebooking fees are waived — only supplier-passed costs (hotel cancellation windows, non-refundable domestic airfare) are charged at actuals.</span></li>
+              <li class="flex items-start gap-3 rounded-2xl border border-foreground/10 bg-card px-4 py-3.5 shadow-soft"><?php echo icon('check', 'mt-0.5 h-5 w-5 shrink-0 text-lagoon'); ?><span class="text-[13.5px] leading-relaxed text-foreground/85"><strong>Force-majeure cancellation:</strong> if a typhoon forces a full cancellation initiated by us, the deposit is held as credit for a future departure within 12 months (no penalty); supplier costs already paid at the time of cancellation are non-refundable from suppliers and pass through at actuals.</span></li>
             </ul>
             <p class="mt-4 text-[12px] leading-relaxed text-muted-foreground">
               <strong class="text-foreground/70">Insurance recommendation:</strong> comprehensive travel insurance covering trip disruption, cancellation, missed connection and medical is <em>mandatory</em> on every Jun–Oct booking. We recommend a policy with ≥ ₹5,00,000 medical cover and explicit "storm / natural disaster" cover — standard Indian travel insurance usually covers this, but check the policy wording. We can suggest providers on request.
@@ -211,8 +249,8 @@ $verified = 'November 2026';
           </div>
         </section>
 
-        <section id="faq">
-          <h2 class="font-display text-2xl font-semibold text-ink">6. Frequently asked questions</h2>
+        <section id="faq" class="scroll-mt-24">
+          <h2 class="flex items-center gap-3 font-display text-2xl font-semibold text-ink"><span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-bold text-butter">6</span>Frequently asked questions</h2>
 
           <div class="faq-acc mt-5 w-full" data-acc>
             <div class="acc-item border-b border-foreground/8" data-acc-item>

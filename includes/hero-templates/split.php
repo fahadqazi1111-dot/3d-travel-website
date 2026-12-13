@@ -97,7 +97,7 @@ $waTrip     = wa_link('Hi ' . $brandName . '! I would like to plan a trip on the
   font-size: 14.5px;
   font-weight: 700;
   letter-spacing: 0.01em;
-  border-radius: 6px;
+  border-radius: 999px;
   text-decoration: none;
   border: 1.5px solid transparent;
   cursor: pointer;

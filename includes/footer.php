@@ -159,23 +159,22 @@ $footerTagline = tr_text('setting.brand_tagline', setting('brand_tagline', 'Indi
   </div>
 </footer>
 
-<!-- Mobile conversion bar -->
-<div class="fixed inset-x-0 bottom-0 z-50 md:hidden" role="navigation" aria-label="Quick actions">
-  <div class="mx-3 mb-[calc(10px+env(safe-area-inset-bottom))] flex gap-2.5 rounded-2xl border border-foreground/10 bg-card/92 p-2 shadow-lift backdrop-blur-lg">
-    <a href="<?php echo e(wa_link()); ?>" target="_blank" rel="noopener noreferrer" aria-label="Chat with a trip designer on WhatsApp" class="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-whatsapp text-[14px] font-bold text-whatsapp-foreground active:scale-[0.98]">
-      <?php echo icon('message-circle', 'h-4.5 w-4.5'); ?>
-      <?php echo t('footer.bar_whatsapp', 'WhatsApp'); ?>
+<!-- Mobile premium glass dock: Home · Tours · Call · WhatsApp -->
+<div class="dock-wrap" role="navigation" aria-label="Quick actions">
+  <nav class="dock">
+    <a class="dock-item<?php echo $currentPage === 'index.php' ? ' is-active' : ''; ?>" href="<?php echo e(url('index.php')); ?>">
+      <?php echo icon('home', 'dock-ic'); ?><span class="dock-t"><?php echo t('footer.bar_home', 'Home'); ?></span>
     </a>
-    <a href="tel:+<?php echo e($waNumber); ?>" aria-label="Call <?php echo e($phoneDisp); ?>" class="audience-in-phone flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-foreground/15 bg-card text-[14px] font-bold text-ink active:scale-[0.98]">
-      <?php echo icon('phone', 'h-4.5 w-4.5'); ?>
-      <?php echo t('footer.bar_call', 'Call'); ?>
+    <a class="dock-item<?php echo $currentPage === 'tours.php' ? ' is-active' : ''; ?>" href="<?php echo e(url('tours.php')); ?>">
+      <?php echo icon('compass', 'dock-ic'); ?><span class="dock-t"><?php echo t('footer.bar_tours', 'Tours'); ?></span>
     </a>
-    <?php /* UX-54: Manila call button (audience = Philippines) */ ?>
-    <a href="tel:+<?php echo e($manilaPhone); ?>" aria-label="Call <?php echo e($manilaPhoneDisp); ?> Manila" class="audience-ph-phone flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-foreground/15 bg-card text-[14px] font-bold text-ink active:scale-[0.98]">
-      <?php echo icon('phone', 'h-4.5 w-4.5'); ?>
-      <?php echo t('footer.bar_call', 'Call'); ?>
+    <a class="dock-item dock-call" href="tel:+<?php echo e($waNumber); ?>" aria-label="Call <?php echo e($phoneDisp); ?>">
+      <?php echo icon('phone', 'dock-ic'); ?><span class="dock-t"><?php echo t('footer.bar_call', 'Call'); ?></span>
     </a>
-  </div>
+    <a class="dock-item dock-wa" href="<?php echo e(wa_link()); ?>" target="_blank" rel="noopener noreferrer" aria-label="Chat with a trip designer on WhatsApp">
+      <?php echo icon('message-circle', 'dock-ic'); ?><span class="dock-t"><?php echo t('footer.bar_whatsapp', 'WhatsApp'); ?></span>
+    </a>
+  </nav>
 </div>
 
 <!-- Toast container (JS enquiries) -->
@@ -198,6 +197,8 @@ window.ACO_I18N = {
 };
 </script>
 <script src="<?php echo e(url('assets/js/main.js') . '?v=' . asset_v('assets/js/main.js')); ?>" defer></script>
+<script src="<?php echo e(url('assets/js/audience.js') . '?v=' . asset_v('assets/js/audience.js')); ?>" defer></script>
+<script src="<?php echo e(url('assets/js/currency-toggle.js') . '?v=' . asset_v('assets/js/currency-toggle.js')); ?>" defer></script>
 <script src="<?php echo e(url('assets/js/cookie-consent.js') . '?v=' . asset_v('assets/js/cookie-consent.js')); ?>" defer></script>
 <?php if (!empty($isHome)): ?>
 <script src="<?php echo e(url('assets/js/home.js') . '?v=' . asset_v('assets/js/home.js')); ?>" defer></script>

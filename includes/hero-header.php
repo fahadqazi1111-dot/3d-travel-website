@@ -17,6 +17,13 @@ $navLinks = [
 ];
 
 $WA_BOOK = wa_link('Hi ' . brand() . '! I want to book a trip on the India ⇄ Philippines corridor — please share options and pricing.');
+
+/* Client-phase header features (restored, premium compact style):
+   UX-26 audience selector, UX-46 currency toggle, UX-54 call pill. */
+$manilaPhone     = preg_replace('/\D+/', '', setting('manila_phone', '639178005599'));
+$manilaPhoneDisp = setting('manila_phone_display', '+63 917 800 5599');
+$indiaPhone      = preg_replace('/\D+/', '', setting('wa_number', '919876543210'));
+$indiaPhoneDisp  = setting('phone_display', '+91 98765 43210');
 ?>
 <header id="hd">
   <div class="bar">
@@ -38,6 +45,16 @@ $WA_BOOK = wa_link('Hi ' . brand() . '! I want to book a trip on the India ⇄ P
       </div>
     </nav>
     <div class="hd-right">
+      <!-- UX-26: audience selector — premium compact segmented control -->
+      <div class="hd-seg hd-audience" role="group" aria-label="Travelling from">
+        <button type="button" class="hd-seg-btn" data-audience-set="in" aria-pressed="true" title="Travelling from India"><span>India</span></button>
+        <button type="button" class="hd-seg-btn" data-audience-set="ph" aria-pressed="false" title="Travelling from the Philippines"><span>Philippines</span></button>
+      </div>
+      <!-- UX-46: INR ⇄ PHP currency toggle -->
+      <div class="hd-seg hd-currency" role="group" aria-label="Currency">
+        <button type="button" class="hd-seg-btn" data-currency-set="inr" aria-pressed="true" title="Prices in Indian Rupees"><span>INR</span></button>
+        <button type="button" class="hd-seg-btn" data-currency-set="php" aria-pressed="false" title="Prices in Philippine Pesos (indicative)"><span>PHP</span></button>
+      </div>
       <div class="lang">
         <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="<?php echo e(t('lang.change', 'Change language')); ?>">
           <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c2.8 2.6 4.2 6 4.2 10S14.8 19.4 12 22c-2.8-2.6-4.2-6-4.2-10S9.2 4.6 12 2Z"/></svg>
@@ -53,6 +70,13 @@ $WA_BOOK = wa_link('Hi ' . brand() . '! I want to book a trip on the India ⇄ P
           <?php endforeach; ?>
         </div>
       </div>
+      <!-- UX-54: call pills — India by default, Manila when audience = ph -->
+      <a href="tel:+<?php echo e($indiaPhone); ?>" class="hd-call audience-in-phone" aria-label="Call <?php echo e($indiaPhoneDisp); ?>">
+        <?php echo icon('phone', 'hd-call-ic'); ?><span class="hd-call-t"><?php echo e($indiaPhoneDisp); ?></span>
+      </a>
+      <a href="tel:+<?php echo e($manilaPhone); ?>" class="hd-call audience-ph-phone" aria-label="Call <?php echo e($manilaPhoneDisp); ?> Manila">
+        <?php echo icon('phone', 'hd-call-ic'); ?><span class="hd-call-t"><?php echo e($manilaPhoneDisp); ?></span>
+      </a>
       <a class="btn wa" href="<?php echo e($WA_BOOK); ?>" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us to book a trip">
         <svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
         <span class="btn-t"><?php echo t('nav.whatsapp', 'WhatsApp us'); ?></span>

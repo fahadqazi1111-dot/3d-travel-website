@@ -1782,7 +1782,7 @@
     padding-bottom: calc(1rem + env(safe-area-inset-bottom));
   }
   .pb-\[calc\(72px\+env\(safe-area-inset-bottom\)\)\] {
-    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+    padding-bottom: calc(104px + env(safe-area-inset-bottom));
   }
   .pl-5 {
     padding-left: calc(var(--spacing) * 5);
@@ -3844,26 +3844,28 @@
   font-weight: 700;
   font-size: 1rem;
   letter-spacing: 0.01em;
-  padding: 14px 27px;
+  padding: 15px 30px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #ffc06a 0%, #ff8a3c 55%, #ff5f2e 100%);
-  color: #2a1204;
-  border: 0;
+  background: var(--butter);
+  color: var(--ink);
+  border: 1px solid rgb(255 255 255 / 0.35);
   cursor: pointer;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -1px 0 rgba(120, 40, 0, 0.22),
-    0 3px 8px rgba(255, 106, 58, 0.26),
-    0 14px 34px -10px rgba(255, 106, 58, 0.55);
-  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.3, 1.1), box-shadow 0.22s;
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 2px 6px rgb(2 10 24 / 0.35),
+    0 18px 40px -14px rgb(2 10 24 / 0.55);
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.3, 1.1), box-shadow 0.22s, filter 0.22s;
 }
 .travora .btn:hover {
   transform: translateY(-2px);
+  filter: brightness(1.06);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -1px 0 rgba(120, 40, 0, 0.22),
-    0 6px 14px rgba(255, 106, 58, 0.32),
-    0 20px 44px -10px rgba(255, 106, 58, 0.65);
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 4px 10px rgb(2 10 24 / 0.38),
+    0 24px 50px -14px rgb(2 10 24 / 0.62);
+}
+.travora .btn:active {
+  transform: translateY(0) scale(0.98);
 }
 .travora .btn .arr {
   width: 17px;
@@ -3894,22 +3896,22 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
     0 14px 36px -12px rgba(2, 10, 24, 0.55);
 }
-/* WhatsApp deep-link buttons — recognisable green so chats are one tap away */
+/* WhatsApp deep-link buttons — recognisable brand green, solid premium pill */
 .travora .btn.wa {
-  background: linear-gradient(135deg, #4be07e 0%, #25d366 55%, #17a94f 100%);
-  color: #052e15;
+  background: var(--whatsapp);
+  color: var(--whatsapp-foreground);
+  border-color: rgb(255 255 255 / 0.28);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -1px 0 rgba(8, 60, 30, 0.24),
-    0 3px 8px rgba(37, 211, 102, 0.26),
-    0 14px 34px -10px rgba(37, 211, 102, 0.55);
+    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    0 2px 6px rgb(2 10 24 / 0.35),
+    0 18px 40px -14px rgb(5 46 21 / 0.55);
 }
 .travora .btn.wa:hover {
+  filter: brightness(1.08);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -1px 0 rgba(8, 60, 30, 0.24),
-    0 6px 14px rgba(37, 211, 102, 0.34),
-    0 20px 44px -10px rgba(37, 211, 102, 0.65);
+    inset 0 1px 0 rgb(255 255 255 / 0.32),
+    0 4px 10px rgb(2 10 24 / 0.38),
+    0 24px 50px -14px rgb(5 46 21 / 0.62);
 }
 .travora .btn .wa-ic {
   width: 18px;
@@ -4148,13 +4150,15 @@
   gap: 9px;
   padding: 11px 20px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(9, 24, 42, 0.55);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  background: rgb(255 255 255 / 0.07);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   letter-spacing: 0.01em;
   text-decoration: none;
-  color: inherit;
+  color: rgb(255 255 255 / 0.88);
   transition: background 0.2s, transform 0.2s, border-color 0.2s;
 }
 .travora .chip::before {
@@ -4162,12 +4166,13 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--a);
-  box-shadow: 0 0 8px rgba(255, 179, 71, 0.8);
+  background: var(--butter);
+  box-shadow: 0 0 8px rgb(245 214 138 / 0.8);
 }
 .travora .chip:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 210, 148, 0.55);
+  background: rgb(255 255 255 / 0.13);
+  border-color: rgb(255 255 255 / 0.34);
+  color: #fff;
   transform: translateY(-1px);
 }
 
@@ -5089,7 +5094,7 @@ textarea:focus-visible {
 .pt-8 { padding-top: 2rem; }
 .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
 .py-12 { padding-top: 3rem; padding-bottom: 3rem; }
-.pb-\[calc\(72px\+env\(safe-area-inset-bottom\)\)\] { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+.pb-\[calc\(72px\+env\(safe-area-inset-bottom\)\)\] { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
 .w-44 { width: 11rem; }
 .w-64 { width: 16rem; }
 .w-\[80px\] { width: 80px; }
@@ -5172,3 +5177,222 @@ textarea:focus-visible {
 .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
 .scrollbar-thin::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--foreground) 18%, transparent); border-radius: 999px; }
 .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+
+/* ============================================================
+ *  UI r11 — Header controls restored (client-phase features)
+ *  .hd-seg  = premium compact segmented control (audience/currency)
+ *  .hd-call = premium call pill (tel:)
+ * ============================================================ */
+.travora .hd-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* — segmented control (glass capsule, butter active) — */
+.hd-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  background: rgb(255 255 255 / 0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.hd-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: rgb(255 255 255 / 0.62);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+  white-space: nowrap;
+}
+.hd-seg-btn:hover {
+  color: rgb(255 255 255 / 0.9);
+}
+.hd-seg-btn.active,
+.hd-seg-btn[aria-pressed="true"] {
+  background: var(--butter);
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgb(2 10 24 / 0.35);
+}
+.hd-seg-ic {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* — call pill — */
+.hd-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  background: rgb(255 255 255 / 0.06);
+  color: rgb(255 255 255 / 0.82);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: border-color 0.18s, background 0.18s, color 0.18s;
+}
+.hd-call:hover {
+  border-color: rgb(255 255 255 / 0.3);
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+}
+.hd-call-ic {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* — audience-driven visibility (UX-54) — */
+body[data-audience="ph"] .audience-in-phone { display: none !important; }
+body:not([data-audience="ph"]) .audience-ph-phone { display: none !important; }
+
+/* — currency conversion note (UX-46) — */
+.currency-note {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: color-mix(in oklab, var(--muted-foreground) 80%, transparent);
+}
+
+/* — responsive tiers: reveal progressively (no overlap) —
+   The pill bar caps at 1240px, so each control yields as the
+   viewport narrows; wider screens widen the bar to fit more. */
+@media (max-width: 1460px) {
+  .hd-call .hd-call-t { display: none; }
+  .hd-call { padding: 8px 10px; }
+}
+@media (max-width: 1150px) {
+  .hd-currency { display: none; }
+}
+@media (max-width: 1000px) {
+  .hd-call { display: none; }
+}
+@media (min-width: 1580px) {
+  .travora .bar { width: min(1400px, 100%); }
+  .hd-call .hd-call-t { display: inline; }
+  .hd-call { padding: 8px 14px; }
+}
+.hd-audience { display: none; }  /* default: hidden until >=1680px */
+@media (min-width: 1680px) {
+  .travora .bar { width: min(1560px, 100%); }
+  .hd-audience { display: inline-flex; }
+  /* audience toggle takes the wide-screen slot — call stays icon-only */
+  .hd-call .hd-call-t { display: none; }
+  .hd-call { padding: 8px 10px; }
+}
+/* nav must never bleed under the logo/hd-right */
+.travora .bar nav { min-width: 0; overflow: hidden; }
+
+/* ============================================================
+ *  UI r11 — Mobile premium glass dock (Home · Tours · Call · WhatsApp)
+ * ============================================================ */
+.dock-wrap {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding: 0 12px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+}
+.dock {
+  pointer-events: auto;
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+  max-width: 430px;
+  padding: 8px;
+  border-radius: 1.55rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(12 22 36 / 0.68);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 12px 36px -8px rgb(2 10 24 / 0.65);
+}
+.dock-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 56px;
+  border-radius: 1.05rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.05);
+  color: rgb(255 255 255 / 0.82);
+  text-decoration: none;
+  transition: background 0.18s, transform 0.18s, border-color 0.18s;
+}
+.dock-item:active {
+  transform: scale(0.96);
+}
+.dock-ic {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dock-t {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.dock-item.is-active {
+  background: rgb(245 214 138 / 0.16);
+  border-color: rgb(245 214 138 / 0.35);
+  color: var(--butter);
+}
+.dock-call:hover,
+.dock-item:hover {
+  background: rgb(255 255 255 / 0.12);
+  border-color: rgb(255 255 255 / 0.24);
+}
+.dock-wa {
+  background: var(--whatsapp);
+  border-color: rgb(255 255 255 / 0.24);
+  color: var(--whatsapp-foreground);
+}
+.dock-wa:hover {
+  background: var(--whatsapp);
+  border-color: rgb(255 255 255 / 0.4);
+  filter: brightness(1.07);
+}
+@media (min-width: 768px) {
+  .dock-wrap { display: none; }
+}

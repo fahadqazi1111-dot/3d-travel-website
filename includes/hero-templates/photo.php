@@ -144,7 +144,7 @@ $citiesLine = setting('cities', 'New Delhi · Manila');
   font-size: 14.5px;
   font-weight: 700;
   letter-spacing: 0.015em;
-  border-radius: 10px;
+  border-radius: 999px;
   text-decoration: none;
   border: 1.5px solid transparent;
   cursor: pointer;

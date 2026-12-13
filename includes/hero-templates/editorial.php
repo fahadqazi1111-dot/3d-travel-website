@@ -208,7 +208,7 @@ $waTrip     = wa_link('Hi ' . $brandName . '! I would like to plan a visa-free i
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  border-radius: 2px;
+  border-radius: 999px;
   text-decoration: none;
   background: var(--terracotta);
   color: #fff;
